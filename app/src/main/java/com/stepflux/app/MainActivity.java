@@ -60,6 +60,7 @@ import com.android.billingclient.api.PurchasesUpdatedListener;
 import com.android.billingclient.api.QueryProductDetailsParams;
 import com.android.billingclient.api.QueryPurchasesParams;
 import com.android.billingclient.api.AcknowledgePurchaseParams;
+import com.android.billingclient.api.PendingPurchasesParams;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -1073,9 +1074,13 @@ public class MainActivity extends AppCompatActivity {
     // ==================== Google Play Billing & Premium Setup ====================
 
     private void initBillingClient() {
+        PendingPurchasesParams pendingPurchasesParams = PendingPurchasesParams.newBuilder()
+                .enableOneTimeProducts()
+                .build();
+
         billingClient = BillingClient.newBuilder(this)
                 .setListener(purchasesUpdatedListener)
-                .enablePendingPurchases()
+                .enablePendingPurchases(pendingPurchasesParams)
                 .build();
 
         billingClient.startConnection(new BillingClientStateListener() {
@@ -1200,7 +1205,8 @@ public class MainActivity extends AppCompatActivity {
                 .setProductList(productList)
                 .build();
 
-        billingClient.queryProductDetailsAsync(params, (billingResult, list) -> {
+        billingClient.queryProductDetailsAsync(params, (billingResult, productDetailsResult) -> {
+            List<ProductDetails> list = productDetailsResult != null ? productDetailsResult.getProductDetailsList() : null;
             if (billingResult.getResponseCode() == BillingClient.BillingResponseCode.OK && list != null && !list.isEmpty()) {
                 ProductDetails productDetails = list.get(0);
                 
