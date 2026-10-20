@@ -1,0 +1,2074 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <script id="theme-preload-script">
+        (function() {
+            let isDarkMode = false;
+            if (window.StepFlux && typeof window.StepFlux.getThemeMode === 'function') {
+                isDarkMode = window.StepFlux.getThemeMode() === 'dark';
+            } else {
+                isDarkMode = localStorage.getItem('theme_mode') === 'dark';
+            }
+            if (isDarkMode) {
+                document.documentElement.classList.remove('light');
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.documentElement.classList.add('light');
+                const styleTag = document.createElement('style');
+                styleTag.id = 'light-mode-styles';
+                styleTag.innerHTML = `
+                    body { background-color: #f4f6f9 !important; color: #1e293b !important; }
+                    header { background-color: #f4f6f9 !important; }
+                    header h1 { color: #1e293b !important; }
+                    .bg-surface-container { background-color: #ffffff !important; border: 1px solid rgba(0, 0, 0, 0.05) !important; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03) !important; }
+                    .bg-surface-container-low { background-color: #f8fafc !important; border: 1px solid rgba(0, 0, 0, 0.05) !important; }
+                    .bg-surface-container-high { background-color: #ffffff !important; border: 1px solid rgba(0, 0, 0, 0.05) !important; }
+                    .bg-surface-container-highest { background-color: #e2e8f0 !important; }
+                    .text-on-surface { color: #1e293b !important; }
+                    .text-on-surface-variant { color: #64748b !important; }
+                    .text-on-background { color: #1e293b !important; }
+                    .text-white { color: #0f172a !important; }
+                    #balance-amount { color: #84cc16 !important; }
+                    nav { background-color: #ffffff !important; border-top: 1px solid rgba(0, 0, 0, 0.05) !important; box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.03) !important; }
+                    nav a { color: #64748b !important; }
+                    nav a.bg-primary-container { background-color: #caf300 !important; color: #171e00 !important; }
+                    h1.text-on-surface { color: #1e293b !important; }
+                `;
+                document.head.appendChild(styleTag);
+            }
+        })();
+    </script>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https: https://*.googleusercontent.com; connect-src 'self' https://*.openstreetmap.org https://photon.komoot.io https://router.project-osrm.org https://*.basemaps.cartocdn.com https://mt1.google.com https://nominatim.openstreetmap.org; frame-src 'self';">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;family=Montserrat:wght@600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#343944",
+                        "on-primary-container": "#596c00",
+                        "surface-dim": "#0e131d",
+                        "surface-container-highest": "#30353f",
+                        "on-tertiary-fixed-variant": "#594400",
+                        "inverse-primary": "#536600",
+                        "tertiary-container": "#ffdf94",
+                        "tertiary-fixed-dim": "#f5bf00",
+                        "on-secondary": "#2d3137",
+                        "on-background": "#dee2f0",
+                        "on-error-container": "#ffdad6",
+                        "surface-variant": "#30353f",
+                        "on-error": "#690005",
+                        "inverse-surface": "#dee2f0",
+                        "primary-fixed": "#caf300",
+                        "on-primary-fixed": "#171e00",
+                        "on-primary": "#2a3400",
+                        "on-secondary-fixed-variant": "#43474e",
+                        "secondary-fixed-dim": "#c3c6cf",
+                        "outline-variant": "#444932",
+                        "primary-fixed-dim": "#b0d500",
+                        "surface-container-low": "#171c25",
+                        "secondary-fixed": "#dfe2eb",
+                        "outline": "#8f9378",
+                        "secondary-container": "#454950",
+                        "secondary": "#c3c6cf",
+                        "surface-container-lowest": "#090e18",
+                        "inverse-on-surface": "#2b303b",
+                        "on-secondary-container": "#b5b8c1",
+                        "primary-container": "#caf300",
+                        "surface-container": "#1b202a",
+                        "on-secondary-fixed": "#181c22",
+                        "background": "#0e131d",
+                        "surface-tint": "#b0d500",
+                        "on-tertiary-fixed": "#251a00",
+                        "tertiary-fixed": "#ffdf94",
+                        "on-surface": "#dee2f0",
+                        "on-tertiary-container": "#7d6000",
+                        "tertiary": "#ffffff",
+                        "error": "#ffb4ab",
+                        "error-container": "#93000a",
+                        "primary": "#ffffff",
+                        "on-tertiary": "#3e2e00",
+                        "surface-container-high": "#252a34",
+                        "on-primary-fixed-variant": "#3e4c00",
+                        "on-surface-variant": "#c5c9ac",
+                        "surface": "#0e131d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "gutter": "12px",
+                        "stack-md": "16px",
+                        "stack-sm": "4px",
+                        "container-margin": "20px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "stat-value": ["Montserrat"],
+                        "headline-md": ["Montserrat"],
+                        "display-lg": ["Montserrat"],
+                        "label-bold": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Montserrat"],
+                        "headline-lg": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "stat-value": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "label-bold": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "34px", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .ambient-glow-primary {
+            box-shadow: 0 0 20px rgba(212, 255, 0, 0.15);
+        }
+
+        .glass-card {
+            background: rgba(30, 35, 45, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        ::-webkit-scrollbar {
+            width: 0;
+        }
+
+        /* Premium Reward Store custom styles */
+        .store-glass-card {
+            background: rgba(18, 18, 22, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.3s ease;
+        }
+
+        .store-card {
+            background: rgba(18, 18, 22, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .store-card:hover {
+            transform: translateY(-4px);
+            background: rgba(24, 24, 30, 0.6);
+            border-color: rgba(138, 243, 11, 0.2);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        }
+
+        .store-price-badge {
+            border: 1px solid rgba(138, 243, 11, 0.3);
+            color: #8af30b;
+            background: rgba(138, 243, 11, 0.05);
+            border-radius: 9999px;
+            font-size: 11px;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        .store-card:hover .store-price-badge {
+            background: rgba(138, 243, 11, 0.15);
+            box-shadow: 0 0 10px rgba(138, 243, 11, 0.2);
+            border-color: #8af30b;
+        }
+
+        .promo-banner {
+            background: linear-gradient(135deg, rgba(13, 17, 10, 0.9) 0%, rgba(8, 10, 12, 0.98) 100%);
+            border: 1px solid rgba(138, 243, 11, 0.15);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .promo-banner::before {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 250px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(138, 243, 11, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+            filter: blur(25px);
+        }
+
+        .bg-radial-glowing {
+            background: radial-gradient(circle, rgba(138, 243, 11, 0.1) 0%, transparent 60%);
+        }
+
+        @keyframes hoverChest {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .animate-hover {
+            animation: hoverChest 3s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { fill-opacity: 0.15; filter: drop-shadow(0 0 2px rgba(138, 243, 11, 0.1)); }
+            50% { fill-opacity: 0.35; filter: drop-shadow(0 0 8px rgba(138, 243, 11, 0.4)); }
+        }
+
+        .animate-pulse-glow {
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(50px) rotate(0deg); opacity: 0; }
+            30% { opacity: 0.8; }
+            100% { transform: translateY(-60px) rotate(360deg); opacity: 0; }
+        }
+
+        .floating-item {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .item-pct {
+            left: 20%;
+            bottom: 20px;
+            animation: floatUp 4s linear infinite;
+        }
+
+        .item-gift {
+            left: 50%;
+            bottom: 20px;
+            animation: floatUp 5s linear infinite 1.5s;
+        }
+
+        .item-ticket {
+            right: 25%;
+            bottom: 20px;
+            animation: floatUp 4.5s linear infinite 0.7s;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-surface-dim text-on-surface font-body-md overflow-x-hidden pb-24">
+    <!-- Top App Bar -->
+    <header
+        class="w-full top-0 sticky z-50 bg-surface-dim flex justify-between items-center px-container-margin py-base"
+        style="padding-top: 36px;">
+        <div onclick="location.href='../stepflux_dashboard/code.html'"
+            class="flex items-center gap-base cursor-pointer hover:opacity-85 transition-opacity">
+            <img id="user-profile-img" alt="User Profile"
+                class="w-10 h-10 rounded-full object-cover border-2 border-primary-fixed"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLbCtXBqrecKl-T5wuCa3OGX0jnSv08XiQbFr2YeJZxe0tsauDs1Vn7wPpDWhcJvF-YO4HBCP-z7bURDmM_mMHqFm-QLRBaW1f0Uat85QkxaYmHzvlIOtzA1u4Q917dJ1UndsRGaSoHiMu-_wtf9xJOqedaquTBt6xVtJSHD8ObVSQQn_03W-hFvckHaNW0JuetRR0f-yoXAe_GyTTIlnpcKqxH-GeIBGoVmYP-B1GWbzTTKq59dpXjTDqGCCqyE07-eVIRLsPpSE" />
+            <span class="font-display-lg text-headline-md font-extrabold text-primary-fixed uppercase">STEPFLUX</span>
+        </div>
+        <button onclick="toggleNotificationDrawer()" class="hover:opacity-80 transition-opacity active:scale-95 duration-200">
+            <span class="material-symbols-outlined text-primary-fixed text-2xl">notifications</span>
+        </button>
+    </header>
+    <main class="px-container-margin mt-stack-md space-y-stack-lg">
+        <!-- Total Balance Section -->
+        <section
+            class="relative overflow-hidden rounded-xl bg-surface-container-high p-stack-md ambient-glow-primary border-t border-white/5">
+            <div class="relative z-10">
+                <p class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-widest">Available
+                    Balance</p>
+                <div class="flex items-baseline gap-2 mt-base">
+                    <span class="font-stat-value text-[40px] text-primary-fixed"
+                        id="wallet-balance-text">0.00</span>
+                    <span class="font-label-bold text-label-bold text-primary-fixed opacity-80">SFX</span>
+                </div>
+                <p class="font-body-md text-on-surface-variant mt-1" id="inr-balance-text">≈ ₹0.00 INR</p>
+                <div class="mt-stack-md">
+                    <button onclick="openRedeemModal()"
+                        class="w-full bg-primary-container text-on-primary-container font-label-bold text-label-bold py-3.5 rounded-lg flex items-center justify-center gap-2 active:scale-95 transition-transform duration-150 uppercase tracking-wide">
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">redeem</span>
+                        Redeem Rewards & Vouchers
+                    </button>
+                </div>
+            </div>
+            <!-- Decorative background element -->
+            <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-primary-fixed opacity-5 blur-[80px] rounded-full">
+            </div>
+        </section>
+        <!-- Referral Banner -->
+        <section onclick="openReferralModal()"
+            class="rounded-xl overflow-hidden bg-gradient-to-r from-surface-container-highest to-surface-container flex items-center p-stack-md gap-stack-md cursor-pointer hover:opacity-95 transition-opacity">
+            <div class="bg-primary-container/10 p-3 rounded-full">
+                <span class="material-symbols-outlined text-primary-fixed text-3xl">group_add</span>
+            </div>
+            <div class="flex-grow">
+                <h4 class="font-label-bold text-label-bold text-primary-fixed">Invite friends, earn 100 coins each.</h4>
+                <p class="text-[12px] text-on-surface-variant">Limitless rewards for your crew.</p>
+            </div>
+            <button onclick="openReferralModal(); event.stopPropagation();"
+                class="bg-white/5 p-2 rounded-lg hover:bg-white/10">
+                <span class="material-symbols-outlined text-on-surface">chevron_right</span>
+            </button>
+        </section>
+        <!-- Daily Challenges -->
+        <section>
+            <div class="flex justify-between items-end mb-base">
+                <h2 class="font-headline-md text-headline-md">Daily Challenges</h2>
+                <span class="text-primary-fixed font-label-bold text-label-bold" id="challenges-done-count">0/2
+                    Done</span>
+            </div>
+            <div class="space-y-gutter">
+                <!-- Challenge 1 -->
+                <div class="bg-surface-container rounded-xl p-stack-md border-l-4 border-primary-fixed">
+                    <div class="flex justify-between mb-base">
+                        <span class="font-label-bold text-label-bold">Walk 5km today</span>
+                        <span class="text-primary-fixed font-stat-value text-sm">+50 SFX</span>
+                    </div>
+                    <div class="h-2 w-full bg-white/10 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-primary-fixed-dim to-primary-fixed"
+                            id="challenge-5km-bar" style="width: 0%"></div>
+                    </div>
+                    <div class="flex justify-between mt-2 text-[12px] text-on-surface-variant font-label-bold">
+                        <span id="challenge-5km-label">0 km / 5.0 km</span>
+                        <span id="challenge-5km-pct">0%</span>
+                    </div>
+                </div>
+                <!-- Challenge 2 -->
+                <div class="bg-surface-container rounded-xl p-stack-md border-l-4 border-on-surface-variant/30">
+                    <div class="flex justify-between mb-base">
+                        <span class="font-label-bold text-label-bold">Morning Sprint (20 min)</span>
+                        <span class="text-primary-fixed font-stat-value text-sm">+30 SFX</span>
+                    </div>
+                    <div class="h-2 w-full bg-white/10 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-primary-fixed-dim to-primary-fixed"
+                            id="challenge-20min-bar" style="width: 0%"></div>
+                    </div>
+                    <div class="flex justify-between mt-2 text-[12px] text-primary-fixed font-label-bold">
+                        <span class="flex items-center gap-1" id="challenge-20min-status"><span
+                                class="material-symbols-outlined text-sm">hourglass_empty</span> In Progress</span>
+                        <span id="challenge-20min-pct">0%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Reward Store Quick Access -->
+        <section>
+            <h2 class="font-headline-md text-headline-md mb-base">Reward Store</h2>
+            <div class="grid grid-cols-3 gap-gutter">
+                <div onclick="openRedeemModal()"
+                    class="bg-surface-container rounded-xl p-stack-md flex flex-col items-center gap-2 hover:bg-surface-container-high transition-colors cursor-pointer border border-transparent hover:border-primary-fixed/20 group">
+                    <div
+                        class="w-12 h-12 rounded-full bg-surface-bright flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-primary-fixed">sports_esports</span>
+                    </div>
+                    <span class="font-label-bold text-[12px]">Play Code</span>
+                </div>
+                <div onclick="openRedeemModal()"
+                    class="bg-surface-container rounded-xl p-stack-md flex flex-col items-center gap-2 hover:bg-surface-container-high transition-colors cursor-pointer border border-transparent hover:border-primary-fixed/20 group">
+                    <div
+                        class="w-12 h-12 rounded-full bg-surface-bright flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-tertiary-fixed-dim">shopping_bag</span>
+                    </div>
+                    <span class="font-label-bold text-[12px]">Gift Cards</span>
+                </div>
+                <div onclick="openRedeemModal()"
+                    class="bg-surface-container rounded-xl p-stack-md flex flex-col items-center gap-2 hover:bg-surface-container-high transition-colors cursor-pointer border border-transparent hover:border-primary-fixed/20 group">
+                    <div
+                        class="w-12 h-12 rounded-full bg-surface-bright flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-error">sell</span>
+                    </div>
+                    <span class="font-label-bold text-[12px]">Coupons</span>
+                </div>
+            </div>
+        </section>
+        <!-- Earning History -->
+        <section>
+            <div class="flex justify-between items-center mb-base">
+                <h2 class="font-headline-md text-headline-md">Earning History</h2>
+                <button
+                    onclick="window.StepFlux ? StepFlux.showToast('Showing all history... 📜') : alert('View all history')"
+                    class="text-primary-fixed font-label-bold text-label-bold">View All</button>
+            </div>
+            <div class="space-y-base" id="earning-history-list">
+                <!-- List Item 1 -->
+                <div class="flex items-center justify-between p-stack-md bg-surface-container-low rounded-xl">
+                    <div class="flex items-center gap-stack-md">
+                        <div class="w-10 h-10 rounded-lg bg-primary-container/10 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-primary-fixed">directions_walk</span>
+                        </div>
+                        <div>
+                            <p class="font-label-bold text-label-bold">Daily Walk Reward</p>
+                            <p class="text-[12px] text-on-surface-variant">Today, 08:45 AM</p>
+                        </div>
+                    </div>
+                    <span class="font-stat-value text-primary-fixed">+12.50</span>
+                </div>
+                <!-- List Item 2 -->
+                <div class="flex items-center justify-between p-stack-md bg-surface-container-low rounded-xl">
+                    <div class="flex items-center gap-stack-md">
+                        <div class="w-10 h-10 rounded-lg bg-tertiary-container/10 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-tertiary-fixed-dim">military_tech</span>
+                        </div>
+                        <div>
+                            <p class="font-label-bold text-label-bold">7-Day Streak Bonus</p>
+                            <p class="text-[12px] text-on-surface-variant">Yesterday, 10:15 PM</p>
+                        </div>
+                    </div>
+                    <span class="font-stat-value text-primary-fixed">+50.00</span>
+                </div>
+                <!-- List Item 3 -->
+                <div class="flex items-center justify-between p-stack-md bg-surface-container-low rounded-xl">
+                    <div class="flex items-center gap-stack-md">
+                        <div class="w-10 h-10 rounded-lg bg-primary-container/10 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-primary-fixed">share</span>
+                        </div>
+                        <div>
+                            <p class="font-label-bold text-label-bold">Referral Credit (Rohan)</p>
+                            <p class="text-[12px] text-on-surface-variant">24 Oct, 2023</p>
+                        </div>
+                    </div>
+                    <span class="font-stat-value text-primary-fixed">+100.00</span>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Bottom Navigation Bar -->
+    <nav
+        class="fixed bottom-0 left-0 w-full flex justify-around items-center px-base py-stack-md bg-surface-container z-50 rounded-t-xl shadow-lg">
+        <a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-fixed-dim active:scale-90 transition-transform duration-150"
+            href="../stepflux_dashboard/code.html">
+            <span class="material-symbols-outlined">home</span>
+            <span class="font-label-bold text-[10px] mt-1">Home</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-fixed-dim active:scale-90 transition-transform duration-150"
+            href="../live_walking_tracker/code.html">
+            <span class="material-symbols-outlined">explore</span>
+            <span class="font-label-bold text-[10px] mt-1">Map</span>
+        </a>
+        <!-- Wallet - Active State -->
+        <a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-transform duration-150"
+            href="../wallet_rewards/code.html">
+            <span class="material-symbols-outlined"
+                style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+            <span class="font-label-bold text-[10px] mt-0.5">Wallet</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-fixed-dim active:scale-90 transition-transform duration-150"
+            href="../activity_history/code.html">
+            <span class="material-symbols-outlined">history</span>
+            <span class="font-label-bold text-[10px] mt-1">History</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-fixed-dim active:scale-90 transition-transform duration-150"
+            href="../profile/code.html">
+            <span class="material-symbols-outlined">person</span>
+            <span class="font-label-bold text-[10px] mt-1">Profile</span>
+        </a>
+    </nav>
+    <script>
+        let currentBalance = 0;
+        let currentSteps = 0;
+
+        // Load default mock history or fetch from localStorage
+        const defaultHistory = [
+            { id: 1, title: 'Daily Walk Reward', time: 'Today, 08:45 AM', type: 'walk', amount: 12.50 },
+            { id: 2, title: '7-Day Streak Bonus', time: 'Yesterday, 10:15 PM', type: 'streak', amount: 50.00 },
+            { id: 3, title: 'Referral Credit (Rohan)', time: '24 Oct, 2023', type: 'referral', amount: 100.00 }
+        ];
+
+        function getWalletHistory() {
+            const raw = localStorage.getItem('wallet_history');
+            if (raw) {
+                try {
+                    return JSON.parse(raw);
+                } catch (e) {
+                    console.error("Error parsing history:", e);
+                }
+            }
+            // If empty, save default mock history
+            localStorage.setItem('wallet_history', JSON.stringify(defaultHistory));
+            return defaultHistory;
+        }
+
+        function saveWalletHistory(history) {
+            localStorage.setItem('wallet_history', JSON.stringify(history));
+        }
+
+        // Initialize Wallet Data & Synchronize with Native Bridge
+        function initWallet() {
+            // Setup Native callback for dynamic history loading from Firestore
+            window.onHistoryLoaded = function (jsonStr) {
+                try {
+                    const firestoreList = JSON.parse(jsonStr);
+                    if (firestoreList && firestoreList.length > 0) {
+                        // Map Firestore fields to standard wallet history items
+                        const formattedHistory = firestoreList.map(item => {
+                            const date = new Date(item.timestamp);
+                            let timeLabel = date.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+                            const todayStr = new Date().toDateString();
+                            const itemDateStr = date.toDateString();
+
+                            if (todayStr === itemDateStr) {
+                                timeLabel = `Today, ${date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}`;
+                            } else {
+                                const yesterday = new Date();
+                                yesterday.setDate(yesterday.getDate() - 1);
+                                if (yesterday.toDateString() === itemDateStr) {
+                                    timeLabel = `Yesterday, ${date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}`;
+                                }
+                            }
+
+                            return {
+                                id: item.id,
+                                title: item.title || (item.amount > 0 ? "Walk Reward" : "Cash Out Withdrawal"),
+                                time: timeLabel,
+                                type: item.type || (item.amount > 0 ? "walk" : "payout"),
+                                amount: parseFloat(item.amount), // Keep positive/negative sign for render mapping
+                                status: item.status || '',
+                                rewardName: item.rewardName || '',
+                                valAmt: item.valAmt || 0,
+                                destination: item.destination || '',
+                                giftCode: item.giftCode || '',
+                                pin: item.pin || '',
+                                cardNo: item.cardNo || ''
+                            };
+                        });
+
+                        localStorage.setItem('wallet_history', JSON.stringify(formattedHistory));
+                        renderHistoryList(formattedHistory);
+                    } else {
+                        // If user has zero transactions in DB, show empty state or defaults
+                        renderHistoryList([]);
+                    }
+                } catch (e) {
+                    console.error("Failed to parse loaded history:", e);
+                    renderHistoryList(); // Fallback
+                }
+            };
+
+            // 1. Sync User Name & Profile Picture
+            if (window.StepFlux) {
+                const photo = StepFlux.getUserPhoto();
+                const profileImg = document.getElementById('user-profile-img');
+                if (photo && photo !== "" && profileImg) {
+                    profileImg.src = photo;
+                }
+
+                // Get real balance from Android SharedPreferences
+                currentBalance = parseFloat(StepFlux.getWalletBalance());
+                // Get real daily steps
+                currentSteps = StepFlux.getStepCount();
+
+                // Trigger Firestore transaction history fetch
+                StepFlux.fetchTransactionHistory();
+            } else {
+                // Read steps from mock dashboard steps or localStorage to maintain continuity
+                currentSteps = parseInt(localStorage.getItem('stepflux_mock_steps') || '0');
+                renderHistoryList();
+            }
+
+            // 2. Render Balance elements
+            updateBalanceUI();
+
+            // 3. Render Daily Challenges based on real steps
+            updateChallengesUI();
+
+            // Check if user just logged in while having a pending store claim
+            const isLoggedInNow = window.StepFlux ? StepFlux.isLoggedIn() : (localStorage.getItem('sim_logged_in') === 'true');
+            if (isLoggedInNow && window.pendingStoreClaim) {
+                const claim = window.pendingStoreClaim;
+                window.pendingStoreClaim = null;
+                
+                // Close store login modal if open
+                const storeLoginModal = document.getElementById('store-login-modal');
+                if (storeLoginModal) storeLoginModal.remove();
+                
+                // Close store modal if open
+                const storeModal = document.getElementById('store-modal');
+                if (storeModal) storeModal.remove();
+                
+                // Open claim modal directly
+                setTimeout(() => {
+                    openClaimRewardModal(claim.rewardName, claim.sfxCost, claim.valAmt, claim.claimType);
+                }, 300);
+            }
+        }
+
+        function updateBalanceUI() {
+            const balanceVal = document.getElementById('wallet-balance-text');
+            const inrText = document.getElementById('inr-balance-text');
+
+            if (balanceVal) {
+                balanceVal.textContent = currentBalance.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+            if (inrText) {
+                const inrEst = (currentBalance * 0.01).toFixed(2);
+                inrText.textContent = `≈ ₹${inrEst} INR`;
+            }
+        }
+
+        function updateChallengesUI() {
+            const distance = parseFloat((currentSteps * 0.00075).toFixed(2));
+
+            // Challenge 1: Walk 5km Today
+            const distGoal = 5.0;
+            const distPct = Math.min(100, Math.round((distance / distGoal) * 100));
+            const challenge1Bar = document.getElementById('challenge-5km-bar');
+            const challenge1Label = document.getElementById('challenge-5km-label');
+            const challenge1Pct = document.getElementById('challenge-5km-pct');
+
+            if (challenge1Bar) challenge1Bar.style.width = `${distPct}%`;
+            if (challenge1Label) challenge1Label.textContent = `${distance} km / ${distGoal} km`;
+            if (challenge1Pct) challenge1Pct.textContent = `${distPct}%`;
+
+            // Challenge 2: Morning Sprint (20 min)
+            const isCompleted = currentSteps >= 4000;
+            const challenge2Bar = document.getElementById('challenge-20min-bar');
+            const challenge2Status = document.getElementById('challenge-20min-status');
+            const challenge2Pct = document.getElementById('challenge-20min-pct');
+
+            if (challenge2Bar) {
+                challenge2Bar.style.width = isCompleted ? '100%' : '60%';
+            }
+            if (challenge2Status) {
+                challenge2Status.innerHTML = isCompleted
+                    ? `<span class="material-symbols-outlined text-sm">check_circle</span> Completed`
+                    : `<span class="material-symbols-outlined text-sm">hourglass_empty</span> In Progress`;
+                if (isCompleted) {
+                    challenge2Status.classList.remove('text-on-surface-variant');
+                    challenge2Status.classList.add('text-primary-fixed');
+                } else {
+                    challenge2Status.classList.remove('text-primary-fixed');
+                    challenge2Status.classList.add('text-on-surface-variant');
+                }
+            }
+            if (challenge2Pct) {
+                challenge2Pct.textContent = isCompleted ? '100%' : '60%';
+            }
+
+            // Challenge done counter
+            const doneCount = document.getElementById('challenges-done-count');
+            if (doneCount) {
+                let count = 0;
+                if (distPct >= 100) count++;
+                if (isCompleted) count++;
+                doneCount.textContent = `${count}/2 Done`;
+            }
+        }
+
+        function renderHistoryList(historyData) {
+            const listContainer = document.getElementById('earning-history-list');
+            if (!listContainer) return;
+
+            const history = historyData || getWalletHistory();
+            listContainer.innerHTML = ''; // Clear items
+
+            if (history.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="flex flex-col items-center justify-center p-8 text-center text-on-surface-variant gap-2 select-none">
+                        <span class="material-symbols-outlined text-4xl text-on-surface-variant/40">receipt_long</span>
+                        <p class="font-label-bold text-xs uppercase tracking-wider text-on-surface-variant/60">No Transactions Yet</p>
+                        <p class="text-[11px] max-w-[200px] text-on-surface-variant/40">Complete walks or refer friends to secure your first reward!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            history.forEach((item, index) => {
+                const isDebit = item.amount < 0;
+                const displayAmount = isDebit
+                    ? `${item.amount.toFixed(2)}`
+                    : `+${item.amount.toFixed(2)}`;
+
+                // Color codes
+                const colorClass = isDebit ? 'text-error' : 'text-primary-fixed';
+                const bgIconClass = isDebit ? 'bg-error-container/20 text-error' :
+                    item.type === 'streak' ? 'bg-tertiary-container/10 text-tertiary-fixed-dim' :
+                        item.type === 'referral' ? 'bg-primary-container/10 text-primary-fixed' :
+                            'bg-primary-container/10 text-primary-fixed';
+
+                let iconName = 'directions_walk';
+                if (item.type === 'streak') iconName = 'military_tech';
+                if (item.type === 'referral') iconName = 'share';
+                if (item.type === 'payout') iconName = 'payments';
+                if (item.type === 'redeem') iconName = 'redeem';
+
+                // Add status badge if it is a redemption request
+                let statusBadge = '';
+                if (item.type === 'redeem') {
+                    if (item.status === 'completed') {
+                        statusBadge = '<span class="text-[9px] bg-primary-container/10 text-primary-fixed px-1.5 py-0.5 rounded font-label-bold uppercase">Ready</span>';
+                    } else {
+                        statusBadge = '<span class="text-[9px] bg-white/5 text-on-surface-variant px-1.5 py-0.5 rounded font-label-bold uppercase">Pending</span>';
+                    }
+                }
+
+                const clickAction = item.type === 'redeem' ? `onclick="showVoucherModal(${index})"` : '';
+                const pointerClass = item.type === 'redeem' ? 'cursor-pointer active:scale-98' : '';
+
+                const cardHtml = `
+                    <div ${clickAction} class="flex items-center justify-between p-stack-md bg-surface-container-low rounded-xl border border-white/5 hover:bg-surface-container transition-all ${pointerClass}">
+                        <div class="flex items-center gap-stack-md">
+                            <div class="w-10 h-10 rounded-lg ${bgIconClass} flex items-center justify-center">
+                                <span class="material-symbols-outlined">${iconName}</span>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <p class="font-label-bold text-label-bold text-on-surface">${item.title}</p>
+                                    ${statusBadge}
+                                </div>
+                                <p class="text-[12px] text-on-surface-variant">${item.time}</p>
+                            </div>
+                        </div>
+                        <span class="font-stat-value ${colorClass}">${displayAmount}</span>
+                    </div>
+                `;
+                listContainer.insertAdjacentHTML('beforeend', cardHtml);
+            });
+        }
+
+        // ==================== CASH OUT / REDEEM MODALS ====================
+
+        function openRedeemModal() {
+            const modal = document.createElement('div');
+            modal.id = 'store-modal';
+            modal.className = 'fixed inset-0 z-[200] flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-md px-container-margin transition-all duration-300 opacity-0';
+
+            modal.innerHTML = `
+                <div class="bg-[#0a0a0c] border border-white/10 p-6 sm:p-8 rounded-t-3xl sm:rounded-3xl w-full max-w-5xl flex flex-col gap-6 scale-95 translate-y-10 sm:translate-y-0 transition-all duration-300 shadow-[0_25px_60px_rgba(0,0,0,0.8)] overflow-y-auto max-h-[92vh] text-white">
+                    <!-- Header -->
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-xl bg-[#8af30b]/10 border border-[#8af30b]/20 flex items-center justify-center shadow-[0_0_15px_rgba(138,243,11,0.1)]">
+                                <span class="material-symbols-outlined text-[#8af30b] text-2xl font-bold">redeem</span>
+                            </div>
+                            <div class="text-left">
+                                <h2 class="font-headline-md text-xl font-bold tracking-tight text-white">Rewards Store</h2>
+                                <p class="text-xs text-[#8a8a93]">Redeem your SFX points</p>
+                            </div>
+                        </div>
+                        <button id="close-store-modal" class="w-10 h-10 rounded-full bg-[#121216]/60 border border-white/5 text-white hover:bg-white/10 flex items-center justify-center transition-all active:scale-95">
+                            <span class="material-symbols-outlined text-xl">close</span>
+                        </button>
+                    </div>
+
+                    <!-- Responsive Layout Columns -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Main Column (Left, Span 2) -->
+                        <div class="lg:col-span-2 space-y-6">
+                            <!-- Balance Card -->
+                            <div class="store-glass-card p-4.5 rounded-2xl flex items-center justify-between border border-white/5">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-[#8af30b]/15 flex items-center justify-center">
+                                        <span class="material-symbols-outlined text-[#8af30b] text-xl">database</span>
+                                    </div>
+                                    <div class="text-left">
+                                        <p class="text-[11px] font-bold text-[#8a8a93] uppercase tracking-wider">My Balance</p>
+                                        <p class="text-xs text-[#8a8a93]">Available SFX Points</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <span class="font-stat-value text-2xl text-[#8af30b] font-black">${currentBalance.toLocaleString()} SFX</span>
+                                </div>
+                            </div>
+
+                            <!-- Google Play Codes -->
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-[#8a8a93] text-sm">sports_esports</span>
+                                        <h3 class="text-xs font-bold text-white uppercase tracking-wider">Google Play Codes</h3>
+                                    </div>
+                                    <span class="text-[11px] text-[#8a8a93] cursor-pointer hover:text-white">View all &gt;</span>
+                                </div>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                    <!-- Google Play ₹10 -->
+                                    <div onclick="selectStoreReward('Google Play Code', 1000, 10, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
+                                        <img src="icons/google_play.svg" alt="Google Play" class="w-10 h-10 object-contain" onerror="this.outerHTML='<div class=\'w-10 h-10 rounded-lg flex items-center justify-center\' style=\'background: linear-gradient(135deg, #00C0FF, #4CAF50, #FFC107, #FF3D00);\'><span style=\'color:#fff;font-weight:900;font-size:12px;\'>▶</span></div>'" />
+                                        <div class="text-center">
+                                            <span class="block font-black text-white text-lg">₹10</span>
+                                            <span class="text-[10px] text-[#8a8a93] block">Play Code</span>
+                                        </div>
+                                        <button class="store-price-badge px-3 py-1 w-full text-center">1,000 SFX</button>
+                                    </div>
+                                    <!-- Google Play ₹50 -->
+                                    <div onclick="selectStoreReward('Google Play Code', 5000, 50, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
+                                        <img src="icons/google_play.svg" alt="Google Play" class="w-10 h-10 object-contain" onerror="this.outerHTML='<div class=\'w-10 h-10 rounded-lg flex items-center justify-center\' style=\'background: linear-gradient(135deg, #00C0FF, #4CAF50, #FFC107, #FF3D00);\'><span style=\'color:#fff;font-weight:900;font-size:12px;\'>▶</span></div>'" />
+                                        <div class="text-center">
+                                            <span class="block font-black text-white text-lg">₹50</span>
+                                            <span class="text-[10px] text-[#8a8a93] block">Play Code</span>
+                                        </div>
+                                        <button class="store-price-badge px-3 py-1 w-full text-center">5,000 SFX</button>
+                                    </div>
+                                    <!-- Google Play ₹100 -->
+                                    <div onclick="selectStoreReward('Google Play Code', 10000, 100, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
+                                        <img src="icons/google_play.svg" alt="Google Play" class="w-10 h-10 object-contain" onerror="this.outerHTML='<div class=\'w-10 h-10 rounded-lg flex items-center justify-center\' style=\'background: linear-gradient(135deg, #00C0FF, #4CAF50, #FFC107, #FF3D00);\'><span style=\'color:#fff;font-weight:900;font-size:12px;\'>▶</span></div>'" />
+                                        <div class="text-center">
+                                            <span class="block font-black text-white text-lg">₹100</span>
+                                            <span class="text-[10px] text-[#8a8a93] block">Play Code</span>
+                                        </div>
+                                        <button class="store-price-badge px-3 py-1 w-full text-center">10,000 SFX</button>
+                                    </div>
+                                    <!-- Google Play ₹250 -->
+                                    <div onclick="selectStoreReward('Google Play Code', 25000, 250, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
+                                        <img src="icons/google_play.svg" alt="Google Play" class="w-10 h-10 object-contain" onerror="this.outerHTML='<div class=\'w-10 h-10 rounded-lg flex items-center justify-center\' style=\'background: linear-gradient(135deg, #00C0FF, #4CAF50, #FFC107, #FF3D00);\'><span style=\'color:#fff;font-weight:900;font-size:12px;\'>▶</span></div>'" />
+                                        <div class="text-center">
+                                            <span class="block font-black text-white text-lg">₹250</span>
+                                            <span class="text-[10px] text-[#8a8a93] block">Play Code</span>
+                                        </div>
+                                        <button class="store-price-badge px-3 py-1 w-full text-center">25,000 SFX</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- E-commerce & Shopping -->
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-[#8a8a93] text-sm">shopping_bag</span>
+                                        <h3 class="text-xs font-bold text-white uppercase tracking-wider">E-commerce & Shopping</h3>
+                                    </div>
+                                    <span class="text-[11px] text-[#8a8a93] cursor-pointer hover:text-white">View all &gt;</span>
+                                </div>
+                                <!-- Amazon row -->
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
+                                    <!-- Amazon ₹10 -->
+                                    <div onclick="selectStoreReward('Amazon Pay Card', 1000, 10, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
+                                        <img src="icons/amazon.svg" alt="Amazon" class="w-10 h-10 object-contain rounded-lg p-1" style="background:#232F3E;" onerror="this.outerHTML='<div class=\'w-10 h-10 rounded-lg flex items-center justify-center\' style=\'background:#232F3E;\'><span style=\'color:#FF9900;font-weight:900;font-size:9px;font-family:sans-serif;\'>amazon</span></div>'" />
+                                        <div class="text-center">
+                                            <span class="block font-black text-white text-lg">₹10</span>
+                                            <span class="text-[10px] text-[#8a8a93] block">Amazon</span>
+                                        </div>
+                                        <button class="store-price-badge px-3 py-1 w-full text-center">1,000 SFX</button>
+                                    </div>
+                                    <!-- Amazon ₹50 -->
+                                    <div onclick="selectStoreReward('Amazon Pay Card', 5000, 50, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
+                                        <img src="icons/amazon.svg" alt="Amazon" class="w-10 h-10 object-contain rounded-lg p-1" style="background:#232F3E;" onerror="this.outerHTML='<div class=\'w-10 h-10 rounded-lg flex items-center justify-center\' style=\'background:#232F3E;\'><span style=\'color:#FF9900;font-weight:900;font-size:9px;font-family:sans-serif;\'>amazon</span></div>'" />
+                                        <div class="text-center">
+                                            <span class="block font-black text-white text-lg">₹50</span>
+                                            <span class="text-[10px] text-[#8a8a93] block">Amazon</span>
+                                        </div>
+                                        <button class="store-price-badge px-3 py-1 w-full text-center">5,000 SFX</button>
+                                    </div>
+                                    <!-- Amazon ₹100 -->
+                                    <div onclick="selectStoreReward('Amazon Pay Card', 10000, 100, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
+                                        <img src="icons/amazon.svg" alt="Amazon" class="w-10 h-10 object-contain rounded-lg p-1" style="background:#232F3E;" onerror="this.outerHTML='<div class=\'w-10 h-10 rounded-lg flex items-center justify-center\' style=\'background:#232F3E;\'><span style=\'color:#FF9900;font-weight:900;font-size:9px;font-family:sans-serif;\'>amazon</span></div>'" />
+                                        <div class="text-center">
+                                            <span class="block font-black text-white text-lg">₹100</span>
+                                            <span class="text-[10px] text-[#8a8a93] block">Amazon</span>
+                                        </div>
+                                        <button class="store-price-badge px-3 py-1 w-full text-center">10,000 SFX</button>
+                                    </div>
+                                    <!-- Amazon ₹250 -->
+                                    <div onclick="selectStoreReward('Amazon Pay Card', 25000, 250, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
+                                        <img src="icons/amazon.svg" alt="Amazon" class="w-10 h-10 object-contain rounded-lg p-1" style="background:#232F3E;" onerror="this.outerHTML='<div class=\'w-10 h-10 rounded-lg flex items-center justify-center\' style=\'background:#232F3E;\'><span style=\'color:#FF9900;font-weight:900;font-size:9px;font-family:sans-serif;\'>amazon</span></div>'" />
+                                        <div class="text-center">
+                                            <span class="block font-black text-white text-lg">₹250</span>
+                                            <span class="text-[10px] text-[#8a8a93] block">Amazon</span>
+                                        </div>
+                                        <button class="store-price-badge px-3 py-1 w-full text-center">25,000 SFX</button>
+                                    </div>
+                                </div>
+
+                                <!-- Flipkart row -->
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                    <!-- Flipkart ₹10 -->
+                                    <div onclick="selectStoreReward('Flipkart Card', 1000, 10, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
+                                        <img src="icons/flipkart.svg" alt="Flipkart" class="w-10 h-10 object-contain rounded-lg p-1" style="background:#2874F0;" onerror="this.outerHTML='<div class=\'w-10 h-10 rounded-lg flex items-center justify-center\' style=\'background:#2874F0;\'><span style=\'color:#FFE11B;font-weight:900;font-size:10px;font-family:sans-serif;\'>Flipkart</span></div>'" />
+                                        <div class="text-center">
+                                            <span class="block font-black text-white text-lg">₹10</span>
+                                            <span class="text-[10px] text-[#8a8a93] block">Flipkart</span>
+                                        </div>
+                                        <button class="store-price-badge px-3 py-1 w-full text-center">1,000 SFX</button>
+                                    </div>
+                                    <!-- Flipkart ₹50 -->
+                                    <div onclick="selectStoreReward('Flipkart Card', 5000, 50, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
+                                        <img src="icons/flipkart.svg" alt="Flipkart" class="w-10 h-10 object-contain rounded-lg p-1" style="background:#2874F0;" onerror="this.outerHTML='<div class=\'w-10 h-10 rounded-lg flex items-center justify-center\' style=\'background:#2874F0;\'><span style=\'color:#FFE11B;font-weight:900;font-size:10px;font-family:sans-serif;\'>Flipkart</span></div>'" />
+                                        <div class="text-center">
+                                            <span class="block font-black text-white text-lg">₹50</span>
+                                            <span class="text-[10px] text-[#8a8a93] block">Flipkart</span>
+                                        </div>
+                                        <button class="store-price-badge px-3 py-1 w-full text-center">5,000 SFX</button>
+                                    </div>
+                                    <!-- Flipkart ₹100 -->
+                                    <div onclick="selectStoreReward('Flipkart Card', 10000, 100, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
+                                        <img src="icons/flipkart.svg" alt="Flipkart" class="w-10 h-10 object-contain rounded-lg p-1" style="background:#2874F0;" onerror="this.outerHTML='<div class=\'w-10 h-10 rounded-lg flex items-center justify-center\' style=\'background:#2874F0;\'><span style=\'color:#FFE11B;font-weight:900;font-size:10px;font-family:sans-serif;\'>Flipkart</span></div>'" />
+                                        <div class="text-center">
+                                            <span class="block font-black text-white text-lg">₹100</span>
+                                            <span class="text-[10px] text-[#8a8a93] block">Flipkart</span>
+                                        </div>
+                                        <button class="store-price-badge px-3 py-1 w-full text-center">10,000 SFX</button>
+                                    </div>
+                                    <!-- Flipkart ₹250 -->
+                                    <div onclick="selectStoreReward('Flipkart Card', 25000, 250, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
+                                        <img src="icons/flipkart.svg" alt="Flipkart" class="w-10 h-10 object-contain rounded-lg p-1" style="background:#2874F0;" onerror="this.outerHTML='<div class=\'w-10 h-10 rounded-lg flex items-center justify-center\' style=\'background:#2874F0;\'><span style=\'color:#FFE11B;font-weight:900;font-size:10px;font-family:sans-serif;\'>Flipkart</span></div>'" />
+                                        <div class="text-center">
+                                            <span class="block font-black text-white text-lg">₹250</span>
+                                            <span class="text-[10px] text-[#8a8a93] block">Flipkart</span>
+                                        </div>
+                                        <button class="store-price-badge px-3 py-1 w-full text-center">25,000 SFX</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Fashion & Apparel -->
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-[#8a8a93] text-sm">styler</span>
+                                        <h3 class="text-xs font-bold text-white uppercase tracking-wider">Fashion & Apparel</h3>
+                                    </div>
+                                    <span class="text-[11px] text-[#8a8a93] cursor-pointer hover:text-white">View all &gt;</span>
+                                </div>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                    <!-- Myntra ₹100 -->
+                                    <div onclick="selectStoreReward('Myntra Gift Card', 10000, 100, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
+                                        <img src="icons/myntra.svg" alt="Myntra" class="w-10 h-10 object-contain rounded-lg p-1" style="background:#FFF0F0;" onerror="this.outerHTML='<div class=\'w-10 h-10 rounded-lg flex items-center justify-center\' style=\'background:linear-gradient(135deg,#FF3F6C,#FF7F40);\'><span style=\'color:#fff;font-weight:900;font-size:10px;font-family:sans-serif;\'>M</span></div>'" />
+                                        <div class="text-center">
+                                            <span class="block font-black text-white text-lg">₹100</span>
+                                            <span class="text-[10px] text-[#8a8a93] block">Myntra</span>
+                                        </div>
+                                        <button class="store-price-badge px-3 py-1 w-full text-center">10,000 SFX</button>
+                                    </div>
+                                    <!-- Myntra ₹250 -->
+                                    <div onclick="selectStoreReward('Myntra Gift Card', 25000, 250, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
+                                        <img src="icons/myntra.svg" alt="Myntra" class="w-10 h-10 object-contain rounded-lg p-1" style="background:#FFF0F0;" onerror="this.outerHTML='<div class=\'w-10 h-10 rounded-lg flex items-center justify-center\' style=\'background:linear-gradient(135deg,#FF3F6C,#FF7F40);\'><span style=\'color:#fff;font-weight:900;font-size:10px;font-family:sans-serif;\'>M</span></div>'" />
+                                        <div class="text-center">
+                                            <span class="block font-black text-white text-lg">₹250</span>
+                                            <span class="text-[10px] text-[#8a8a93] block">Myntra</span>
+                                        </div>
+                                        <button class="store-price-badge px-3 py-1 w-full text-center">25,000 SFX</button>
+                                    </div>
+                                    <!-- Ajio ₹100 -->
+                                    <div onclick="selectStoreReward('Ajio Gift Card', 10000, 100, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
+                                        <div class="w-10 h-10 rounded-lg bg-black border border-white/10 flex items-center justify-center text-[10px] font-black text-white tracking-widest font-mono">AJIO</div>
+                                        <div class="text-center">
+                                            <span class="block font-black text-white text-lg">₹100</span>
+                                            <span class="text-[10px] text-[#8a8a93] block">Ajio Card</span>
+                                        </div>
+                                        <button class="store-price-badge px-3 py-1 w-full text-center">10,000 SFX</button>
+                                    </div>
+                                    <!-- Ajio ₹250 -->
+                                    <div onclick="selectStoreReward('Ajio Gift Card', 25000, 250, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
+                                        <div class="w-10 h-10 rounded-lg bg-black border border-white/10 flex items-center justify-center text-[10px] font-black text-white tracking-widest font-mono">AJIO</div>
+                                        <div class="text-center">
+                                            <span class="block font-black text-white text-lg">₹250</span>
+                                            <span class="text-[10px] text-[#8a8a93] block">Ajio Card</span>
+                                        </div>
+                                        <button class="store-price-badge px-3 py-1 w-full text-center">25,000 SFX</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Food, Entertainment & Movies -->
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-[#8a8a93] text-sm">local_pizza</span>
+                                        <h3 class="text-xs font-bold text-white uppercase tracking-wider">Food, Entertainment & Movies</h3>
+                                    </div>
+                                    <span class="text-[11px] text-[#8a8a93] cursor-pointer hover:text-white">View all &gt;</span>
+                                </div>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                    <!-- Inox ₹100 -->
+                                    <div onclick="selectStoreReward('Inox Ticket Voucher', 10000, 100, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
+                                        <div class="w-10 h-10 rounded-lg bg-[#D32F2F] flex items-center justify-center text-[9px] font-black text-white tracking-wide font-sans">INOX</div>
+                                        <div class="text-center">
+                                            <span class="block font-black text-white text-lg">₹100</span>
+                                            <span class="text-[10px] text-[#8a8a93] block">Inox Ticket</span>
+                                        </div>
+                                        <button class="store-price-badge px-3 py-1 w-full text-center">10,000 SFX</button>
+                                    </div>
+                                    <!-- Inox ₹250 -->
+                                    <div onclick="selectStoreReward('Inox Ticket Voucher', 25000, 250, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
+                                        <div class="w-10 h-10 rounded-lg bg-[#D32F2F] flex items-center justify-center text-[9px] font-black text-white tracking-wide font-sans">INOX</div>
+                                        <div class="text-center">
+                                            <span class="block font-black text-white text-lg">₹250</span>
+                                            <span class="text-[10px] text-[#8a8a93] block">Inox Ticket</span>
+                                        </div>
+                                        <button class="store-price-badge px-3 py-1 w-full text-center">25,000 SFX</button>
+                                    </div>
+                                    <!-- Dominos ₹100 -->
+                                    <div onclick="selectStoreReward('Dominos Pizza Voucher', 10000, 100, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
+                                        <svg class="w-10 h-10" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                          <g transform="rotate(45 16 16)">
+                                            <rect x="4" y="8" width="12" height="16" rx="1" fill="#006494"/>
+                                            <rect x="16" y="8" width="12" height="16" rx="1" fill="#E63946"/>
+                                            <line x1="16" y1="8" x2="16" y2="24" stroke="#FFF" stroke-width="1.5"/>
+                                            <circle cx="10" cy="16" r="1.8" fill="#FFF"/>
+                                            <circle cx="22" cy="12" r="1.8" fill="#FFF"/>
+                                            <circle cx="22" cy="20" r="1.8" fill="#FFF"/>
+                                          </g>
+                                        </svg>
+                                        <div class="text-center">
+                                            <span class="block font-black text-white text-lg">₹100</span>
+                                            <span class="text-[10px] text-[#8a8a93] block">Dominos</span>
+                                        </div>
+                                        <button class="store-price-badge px-3 py-1 w-full text-center">10,000 SFX</button>
+                                    </div>
+                                    <!-- Dominos ₹250 -->
+                                    <div onclick="selectStoreReward('Dominos Pizza Voucher', 25000, 250, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
+                                        <svg class="w-10 h-10" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                          <g transform="rotate(45 16 16)">
+                                            <rect x="4" y="8" width="12" height="16" rx="1" fill="#006494"/>
+                                            <rect x="16" y="8" width="12" height="16" rx="1" fill="#E63946"/>
+                                            <line x1="16" y1="8" x2="16" y2="24" stroke="#FFF" stroke-width="1.5"/>
+                                            <circle cx="10" cy="16" r="1.8" fill="#FFF"/>
+                                            <circle cx="22" cy="12" r="1.8" fill="#FFF"/>
+                                            <circle cx="22" cy="20" r="1.8" fill="#FFF"/>
+                                          </g>
+                                        </svg>
+                                        <div class="text-center">
+                                            <span class="block font-black text-white text-lg">₹250</span>
+                                            <span class="text-[10px] text-[#8a8a93] block">Dominos</span>
+                                        </div>
+                                        <button class="store-price-badge px-3 py-1 w-full text-center">25,000 SFX</button>
+                                    </div>
+                                </div>
+
+                                <!-- Featured Amazon Prime Card -->
+                                <div onclick="selectStoreReward('1-Month Amazon Prime', 17900, 179, 'email')" class="store-glass-card p-4.5 rounded-2xl flex items-center justify-between border border-white/5 hover:border-blue-500/30 transition-all cursor-pointer select-none">
+                                    <div class="flex items-center gap-4.5">
+                                        <div class="w-12 h-12 rounded-xl bg-blue-600/10 flex items-center justify-center shrink-0">
+                                            <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                              <rect width="32" height="32" rx="6" fill="#00A8E1"/>
+                                              <text x="50%" y="45%" dominant-baseline="middle" text-anchor="middle" font-family="'Outfit', sans-serif" font-weight="900" font-size="8" fill="#FFF">PRIME</text>
+                                              <path d="M8 21c3.5 1.5 10.5 1.5 14 0" stroke="#FF9900" stroke-width="1.8" stroke-linecap="round"/>
+                                              <path d="M20 19.5l2.2 1.5-2.2 1.5" stroke="#FF9900" stroke-width="1.8" stroke-linejoin="round"/>
+                                            </svg>
+                                        </div>
+                                        <div class="text-left">
+                                            <h4 class="font-bold text-sm text-white leading-tight">1-Month Amazon Prime Membership</h4>
+                                            <p class="text-xs text-[#8a8a93] mt-0.5">17,900 SFX</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-bold text-[#00a8e1] bg-[#00a8e1]/10 border border-[#00a8e1]/20 px-3.5 py-1.5 rounded-xl uppercase tracking-wider">Value ₹179</span>
+                                </div>
+                            </div>
+
+                            <!-- How it works -->
+                            <div class="store-glass-card p-5 rounded-2xl border border-white/5 space-y-4">
+                                <div class="flex items-center gap-2 text-xs font-bold text-[#8a8a93] uppercase tracking-wider">
+                                    <span class="material-symbols-outlined text-sm">info</span>
+                                    <span>How it works</span>
+                                </div>
+                                <div class="space-y-3 text-sm text-left">
+                                    <div class="flex items-start gap-3">
+                                        <div class="w-6 h-6 rounded-full bg-[#8af30b]/10 border border-[#8af30b]/20 flex items-center justify-center shrink-0 mt-0.5">
+                                            <span class="material-symbols-outlined text-[#8af30b] text-[13px]">giftcard</span>
+                                        </div>
+                                        <p class="text-[#8a8a93]">Choose a reward and redeem using your SFX points.</p>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <div class="w-6 h-6 rounded-full bg-[#8af30b]/10 border border-[#8af30b]/20 flex items-center justify-center shrink-0 mt-0.5">
+                                            <span class="material-symbols-outlined text-[#8af30b] text-[13px]">send</span>
+                                        </div>
+                                        <p class="text-[#8a8a93]">The reward code or deal will be sent to you instantly.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sidebar Column (Right, Span 1) -->
+                        <div class="space-y-6">
+                            <!-- Exclusive Brand Deals -->
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-[#8a8a93] text-sm">sell</span>
+                                    <h3 class="text-xs font-bold text-white uppercase tracking-wider">Exclusive Brand Deals</h3>
+                                </div>
+                                <div class="space-y-3">
+                                    <!-- boAt deal -->
+                                    <div onclick="selectStoreReward('boAt 15% OFF Coupon', 100, 15, 'coupon')" class="store-glass-card p-4 rounded-2xl border border-white/5 hover:border-pink-500/20 transition-all flex items-center justify-between cursor-pointer select-none">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-full bg-[#ff3f6c]/10 border border-[#ff3f6c]/20 flex items-center justify-center shrink-0">
+                                                <span class="material-symbols-outlined text-[#ff3f6c] text-xl">headphones</span>
+                                            </div>
+                                            <div class="text-left">
+                                                <h4 class="font-bold text-xs text-white leading-none">15% Off</h4>
+                                                <p class="text-[10px] text-white font-bold mt-1">boAt Audio</p>
+                                                <p class="text-[9px] text-[#8a8a93] mt-0.5">No minimum order value</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center gap-1.5 shrink-0">
+                                            <span class="font-stat-value text-xs text-[#8af30b] bg-[#8af30b]/10 px-2.5 py-1.5 rounded-xl border border-[#8af30b]/20">100 SFX</span>
+                                            <span class="material-symbols-outlined text-[#8a8a93] text-sm">chevron_right</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Myntra deal -->
+                                    <div onclick="selectStoreReward('Myntra ₹100 OFF Coupon', 150, 100, 'coupon')" class="store-glass-card p-4 rounded-2xl border border-white/5 hover:border-orange-500/20 transition-all flex items-center justify-between cursor-pointer select-none">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-full bg-orange-500/10 border border-orange-500/20 flex items-center justify-center shrink-0">
+                                                <img src="icons/myntra.svg" alt="Myntra" class="w-6 h-6 object-contain rounded" />
+                                            </div>
+                                            <div class="text-left">
+                                                <h4 class="font-bold text-xs text-white leading-none">₹100 Off</h4>
+                                                <p class="text-[10px] text-white font-bold mt-1">Myntra Store</p>
+                                                <p class="text-[9px] text-[#8a8a93] mt-0.5">Min purchase ₹699</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center gap-1.5 shrink-0">
+                                            <span class="font-stat-value text-xs text-[#8af30b] bg-[#8af30b]/10 px-2.5 py-1.5 rounded-xl border border-[#8af30b]/20">150 SFX</span>
+                                            <span class="material-symbols-outlined text-[#8a8a93] text-sm">chevron_right</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Ajio deal -->
+                                    <div onclick="selectStoreReward('Ajio 10% OFF Coupon', 100, 10, 'coupon')" class="store-glass-card p-4 rounded-2xl border border-white/5 hover:border-white/20 transition-all flex items-center justify-between cursor-pointer select-none">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center shrink-0 font-black text-[9px] font-mono text-white">AJIO</div>
+                                            <div class="text-left">
+                                                <h4 class="font-bold text-xs text-white leading-none">10% Off</h4>
+                                                <p class="text-[10px] text-white font-bold mt-1">Ajio Store</p>
+                                                <p class="text-[9px] text-[#8a8a93] mt-0.5">On select styles</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center gap-1.5 shrink-0">
+                                            <span class="font-stat-value text-xs text-[#8af30b] bg-[#8af30b]/10 px-2.5 py-1.5 rounded-xl border border-[#8af30b]/20">100 SFX</span>
+                                            <span class="material-symbols-outlined text-[#8a8a93] text-sm">chevron_right</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Promo callout banner -->
+                            <div class="promo-banner p-6 rounded-3xl flex flex-col gap-6 text-left relative overflow-hidden select-none">
+                                <div>
+                                    <h4 class="font-black text-xl text-white tracking-tight uppercase leading-none">More Rewards.</h4>
+                                    <h4 class="font-black text-xl text-[#8af30b] tracking-tight uppercase mt-1">More Benefits.</h4>
+                                </div>
+                                
+                                <div class="space-y-4">
+                                    <div class="flex items-start gap-3">
+                                        <div class="w-8 h-8 rounded-full bg-[#8af30b]/10 flex items-center justify-center shrink-0 mt-0.5">
+                                            <span class="material-symbols-outlined text-[#8af30b] text-base font-bold">bolt</span>
+                                        </div>
+                                        <div class="text-left">
+                                            <h5 class="font-bold text-xs text-white leading-none">Instant Delivery</h5>
+                                            <p class="text-[10px] text-[#8a8a93] mt-1 leading-snug">Rewards delivered instantly to your email.</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex items-start gap-3">
+                                        <div class="w-8 h-8 rounded-full bg-[#8af30b]/10 flex items-center justify-center shrink-0 mt-0.5">
+                                            <span class="material-symbols-outlined text-[#8af30b] text-base font-bold">shield</span>
+                                        </div>
+                                        <div class="text-left">
+                                            <h5 class="font-bold text-xs text-white leading-none">Secure & Trusted</h5>
+                                            <p class="text-[10px] text-[#8a8a93] mt-1 leading-snug">100% safe and secure transactions.</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex items-start gap-3">
+                                        <div class="w-8 h-8 rounded-full bg-[#8af30b]/10 flex items-center justify-center shrink-0 mt-0.5">
+                                            <span class="material-symbols-outlined text-[#8af30b] text-base font-bold">redeem</span>
+                                        </div>
+                                        <div class="text-left">
+                                            <h5 class="font-bold text-xs text-white leading-none">Wide Variety</h5>
+                                            <p class="text-[10px] text-[#8a8a93] mt-1 leading-snug">Choose from 100+ rewards and deals.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Animated Green Chest illustration -->
+                                <div class="relative w-full h-40 flex items-center justify-center overflow-hidden rounded-2xl bg-black/40 border border-[#8af30b]/10">
+                                    <!-- Glowing particles -->
+                                    <div class="absolute inset-0 bg-radial-glowing opacity-60"></div>
+                                    <div class="floating-item item-pct text-xs font-bold text-[#8af30b] border border-[#8af30b]/30 bg-[#8af30b]/10 px-2 py-0.5 rounded-lg select-none">%</div>
+                                    <div class="floating-item item-gift text-[#8af30b] select-none">
+                                        <span class="material-symbols-outlined text-lg">redeem</span>
+                                    </div>
+                                    <div class="floating-item item-ticket text-[#8af30b] select-none">
+                                        <span class="material-symbols-outlined text-lg">local_activity</span>
+                                    </div>
+                                    
+                                    <!-- SVG Chest -->
+                                    <svg class="w-24 h-24 relative z-10 animate-hover" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                      <!-- Open chest base -->
+                                      <path d="M15 50h70v30a5 5 0 01-5 5H20a5 5 0 01-5-5V50z" fill="#080c05" stroke="#8af30b" stroke-width="2.5"/>
+                                      <!-- Chest metal trims -->
+                                      <path d="M25 50v35M75 50v35" stroke="#8af30b" stroke-width="2" stroke-linecap="round"/>
+                                      <!-- Chest lid (open, angled back) -->
+                                      <path d="M15 50C15 35 30 25 50 25s35 10 35 25" stroke="#8af30b" stroke-width="2.5" stroke-linecap="round"/>
+                                      <!-- Inside Chest glow radiating out -->
+                                      <circle cx="50" cy="48" r="16" fill="#8af30b" fill-opacity="0.25" class="animate-pulse-glow"/>
+                                      <path d="M45 42l5-5 5 5M50 37v14" stroke="#8af30b" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+
+            // Entry animation
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.querySelector('div').classList.remove('translate-y-10', 'scale-95');
+            }, 50);
+
+            // Close listeners
+            modal.querySelector('#close-store-modal').addEventListener('click', () => {
+                modal.classList.add('opacity-0');
+                modal.querySelector('div').classList.add('translate-y-10', 'scale-95');
+                setTimeout(() => modal.remove(), 300);
+            });
+
+            // Make selectStoreReward globally accessible inside store modal context
+            window.selectStoreReward = function (rewardName, sfxCost, valAmt, claimType) {
+                const isLoggedIn = window.StepFlux ? StepFlux.isLoggedIn() : (localStorage.getItem('sim_logged_in') === 'true');
+                if (!isLoggedIn) {
+                    window.pendingStoreClaim = { rewardName, sfxCost, valAmt, claimType };
+                    showStoreLoginModal(rewardName, sfxCost, valAmt, claimType);
+                    return;
+                }
+
+                // Close store modal and open details claim modal!
+                modal.classList.add('opacity-0');
+                modal.querySelector('div').classList.add('translate-y-10', 'scale-95');
+                setTimeout(() => {
+                    modal.remove();
+                    openClaimRewardModal(rewardName, sfxCost, valAmt, claimType);
+                }, 300);
+            };
+        }
+
+        function openClaimRewardModal(rewardName, sfxCost, valAmt, claimType) {
+            let labelText = "Email Address";
+            let inputPlaceholder = "Enter email for voucher delivery";
+            let iconName = "featured_video";
+
+            if (rewardName.includes('Google Play')) {
+                inputPlaceholder = "Enter email for Redeem Code delivery";
+                iconName = "sports_esports";
+            } else if (rewardName.includes('Amazon')) {
+                inputPlaceholder = "Enter email for Amazon Gift Card delivery";
+                iconName = "shopping_bag";
+            } else if (rewardName.includes('Flipkart')) {
+                inputPlaceholder = "Enter email for Flipkart Card delivery";
+                iconName = "local_mall";
+            } else {
+                // Coupons
+                labelText = "Email Address";
+                inputPlaceholder = "Enter email for coupon claim confirmation";
+                iconName = "sell";
+            }
+
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 z-[200] flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-md px-container-margin transition-all duration-300 opacity-0';
+
+            modal.innerHTML = `
+                <div class="bg-surface-container-high border border-white/10 p-6 rounded-t-2xl sm:rounded-2xl w-full max-w-md flex flex-col gap-5 scale-95 translate-y-10 sm:translate-y-0 transition-all duration-300 shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-primary-fixed text-3xl">${iconName}</span>
+                            <h2 class="font-headline-md text-xl font-bold uppercase tracking-tight text-on-surface">Claim ${rewardName}</h2>
+                        </div>
+                        <button id="close-claim-modal" class="text-on-surface-variant hover:text-white p-1">
+                            <span class="material-symbols-outlined text-2xl">close</span>
+                        </button>
+                    </div>
+
+                    <div class="bg-surface-container p-4 rounded-xl flex items-center justify-between border border-white/5">
+                        <span class="font-label-bold text-on-surface-variant text-[12px] uppercase">Required Balance</span>
+                        <span class="font-stat-value text-primary-fixed text-lg">${sfxCost.toLocaleString()} SFX</span>
+                    </div>
+
+                    <!-- Input Payout Destination -->
+                    <div class="flex flex-col gap-2">
+                        <label class="font-label-bold text-[12px] uppercase text-on-surface-variant">${labelText}</label>
+                        <input type="email" id="payout-destination-input" placeholder="${inputPlaceholder}" 
+                            class="w-full bg-surface-container-low border border-white/10 rounded-xl px-4 py-3 text-on-surface font-body-md focus:border-primary-fixed focus:ring-1 focus:ring-primary-fixed outline-none transition-colors" />
+                    </div>
+
+                    <!-- Status / Validation Messages -->
+                    <div id="payout-validation-msg" class="text-error text-center font-label-bold text-[12px] min-h-[18px]"></div>
+
+                    <!-- Confirm Payout Action Button -->
+                    <button id="confirm-payout-btn" disabled class="w-full bg-surface-container text-on-surface-variant font-label-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-all uppercase cursor-not-allowed">
+                        Confirm Claim
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+
+            const inputEl = modal.querySelector('#payout-destination-input');
+            const validationMsg = modal.querySelector('#payout-validation-msg');
+            const confirmBtn = modal.querySelector('#confirm-payout-btn');
+
+            const validateClaimInput = () => {
+                const destinationVal = inputEl.value.trim();
+                validationMsg.textContent = "";
+
+                if (currentBalance < sfxCost) {
+                    validationMsg.textContent = "⚠️ INSUFFICIENT BALANCE! WALK MORE TO CLAIM.";
+                    confirmBtn.disabled = true;
+                    confirmBtn.className = "w-full bg-surface-container text-on-surface-variant font-label-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-all uppercase cursor-not-allowed";
+                    return;
+                }
+
+                // Simple email verification regex
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (destinationVal === "" || !emailRegex.test(destinationVal)) {
+                    validationMsg.textContent = "⚠️ PLEASE ENTER A VALID EMAIL ADDRESS.";
+                    confirmBtn.disabled = true;
+                    confirmBtn.className = "w-full bg-surface-container text-on-surface-variant font-label-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-all uppercase cursor-not-allowed";
+                    return;
+                }
+
+                // If valid
+                confirmBtn.disabled = false;
+                confirmBtn.className = "w-full bg-primary-container text-on-primary-container font-label-bold py-4 rounded-xl flex items-center justify-center gap-2 active:scale-95 transition-all shadow-[0_4px_15px_rgba(202,243,0,0.15)] uppercase cursor-pointer";
+            };
+
+            inputEl.addEventListener('input', validateClaimInput);
+
+            // Trigger validation once at the start in case they have zero balance
+            validateClaimInput();
+
+            confirmBtn.addEventListener('click', () => {
+                const destinationVal = inputEl.value.trim();
+                const mainContent = modal.querySelector('div');
+                mainContent.innerHTML = `
+                    <div class="flex flex-col items-center justify-center py-10 gap-6 text-center">
+                        <div class="relative w-16 h-16 flex items-center justify-center">
+                            <div class="absolute inset-0 rounded-full border-4 border-primary-fixed/20 border-t-primary-fixed animate-spin"></div>
+                            <span class="material-symbols-outlined text-primary-fixed text-3xl animate-pulse">lock</span>
+                        </div>
+                        <div>
+                            <h3 class="font-headline-md text-lg text-white font-bold uppercase tracking-wide">Processing Secure Claim</h3>
+                            <p class="text-on-surface-variant text-[13px] mt-2 font-label-bold" id="payout-loading-status">Verifying walk history and step records...</p>
+                        </div>
+                    </div>
+                `;
+
+                const statusEl = mainContent.querySelector('#payout-loading-status');
+                setTimeout(() => { if (statusEl) statusEl.textContent = "Checking wallet reserves..."; }, 800);
+                setTimeout(() => { if (statusEl) statusEl.textContent = "Deducting SFX coins natively..."; }, 1600);
+                setTimeout(() => { if (statusEl) statusEl.textContent = "Securing your reward voucher..."; }, 2400);
+
+                setTimeout(() => {
+                    let giftCode = "";
+                    let pin = "";
+                    let cardNo = "";
+                    let status = claimType === 'coupon' ? 'completed' : 'pending';
+                    const isInstant = claimType === 'coupon';
+                    let success = false;
+
+                    if (window.StepFlux) {
+                        const response = StepFlux.recordStoreRedemption(rewardName, sfxCost, valAmt, destinationVal, claimType);
+                        if (response && response !== "") {
+                            try {
+                                const parsed = JSON.parse(response);
+                                giftCode = parsed.giftCode || "";
+                                pin = parsed.pin || "";
+                                cardNo = parsed.cardNo || "";
+                                if (parsed.status) {
+                                    status = parsed.status;
+                                }
+                                success = true;
+                            } catch (e) {
+                                // Fallback for simple string response compatibility
+                                giftCode = response;
+                                pin = isInstant ? '102938' : '';
+                                cardNo = isInstant ? '60012' + Math.floor(10000000000 + Math.random() * 90000000000) : '';
+                                success = true;
+                            }
+                        }
+                        if (success) {
+                            currentBalance = parseFloat(StepFlux.getWalletBalance());
+                        }
+                    } else {
+                        // Browser preview mode fallback
+                        giftCode = isInstant ? "SFXBOAT15" : "PENDING";
+                        pin = isInstant ? '102938' : '';
+                        cardNo = isInstant ? '60012' + Math.floor(10000000000 + Math.random() * 90000000000) : '';
+                        success = true;
+                    }
+
+                    if (success) {
+                        // Success! Append to earning history
+                        const history = getWalletHistory();
+                        const newTx = {
+                            id: Date.now(),
+                            title: `Claimed ${rewardName}`,
+                            time: 'Just Now',
+                            type: 'redeem',
+                            amount: -sfxCost,
+                            status: status,
+                            rewardName: rewardName,
+                            valAmt: valAmt,
+                            destination: destinationVal,
+                            giftCode: giftCode,
+                            pin: pin,
+                            cardNo: cardNo
+                        };
+                        history.unshift(newTx);
+                        saveWalletHistory(history);
+
+                        if (claimType === 'email') {
+                            mainContent.innerHTML = `
+                                <div class="flex flex-col items-center justify-center py-8 gap-5 text-center">
+                                    <div class="w-20 h-20 rounded-full bg-primary-container/20 flex items-center justify-center text-primary-fixed shadow-[0_0_40px_rgba(202,243,0,0.35)] animate-bounce">
+                                        <span class="material-symbols-outlined text-5xl font-extrabold">check_circle</span>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-headline-md text-2xl text-on-background font-extrabold uppercase tracking-tight">Claim Successful!</h3>
+                                        <p class="text-on-surface-variant text-body-md mt-2">Voucher has been reserved. Your code will be sent to <span class="text-white font-bold">${destinationVal}</span> within 24 hours.</p>
+                                    </div>
+                                    <button id="close-success-btn" class="w-full bg-primary-container text-on-primary-container font-label-bold py-3.5 rounded-xl uppercase">Done</button>
+                                </div>
+                            `;
+                        } else {
+                            // Coupon type: show code instantly!
+                            mainContent.innerHTML = `
+                                <div class="flex flex-col items-center justify-center py-6 gap-5 text-center">
+                                    <div class="w-20 h-20 rounded-full bg-primary-container/20 flex items-center justify-center text-primary-fixed shadow-[0_0_40px_rgba(202,243,0,0.35)]">
+                                        <span class="material-symbols-outlined text-5xl font-extrabold">local_activity</span>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-headline-md text-2xl text-on-background font-extrabold uppercase tracking-tight">Coupon Claimed!</h3>
+                                        <p class="text-on-surface-variant text-body-md mt-2">Use this code at checkout to claim your discount:</p>
+                                    </div>
+                                    <div class="w-full bg-surface-container-highest p-4 rounded-xl flex items-center justify-between border border-white/10">
+                                        <span id="coupon-raw-code" class="font-mono text-xl text-primary-fixed font-bold tracking-wider select-all">${giftCode}</span>
+                                        <button onclick="navigator.clipboard.writeText('${giftCode}'); alert('Code copied! 📋');" class="text-xs bg-white/10 hover:bg-white/20 text-white font-bold px-3 py-1.5 rounded-lg active:scale-95 transition-all">Copy</button>
+                                    </div>
+                                    <button id="close-success-btn" class="w-full bg-primary-container text-on-primary-container font-label-bold py-3.5 rounded-xl uppercase">Done</button>
+                                </div>
+                            `;
+                        }
+
+                        mainContent.querySelector('#close-success-btn').addEventListener('click', () => {
+                            modal.classList.add('opacity-0');
+                            mainContent.classList.add('scale-95');
+                            setTimeout(() => {
+                                modal.remove();
+                                initWallet(); // Reload balance and list!
+                            }, 300);
+                        });
+
+                        if (window.StepFlux) {
+                            StepFlux.showToast(`Claim of ${rewardName} Successful! 🎁`);
+                        }
+                    } else {
+                        mainContent.innerHTML = `
+                            <div class="flex flex-col items-center justify-center py-8 gap-5 text-center">
+                                    <div class="w-20 h-20 rounded-full bg-error-container/20 flex items-center justify-center text-error shadow-[0_0_40px_rgba(255,180,171,0.3)]">
+                                        <span class="material-symbols-outlined text-5xl">cancel</span>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-headline-md text-xl text-error font-extrabold uppercase tracking-tight">Claim Failed</h3>
+                                        <p class="text-on-surface-variant text-body-md mt-2">Deduction failed. Check your wallet balance and try again.</p>
+                                    </div>
+                                    <button id="close-error-btn" class="w-full bg-surface-container text-white font-label-bold py-3.5 rounded-xl uppercase">Close</button>
+                            </div>
+                        `;
+                        mainContent.querySelector('#close-error-btn').addEventListener('click', () => {
+                            modal.classList.add('opacity-0');
+                            mainContent.classList.add('scale-95');
+                            setTimeout(() => modal.remove(), 300);
+                        });
+                    }
+                }, 3200);
+            });
+
+            // Entry animation
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.querySelector('div').classList.remove('translate-y-10', 'scale-95');
+            }, 50);
+
+            // Close modal
+            modal.querySelector('#close-claim-modal').addEventListener('click', () => {
+                modal.classList.add('opacity-0');
+                modal.querySelector('div').classList.add('translate-y-10', 'scale-95');
+                setTimeout(() => modal.remove(), 300);
+            });
+        }
+
+        // ==================== PREMIUM VOUCHER DETAIL VIEW (SCREENSHOT REPLICA) ====================
+        function showVoucherModal(historyIndex) {
+            const history = getWalletHistory();
+            const tx = history[historyIndex];
+            if (!tx || tx.type !== 'redeem') return;
+
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 z-[250] flex items-end sm:items-center justify-center bg-black/90 backdrop-blur-md px-container-margin transition-all duration-300 opacity-0';
+
+            const rewardTitle = tx.rewardName || tx.title.replace('Claimed ', '');
+            const valueAmount = tx.valAmt || 50;
+            const status = tx.status || 'pending';
+            const cardNo = tx.cardNo || '6001220250185293';
+            const pin = tx.pin || '155196';
+            const giftCode = tx.giftCode || 'AMZN-PLAY-STEPFLUX';
+
+            // Determine brand accent colors and icons
+            let brandColor = 'from-orange-500 to-yellow-500';
+            let brandLogo = '🛍️';
+            let brandUrl = 'https://www.amazon.in';
+            let bgCircleColor = 'bg-orange-600';
+
+            if (rewardTitle.includes('Google Play') || rewardTitle.includes('Play Code')) {
+                brandColor = 'from-green-500 via-blue-500 to-red-500';
+                brandLogo = '🎮';
+                brandUrl = 'https://play.google.com/redeem';
+                bgCircleColor = 'bg-blue-600';
+            } else if (rewardTitle.includes('Amazon')) {
+                brandColor = 'from-[#FF9900] to-[#146B93]';
+                brandLogo = '📦';
+                brandUrl = 'https://www.amazon.in/gp/css/gc/payment/view-gc-balance';
+                bgCircleColor = 'bg-orange-500';
+            } else if (rewardTitle.includes('Flipkart')) {
+                brandColor = 'from-blue-600 to-yellow-400';
+                brandLogo = '🛒';
+                brandUrl = 'https://www.flipkart.com/rv/giftcard/redeem';
+                bgCircleColor = 'bg-blue-700';
+            } else if (rewardTitle.includes('boAt')) {
+                brandColor = 'from-red-600 to-black';
+                brandLogo = '🎧';
+                brandUrl = 'https://www.boat-lifestyle.com';
+                bgCircleColor = 'bg-red-700';
+            } else if (rewardTitle.includes('Myntra')) {
+                brandColor = 'from-pink-500 via-purple-600 to-red-500';
+                brandLogo = '👗';
+                brandUrl = 'https://www.myntra.com';
+                bgCircleColor = 'bg-purple-600';
+            } else if (rewardTitle.includes('Ajio')) {
+                brandColor = 'from-teal-600 to-[#2F3E46]';
+                brandLogo = '👜';
+                brandUrl = 'https://www.ajio.com';
+                bgCircleColor = 'bg-teal-700';
+            }
+
+            let mainBodyHTML = '';
+
+            if (status === 'pending') {
+                mainBodyHTML = `
+                    <!-- Pending/Processing View -->
+                    <div class="flex flex-col items-center justify-center py-10 px-4 text-center gap-5">
+                        <div class="w-16 h-16 rounded-full bg-yellow-500/10 flex items-center justify-center text-yellow-500 border border-yellow-500/20 animate-pulse">
+                            <span class="material-symbols-outlined text-4xl">pending_actions</span>
+                        </div>
+                        <div>
+                            <h3 class="font-headline-md text-xl text-white font-extrabold uppercase tracking-wide">Processing Order</h3>
+                            <p class="text-on-surface-variant text-sm mt-2 leading-relaxed">
+                                We are verifying your walk session activity records. Your gift voucher will be processed and visible right here within <strong class="text-white">24 hours</strong>.
+                            </p>
+                        </div>
+                        <div class="bg-surface-container w-full p-4 rounded-xl border border-white/5 text-left text-xs space-y-1">
+                            <p class="text-on-surface-variant"><span class="font-bold text-white">Item:</span> ${rewardTitle}</p>
+                            <p class="text-on-surface-variant"><span class="font-bold text-white">Email:</span> ${tx.destination || 'User Account'}</p>
+                            <p class="text-on-surface-variant"><span class="font-bold text-white">Cost:</span> ${Math.abs(tx.amount)} SFX</p>
+                        </div>
+                        <button id="close-voucher-modal" class="w-full bg-white/5 hover:bg-white/10 text-white font-label-bold py-4 rounded-xl uppercase">Close</button>
+                    </div>
+                `;
+            } else {
+                // Completed Card (Matches Screenshot style exactly!)
+                mainBodyHTML = `
+                    <div class="flex justify-between items-center px-1">
+                        <h2 class="font-headline-md text-2xl font-black uppercase tracking-tight text-white">${rewardTitle.split(' ')[0]}</h2>
+                        <button id="close-voucher-modal" class="text-on-surface-variant hover:text-white p-1">
+                            <span class="material-symbols-outlined text-2xl">close</span>
+                        </button>
+                    </div>
+
+                    <!-- Voucher Card Banner -->
+                    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br ${brandColor} p-6 aspect-[1.6/1] flex flex-col justify-between shadow-2xl border border-white/10 select-none">
+                        <!-- Card Header Circle Logo -->
+                        <div class="flex justify-between items-start">
+                            <div class="w-14 h-14 rounded-full ${bgCircleColor} border-2 border-white/20 flex items-center justify-center text-3xl shadow-lg">
+                                ${brandLogo}
+                            </div>
+                            <span class="font-mono text-xs text-white/50 tracking-wider">STEPFLUX REWARD</span>
+                        </div>
+
+                        <!-- Card Value display -->
+                        <div class="text-center pb-2">
+                            <p class="font-label-bold text-[11px] text-white/70 uppercase tracking-widest">GIFT CARD WORTH</p>
+                            <h3 class="font-stat-value text-5xl text-white font-black tracking-tight mt-1">₹${valueAmount}</h3>
+                        </div>
+
+                        <!-- Card Watermark decoration -->
+                        <div class="absolute -right-10 -bottom-10 w-24 h-24 bg-white/10 rounded-full blur-xl"></div>
+                    </div>
+
+                    <!-- Voucher Details (Replica) -->
+                    <div class="bg-surface-container rounded-2xl border border-white/5 p-1 divide-y divide-white/5">
+                        
+                        <!-- Card No / Code Row -->
+                        <div class="flex justify-between items-center p-4">
+                            <div class="flex flex-col gap-0.5">
+                                <span class="font-label-bold text-[11px] text-on-surface-variant uppercase tracking-wider">Voucher / Card Code</span>
+                                <span id="voucher-code-text" class="font-mono text-md text-white font-bold select-all">${giftCode}</span>
+                            </div>
+                            <button onclick="copyToClipboard('${giftCode}', 'Code Copied!')" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 text-on-surface-variant hover:text-white flex items-center justify-center transition-all active:scale-90">
+                                <span class="material-symbols-outlined text-lg">content_copy</span>
+                            </button>
+                        </div>
+
+                        <!-- PIN Row (If present) -->
+                        <div class="flex justify-between items-center p-4">
+                            <div class="flex flex-col gap-0.5">
+                                <span class="font-label-bold text-[11px] text-on-surface-variant uppercase tracking-wider">Security PIN</span>
+                                <span id="voucher-pin-text" class="font-mono text-md text-white font-bold tracking-widest select-all">${pin}</span>
+                            </div>
+                            <button onclick="copyToClipboard('${pin}', 'PIN Copied!')" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 text-on-surface-variant hover:text-white flex items-center justify-center transition-all active:scale-90">
+                                <span class="material-symbols-outlined text-lg">content_copy</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col gap-3">
+                        <a href="${brandUrl}" target="_blank" class="w-full bg-primary-container text-on-primary-container font-label-bold py-4 rounded-xl flex items-center justify-center gap-2 active:scale-95 transition-all shadow-[0_4px_15px_rgba(202,243,0,0.15)] uppercase text-center font-bold tracking-wider font-bold">
+                            Redeem Now <span class="material-symbols-outlined text-md">open_in_new</span>
+                        </a>
+
+                        <button onclick="shareVoucher('${rewardTitle}', '₹${valueAmount}')" class="w-full bg-white/5 hover:bg-white/10 text-white font-label-bold py-3 rounded-xl flex items-center justify-center gap-2 transition-all active:scale-95 font-bold uppercase text-xs">
+                            <span class="material-symbols-outlined text-sm">share</span> Share
+                        </button>
+                    </div>
+                `;
+            }
+
+            modal.innerHTML = `
+                <div class="bg-surface-container-high border border-white/10 p-6 rounded-t-3xl sm:rounded-3xl w-full max-w-md flex flex-col gap-5 scale-95 translate-y-10 sm:translate-y-0 transition-all duration-300 shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
+                    ${mainBodyHTML}
+                </div>
+            `;
+
+            document.body.appendChild(modal);
+
+            // Entry animation
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.querySelector('div').classList.remove('translate-y-10', 'scale-95');
+            }, 50);
+
+            // Close
+            modal.querySelector('#close-voucher-modal').addEventListener('click', () => {
+                modal.classList.add('opacity-0');
+                modal.querySelector('div').classList.add('translate-y-10', 'scale-95');
+                setTimeout(() => modal.remove(), 300);
+            });
+
+            // Global utility copy function internally
+            window.copyToClipboard = function (text, toastMsg) {
+                navigator.clipboard.writeText(text);
+                if (window.StepFlux) {
+                    StepFlux.showToast(toastMsg + " 📋");
+                } else {
+                    alert(toastMsg);
+                }
+            };
+
+            window.shareVoucher = function (title, value) {
+                const shareText = `Woohoo! 🎉 I just earned a ${title} voucher worth ${value} by walking on StepFlux app! 🏃💨 Join me, track your steps, and get real-world rewards! 🎁`;
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'StepFlux Reward Claimed!',
+                        text: shareText,
+                        url: 'https://play.google.com/store'
+                    });
+                } else {
+                    navigator.clipboard.writeText(shareText);
+                    alert("Share text copied to clipboard! Share it with your friends! 👥");
+                }
+            };
+        }
+
+        function initThemeState() {
+            let isDarkMode = false;
+            if (window.StepFlux && typeof window.StepFlux.getThemeMode === 'function') {
+                isDarkMode = window.StepFlux.getThemeMode() === 'dark';
+            } else {
+                isDarkMode = localStorage.getItem('theme_mode') === 'dark';
+            }
+            
+            let styleTag = document.getElementById('light-mode-styles');
+            if (isDarkMode) {
+                document.documentElement.classList.add('dark');
+                if (styleTag) styleTag.remove();
+            } else {
+                document.documentElement.classList.remove('dark');
+                if (!styleTag) {
+                    styleTag = document.createElement('style');
+                    styleTag.id = 'light-mode-styles';
+                    styleTag.innerHTML = `
+                        body { background-color: #f4f6f9 !important; color: #1e293b !important; }
+                        header { background-color: #f4f6f9 !important; }
+                        header h1 { color: #1e293b !important; }
+                        .bg-surface-container { background-color: #ffffff !important; border: 1px solid rgba(0, 0, 0, 0.05) !important; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03) !important; }
+                        .bg-surface-container-low { background-color: #f8fafc !important; border: 1px solid rgba(0, 0, 0, 0.05) !important; }
+                        .bg-surface-container-high { background-color: #ffffff !important; border: 1px solid rgba(0, 0, 0, 0.05) !important; }
+                        .bg-surface-container-highest { background-color: #e2e8f0 !important; }
+                        .text-on-surface { color: #1e293b !important; }
+                        .text-on-surface-variant { color: #64748b !important; }
+                        .text-on-background { color: #1e293b !important; }
+                        .text-white { color: #0f172a !important; }
+                        #balance-amount { color: #84cc16 !important; }
+                        nav { background-color: #ffffff !important; border-top: 1px solid rgba(0, 0, 0, 0.05) !important; box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.03) !important; }
+                        nav a { color: #64748b !important; }
+                        nav a.bg-primary-container { background-color: #caf300 !important; color: #171e00 !important; }
+                        h1.text-on-surface { color: #1e293b !important; }
+                    `;
+                    document.head.appendChild(styleTag);
+                }
+            }
+        }
+
+        // Initialize on DOM Load
+        document.addEventListener('DOMContentLoaded', () => {
+            initThemeState();
+            window.loadWalletData = initWallet;
+            initWallet();
+            setupPremiumFeatures();
+
+            // Screen Rewarded Ad on Open (max 5/day check handles in native bridge)
+            if (window.StepFlux) {
+                StepFlux.showScreenRewardedAd('wallet');
+            }
+
+            // Universal Back/Navigation Ad Interception
+            let pendingNavigationUrl = null;
+            window.proceedWithNavigation = function() {
+                if (pendingNavigationUrl) {
+                    window.location.href = pendingNavigationUrl;
+                }
+            };
+
+            const navLinks = document.querySelectorAll('nav a, a[href*="code.html"]');
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const targetUrl = link.getAttribute('href');
+                    if (window.StepFlux && targetUrl && targetUrl.includes('code.html')) {
+                        const currentScreenDir = window.location.pathname.split('/').slice(-2, -1)[0];
+                        const targetScreenDir = targetUrl.split('/').slice(-2, -1)[0];
+                        if (currentScreenDir && targetScreenDir && currentScreenDir !== targetScreenDir) {
+                            e.preventDefault();
+                            pendingNavigationUrl = targetUrl;
+                            StepFlux.triggerBackNavigationAd();
+                        }
+                    }
+                });
+            });
+
+            // Setup balance float hover effects
+            const card = document.querySelector('section.relative.overflow-hidden.rounded-xl');
+            if (card) {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = (y - centerY) / 20;
+                    const rotateY = (centerX - x) / 20;
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg)`;
+                });
+                card.style.transition = 'transform 0.1s ease-out';
+            }
+        });
+
+        // ==================== PREMIUM ENHANCEMENTS CONTROLLERS ====================
+
+        function toggleNotificationDrawer() {
+            const drawer = document.getElementById('notification-drawer');
+            const backdrop = document.getElementById('notification-backdrop');
+            if (drawer.classList.contains('translate-x-full')) {
+                drawer.classList.remove('translate-x-full');
+                backdrop.classList.remove('pointer-events-none', 'opacity-0');
+                backdrop.classList.add('opacity-100');
+            } else {
+                drawer.classList.add('translate-x-full');
+                backdrop.classList.add('pointer-events-none', 'opacity-0');
+                backdrop.classList.remove('opacity-100');
+            }
+        }
+
+        function loadNotifications() {
+            const container = document.getElementById('notifications-list-container');
+            if (!container) return;
+
+            const notifications = [
+                { title: "🔥 5 Day Streak Active!", desc: "Walk today to keep your streak alive and claim +25 SFX weekly bonus.", time: "1 hour ago", icon: "local_fire_department", color: "text-tertiary-fixed-dim" },
+                { title: "💰 Coins Credited", desc: "You received +5.00 SFX coins for watching a rewarded video ad.", time: "4 hours ago", icon: "monetization_on", color: "text-primary-fixed" },
+                { title: "🚶‍♂️ Session Saved Successfully", desc: "Your walk was saved to history. Coins credited to your wallet.", time: "Yesterday", icon: "check_circle", color: "text-primary-fixed" },
+                { title: "🎉 Welcome to StepFlux!", desc: "Get walking outdoors with GPS, count steps, and cash out premium discount coupons.", time: "3 days ago", icon: "emoji_events", color: "text-tertiary-fixed-dim" }
+            ];
+
+            container.innerHTML = notifications.map(n => `
+                <div class="bg-surface-container-high border border-white/5 p-3 rounded-xl flex gap-3">
+                    <div class="w-8 h-8 rounded-full bg-surface-bright flex items-center justify-center shrink-0 ${n.color}">
+                        <span class="material-symbols-outlined text-lg">${n.icon}</span>
+                    </div>
+                    <div class="flex-grow">
+                        <p class="text-xs font-label-bold text-on-surface leading-tight">${n.title}</p>
+                        <p class="text-[10px] text-on-surface-variant mt-1 leading-snug">${n.desc}</p>
+                        <p class="text-[9px] text-on-surface-variant/40 mt-1 uppercase font-bold">${n.time}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function setupPremiumFeatures() {
+            const drawerHTML = `
+                <div id="notification-drawer" class="fixed inset-y-0 right-0 z-[250] w-80 bg-[#171c25] border-l border-white/10 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
+                    <div class="flex justify-between items-center p-4 border-b border-white/5">
+                        <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary-fixed">notifications</span>
+                            <span class="font-headline-md text-sm font-bold uppercase tracking-wider text-on-surface">Notifications</span>
+                        </div>
+                        <button onclick="toggleNotificationDrawer()" class="text-on-surface-variant hover:text-white p-1">
+                            <span class="material-symbols-outlined">close</span>
+                        </button>
+                    </div>
+                    <div class="flex-grow overflow-y-auto p-4 space-y-3" id="notifications-list-container">
+                    </div>
+                </div>
+                <div id="notification-backdrop" onclick="toggleNotificationDrawer()" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[240] opacity-0 pointer-events-none transition-opacity duration-300"></div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', drawerHTML);
+            loadNotifications();
+        }
+
+        function openReferralModal() {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 z-[200] flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-md px-container-margin transition-all duration-300 opacity-0';
+            modal.innerHTML = `
+                <div class="bg-[#171c25] border border-white/10 p-6 rounded-t-2xl sm:rounded-2xl w-full max-w-sm flex flex-col gap-4 scale-95 translate-y-10 sm:translate-y-0 transition-all duration-300 shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+                    <div class="flex justify-between items-center border-b border-white/5 pb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary-fixed">group_add</span>
+                            <h2 class="font-headline-md text-lg font-bold uppercase tracking-tight text-on-surface">Refer & Earn</h2>
+                        </div>
+                        <button id="close-referral-modal" class="text-on-surface-variant hover:text-white p-1">
+                            <span class="material-symbols-outlined text-2xl">close</span>
+                        </button>
+                    </div>
+                    
+                    <div class="flex flex-col gap-3 my-2 text-center">
+                        <p class="text-xs text-on-surface-variant">Share your code with friends. When they enter it, both of you get <span class="text-primary-fixed font-bold">+100 SFX Coins</span>!</p>
+                        
+                        <!-- My Code Box -->
+                        <div class="bg-surface-container p-3 rounded-xl border border-white/5 flex items-center justify-between">
+                            <div class="text-left">
+                                <span class="text-[9px] text-on-surface-variant uppercase font-bold">Your Share Code</span>
+                                <p class="font-mono font-bold text-white tracking-widest text-md mt-0.5">FLUXWALK</p>
+                            </div>
+                            <button onclick="copyToClipboard('FLUXWALK', 'Referral Code Copied!')" class="bg-primary-container text-on-primary-container text-xs px-3.5 py-2 rounded-lg font-label-bold uppercase">Copy</button>
+                        </div>
+                        
+                        <div class="h-[1px] bg-white/5 my-1"></div>
+                        
+                        <!-- Enter Code Box -->
+                        <div class="flex flex-col gap-2 text-left">
+                            <label class="text-[9px] text-on-surface-variant uppercase font-bold tracking-wider">Enter Friend's Referral Code</label>
+                            <div class="flex gap-2">
+                                <input type="text" placeholder="CODE123" id="ref-input-box" class="flex-grow bg-surface-container border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-on-surface focus:border-primary-fixed outline-none uppercase font-mono tracking-widest" />
+                                <button onclick="redeemFriendReferral()" class="bg-primary-container text-on-primary-container text-xs px-4 py-2.5 rounded-xl font-label-bold uppercase">Apply</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.querySelector('div').classList.remove('translate-y-10', 'scale-95');
+            }, 50);
+
+            modal.querySelector('#close-referral-modal').addEventListener('click', () => {
+                modal.classList.add('opacity-0');
+                modal.querySelector('div').classList.add('translate-y-10', 'scale-95');
+                setTimeout(() => modal.remove(), 300);
+            });
+        }
+
+        function redeemFriendReferral() {
+            const input = document.getElementById('ref-input-box');
+            if (!input) return;
+            const code = input.value.trim().toUpperCase();
+            if (code === '') {
+                showToast("Please enter a code!");
+                return;
+            }
+
+            const claimedKey = 'referral_claimed_' + (window.StepFlux ? StepFlux.getUserEmail() : 'sim');
+            if (localStorage.getItem(claimedKey) === 'true') {
+                showToast("You have already redeemed a referral code!");
+                return;
+            }
+
+            if (code === 'STITCH100' || code === 'BRO2026' || code === 'FLUXWALK') {
+                localStorage.setItem(claimedKey, 'true');
+                
+                if (window.StepFlux) {
+                    StepFlux.addEarningWithTitle(100.0, "Referral Claim (" + code + ")");
+                    setTimeout(() => initWallet(), 800);
+                } else {
+                    let balance = parseFloat(localStorage.getItem('wallet_balance_sim') || '0');
+                    balance += 100;
+                    localStorage.setItem('wallet_balance_sim', balance);
+                    currentBalance = balance;
+                    updateBalanceUI();
+                    
+                    const history = JSON.parse(localStorage.getItem('wallet_history') || '[]');
+                    const newTx = { id: Date.now(), title: 'Referral Credit (' + code + ')', time: 'Just Now', type: 'referral', amount: 100.0 };
+                    localStorage.setItem('wallet_history', JSON.stringify([newTx, ...history]));
+                    renderHistoryList();
+                }
+                
+                const modal = document.querySelector('#close-referral-modal').closest('.fixed');
+                modal.classList.add('opacity-0');
+                modal.querySelector('div').classList.add('translate-y-10', 'scale-95');
+                setTimeout(() => modal.remove(), 300);
+                
+                alert("Referral code applied! +100 SFX credited successfully! 🎉");
+            } else {
+                showToast("Invalid code! Try STITCH100 or BRO2026.");
+            }
+        }
+
+        window.pendingStoreClaim = null;
+
+        function showStoreLoginModal(rewardName, sfxCost, valAmt, claimType) {
+            const modal = document.createElement('div');
+            modal.id = 'store-login-modal';
+            modal.className = 'fixed inset-0 z-[250] flex items-end sm:items-center justify-center bg-black/85 backdrop-blur-md px-container-margin transition-all duration-300 opacity-0';
+            
+            modal.innerHTML = `
+                <div class="bg-[#171c25] border border-white/10 p-6 sm:p-8 rounded-t-3xl sm:rounded-3xl w-full max-w-sm flex flex-col gap-5 scale-95 translate-y-10 sm:translate-y-0 transition-all duration-300 shadow-[0_20px_50px_rgba(0,0,0,0.6)] text-white">
+                    <div class="flex justify-between items-center pb-2 border-b border-white/5">
+                        <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary-fixed text-2xl font-bold">lock</span>
+                            <h2 class="font-headline-md text-sm font-bold uppercase tracking-wide text-on-surface">Login Required</h2>
+                        </div>
+                        <button id="close-store-login" class="text-on-surface-variant hover:text-white p-1">
+                            <span class="material-symbols-outlined text-2xl">close</span>
+                        </button>
+                    </div>
+                    
+                    <div class="flex flex-col gap-4 text-center my-2">
+                        <div class="w-14 h-14 rounded-full bg-primary-container/10 flex items-center justify-center text-primary-fixed mx-auto">
+                            <span class="material-symbols-outlined text-2xl font-bold">login</span>
+                        </div>
+                        <p class="text-xs text-on-surface-variant leading-relaxed">
+                            To claim <strong class="text-white">${rewardName}</strong>, you must sign in first. This securely registers your request so the admin can approve and deliver your reward to you.
+                        </p>
+                    </div>
+
+                    <!-- Actions Stack -->
+                    <div class="flex flex-col gap-3">
+                        <button onclick="handleStoreGoogleLogin()" class="w-full bg-primary-container text-on-primary-container h-12 rounded-xl flex items-center justify-center gap-2 active:scale-95 transition-transform font-bold text-xs uppercase tracking-wider">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/>
+                                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.66l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 6.36l3.66 2.84c.87-2.6 3.3-4.53 12-4.53z"/>
+                            </svg>
+                            Continue with Google
+                        </button>
+                        
+                        <button onclick="handleStorePhoneLogin()" class="w-full border border-primary-fixed text-primary-fixed bg-transparent h-12 rounded-xl flex items-center justify-center gap-2 active:scale-95 transition-transform font-bold text-xs uppercase tracking-wider">
+                            <span class="material-symbols-outlined text-lg">smartphone</span>
+                            Login with Phone
+                        </button>
+                        
+                        <button id="cancel-store-login" class="w-full bg-white/5 hover:bg-white/10 text-white h-11 rounded-xl text-xs uppercase tracking-wide transition-all mt-1">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.querySelector('div').classList.remove('translate-y-10', 'scale-95');
+            }, 50);
+
+            const closeAction = () => {
+                window.pendingStoreClaim = null;
+                modal.classList.add('opacity-0');
+                modal.querySelector('div').classList.add('translate-y-10', 'scale-95');
+                setTimeout(() => modal.remove(), 300);
+            };
+
+            modal.querySelector('#close-store-login').addEventListener('click', closeAction);
+            modal.querySelector('#cancel-store-login').addEventListener('click', closeAction);
+            
+            window.handleStoreGoogleLogin = function() {
+                if (window.StepFlux) {
+                    StepFlux.showToast("Opening Google Sign-In... 🔐");
+                    StepFlux.startGoogleLogin();
+                } else {
+                    localStorage.setItem('sim_logged_in', 'true');
+                    localStorage.setItem('wallet_balance_sim', '1240');
+                    alert("Simulated login! Reloading...");
+                    initWallet();
+                }
+            };
+            
+            window.handleStorePhoneLogin = function() {
+                if (window.StepFlux) {
+                    StepFlux.startPhoneLogin();
+                } else {
+                    localStorage.setItem('sim_logged_in', 'true');
+                    localStorage.setItem('wallet_balance_sim', '1240');
+                    alert("Simulated login! Reloading...");
+                    initWallet();
+                }
+            };
+        }
+
+        function showToast(msg) {
+            if (window.StepFlux) {
+                StepFlux.showToast(msg);
+            } else {
+                const toast = document.createElement('div');
+                toast.className = 'fixed bottom-24 left-1/2 -translate-x-1/2 z-[300] bg-surface-container border border-white/10 px-4 py-2.5 rounded-xl shadow-2xl text-xs text-primary-fixed font-bold uppercase tracking-wider animate-bounce';
+                toast.textContent = msg;
+                document.body.appendChild(toast);
+                setTimeout(() => toast.remove(), 2500);
+            }
+        }
+    </script>
+</body>
+
+</html>

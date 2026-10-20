@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="left" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF3E6C" />
+      <stop offset="100%" stop-color="#FF8E3C" />
+    </linearGradient>
+    <linearGradient id="right" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF3E6C" />
+      <stop offset="100%" stop-color="#793E92" />
+    </linearGradient>
+  </defs>
+  <!-- Main Myntra geometric M structure -->
+  <g transform="translate(10, 15)">
+    <!-- Left column -->
+    <path d="M 0 70 L 0 35 L 18 10 L 36 35 L 36 70 Z" fill="url(#left)" />
+    <!-- Overlapping middle/right sections -->
+    <path d="M 44 70 L 44 35 L 26 10 L 44 35 L 62 10 L 80 35 L 80 70 Z" fill="url(#right)" opacity="0.95" />
+    <!-- Center overlap bridge -->
+    <path d="M 36 70 L 36 35 L 44 35 L 44 70 Z" fill="#FF3E6C" />
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+  <!-- StepFlux shoe/footprint icon - centered in safe zone (18-90) -->
+  <!-- Shoe footprint shape -->
+  <path
+      android:fillColor="#CAF300"
+      android:pathData="M54,28 C48,28 43,31 40,36 L36,44 C35,46 35,49 37,51 L42,56 C44,58 47,58 49,56 L52,52 C53,51 55,51 56,52 L59,56 C61,58 64,58 66,56 L71,51 C73,49 73,46 72,44 L68,36 C65,31 60,28 54,28 Z"/>
+  <!-- Walking motion lines -->
+  <path
+      android:fillColor="#CAF300"
+      android:pathData="M43,62 L39,70 C38,72 39,74 41,75 L46,76 C48,77 50,76 50,74 L50,66 Z"/>
+  <path
+      android:fillColor="#CAF300"
+      android:pathData="M65,62 L69,70 C70,72 69,74 67,75 L62,76 C60,77 58,76 58,74 L58,66 Z"/>
+  <!-- Bolt/lightning accent for energy -->
+  <path
+      android:fillColor="#FFFFFF"
+      android:pathData="M52,38 L50,44 L54,44 L51,52 L57,43 L53,43 L56,38 Z"/>
+</vector>

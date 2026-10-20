@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <script id="theme-preload-script">
+        (function() {
+            let isDarkMode = false;
+            if (window.StepFlux && typeof window.StepFlux.getThemeMode === 'function') {
+                isDarkMode = window.StepFlux.getThemeMode() === 'dark';
+            } else {
+                isDarkMode = localStorage.getItem('theme_mode') === 'dark';
+            }
+            if (isDarkMode) {
+                document.documentElement.classList.remove('light');
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.documentElement.classList.add('light');
+                const styleTag = document.createElement('style');
+                styleTag.id = 'light-mode-styles';
+                styleTag.innerHTML = `
+                    body { background-color: #f4f6f9 !important; color: #1e293b !important; }
+                    header { background-color: #f4f6f9 !important; }
+                    header h1 { color: #1e293b !important; }
+                    .bg-surface-container { background-color: #ffffff !important; border: 1px solid rgba(0, 0, 0, 0.05) !important; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03) !important; }
+                    .bg-surface-container-low { background-color: #f8fafc !important; border: 1px solid rgba(0, 0, 0, 0.05) !important; }
+                    .bg-surface-container-high { background-color: #ffffff !important; border: 1px solid rgba(0, 0, 0, 0.05) !important; }
+                    .bg-surface-container-highest { background-color: #e2e8f0 !important; }
+                    .text-on-surface { color: #1e293b !important; }
+                    .text-on-surface-variant { color: #64748b !important; }
+                    .text-on-background { color: #1e293b !important; }
+                    .text-white { color: #0f172a !important; }
+                    #centerpiece-steps { color: #84cc16 !important; }
+                    nav { background-color: #ffffff !important; border-top: 1px solid rgba(0, 0, 0, 0.05) !important; box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.03) !important; }
+                    nav a { color: #64748b !important; }
+                    nav a.bg-primary-container { background-color: #caf300 !important; color: #171e00 !important; }
+                    h1.text-on-surface { color: #1e293b !important; }
+                `;
+                document.head.appendChild(styleTag);
+            }
+        })();
+    </script>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https: https://*.googleusercontent.com; connect-src 'self' https://*.openstreetmap.org https://photon.komoot.io https://router.project-osrm.org https://*.basemaps.cartocdn.com https://mt1.google.com; frame-src 'self';">
+    <title>StepFlux - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;family=Montserrat:wght@600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#343944",
+                        "on-primary-container": "#596c00",
+                        "surface-dim": "#0e131d",
+                        "surface-container-highest": "#30353f",
+                        "on-tertiary-fixed-variant": "#594400",
+                        "inverse-primary": "#536600",
+                        "tertiary-container": "#ffdf94",
+                        "tertiary-fixed-dim": "#f5bf00",
+                        "on-secondary": "#2d3137",
+                        "on-background": "#dee2f0",
+                        "on-error-container": "#ffdad6",
+                        "surface-variant": "#30353f",
+                        "on-error": "#690005",
+                        "inverse-surface": "#dee2f0",
+                        "primary-fixed": "#caf300",
+                        "on-primary-fixed": "#171e00",
+                        "on-primary": "#2a3400",
+                        "on-secondary-fixed-variant": "#43474e",
+                        "secondary-fixed-dim": "#c3c6cf",
+                        "outline-variant": "#444932",
+                        "primary-fixed-dim": "#b0d500",
+                        "surface-container-low": "#171c25",
+                        "secondary-fixed": "#dfe2eb",
+                        "outline": "#8f9378",
+                        "secondary-container": "#454950",
+                        "secondary": "#c3c6cf",
+                        "surface-container-lowest": "#090e18",
+                        "inverse-on-surface": "#2b303b",
+                        "on-secondary-container": "#b5b8c1",
+                        "primary-container": "#caf300",
+                        "surface-container": "#1b202a",
+                        "on-secondary-fixed": "#181c22",
+                        "background": "#0e131d",
+                        "surface-tint": "#b0d500",
+                        "on-tertiary-fixed": "#251a00",
+                        "tertiary-fixed": "#ffdf94",
+                        "on-surface": "#dee2f0",
+                        "on-tertiary-container": "#7d6000",
+                        "tertiary": "#ffffff",
+                        "error": "#ffb4ab",
+                        "error-container": "#93000a",
+                        "primary": "#ffffff",
+                        "on-tertiary": "#3e2e00",
+                        "surface-container-high": "#252a34",
+                        "on-primary-fixed-variant": "#3e4c00",
+                        "on-surface-variant": "#c5c9ac",
+                        "surface": "#0e131d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "gutter": "12px",
+                        "stack-md": "16px",
+                        "stack-sm": "4px",
+                        "container-margin": "20px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "stat-value": ["Montserrat"],
+                        "headline-md": ["Montserrat"],
+                        "display-lg": ["Montserrat"],
+                        "label-bold": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Montserrat"],
+                        "headline-lg": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "stat-value": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "label-bold": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "34px", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.35s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+
+        .tonal-glow {
+            box-shadow: 0 0 20px 0 rgba(212, 255, 0, 0.15);
+        }
+
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+
+        /* Streak Dot Styles */
+        .streak-dot {
+            width: 28px; height: 28px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 10px; font-weight: 800;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        .streak-dot.active {
+            background: linear-gradient(135deg, #caf300, #b0d500);
+            color: #171e00;
+            box-shadow: 0 0 12px rgba(202, 243, 0, 0.5);
+        }
+        .streak-dot.today {
+            background: linear-gradient(135deg, #caf300, #b0d500);
+            color: #171e00;
+            animation: streak-pulse 2s infinite ease-in-out;
+            box-shadow: 0 0 18px rgba(202, 243, 0, 0.6);
+        }
+        .streak-dot.inactive {
+            background: rgba(255,255,255,0.06);
+            color: rgba(255,255,255,0.25);
+            border: 1px dashed rgba(255,255,255,0.1);
+        }
+        @keyframes streak-pulse {
+            0%, 100% { box-shadow: 0 0 12px rgba(202, 243, 0, 0.4); transform: scale(1); }
+            50% { box-shadow: 0 0 24px rgba(202, 243, 0, 0.7); transform: scale(1.08); }
+        }
+
+        /* Confetti Particle Styles */
+        @keyframes confetti-fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+        .confetti-particle {
+            position: fixed; top: -10px; z-index: 9999;
+            width: 8px; height: 12px; border-radius: 2px;
+            animation: confetti-fall linear forwards;
+            pointer-events: none;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container">
+    <!-- Top App Bar -->
+    <header
+        class="w-full top-0 sticky bg-surface-dim flex justify-between items-center px-container-margin py-base w-full z-50"
+        style="padding-top: 36px;">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-fixed">
+                <img id="user-profile-img" alt="User Profile" class="w-full h-full object-cover"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDN64yvrASZK4t9NfY2fLCEmKnhIoj3ZhKFuB8c7uSLbmzNbPDWqghI_Q973uM7q73qlEop-stm4c0suUcNS1vAUTGxOznOoEYUyalO8agYQPlHMoYJ9S4YPJwig7ceaN39k_0qGa7mSXAbC05CgY_KRyqyrlO9IgSq8QIXOv1kc7QfPxTapyZjxAiLedoKUL79npQXOXDskWlPP1y8WKRW9Qd3t1RaRVt-IWAbQbFjPKd6f_amk8ZX82QExB4XKy7co0a9RsRrCO8" />
+            </div>
+            <span
+                class="font-display-lg text-headline-md font-extrabold text-primary-fixed uppercase tracking-tighter">STEPFLUX</span>
+        </div>
+        <button onclick="toggleNotificationDrawer()" class="text-primary-fixed hover:opacity-80 transition-opacity active:scale-95 duration-200">
+            <span class="material-symbols-outlined text-[28px]" data-icon="notifications">notifications</span>
+        </button>
+    </header>
+    <main class="pb-32 px-container-margin pt-stack-md flex flex-col gap-stack-lg max-w-2xl mx-auto">
+        <!-- Welcome & Balance Section -->
+        <section class="flex justify-between items-end">
+            <div class="flex flex-col gap-1">
+                <h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background" id="welcome-greeting">
+                    </h1>
+                <div class="flex items-center gap-2 bg-surface-container-high px-3 py-1.5 rounded-full w-fit cursor-pointer" onclick="openStreakModal()">
+                    <span class="material-symbols-outlined text-tertiary-fixed-dim" data-icon="local_fire_department"
+                        style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+                    <span class="font-label-bold text-label-bold text-on-surface" id="streak-badge-text">5 Day Streak</span>
+                </div>
+            </div>
+            <div onclick="location.href='../wallet_rewards/code.html'"
+                class="flex flex-col items-end cursor-pointer hover:opacity-85 transition-opacity">
+                <span class="font-label-bold text-label-bold text-on-surface-variant uppercase">Current Balance</span>
+                <div class="flex items-center gap-1">
+                    <span class="font-stat-value text-stat-value text-tertiary-fixed" id="wallet-balance">0</span>
+                    <span class="material-symbols-outlined text-tertiary-fixed text-[24px]" data-icon="monetization_on"
+                        style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+                </div>
+            </div>
+        </section>
+        <!-- Centerpiece Step Counter -->
+        <section class="relative flex justify-center py-stack-md">
+            <div class="relative w-64 h-64 md:w-80 md:h-80 flex items-center justify-center">
+                <svg class="w-full h-full" viewBox="0 0 300 300">
+                    <!-- Background Circle -->
+                    <circle class="text-surface-container-highest stroke-current" cx="150" cy="150" fill="transparent"
+                        r="120" stroke-width="12"></circle>
+                    <!-- Progress Circle -->
+                    <circle class="text-primary-fixed stroke-current progress-ring-circle" cx="150" cy="150"
+                        fill="transparent" r="120" stroke-dasharray="753.98" stroke-dashoffset="753.98"
+                        stroke-linecap="round" stroke-width="12" id="progress-ring-circle"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center gap-1">
+                    <span class="material-symbols-outlined text-primary-fixed text-[40px]"
+                        data-icon="directions_walk">directions_walk</span>
+                    <h2 class="font-display-lg text-[56px] text-on-background leading-none" id="centerpiece-steps">0
+                    </h2>
+                    <p class="font-label-bold text-label-bold text-on-surface-variant" id="steps-goal-label">/ 10,000 STEPS</p>
+                </div>
+            </div>
+        </section>
+        <!-- Stats Row -->
+        <section class="grid grid-cols-3 gap-gutter">
+            <div class="bg-surface-container p-4 rounded-xl flex flex-col gap-2 items-center text-center">
+                <span class="material-symbols-outlined text-on-surface-variant" data-icon="distance">distance</span>
+                <div>
+                    <p class="font-stat-value text-stat-value text-on-surface" id="stat-distance">0.0</p>
+                    <p class="font-label-bold text-[10px] text-on-surface-variant uppercase tracking-widest">Kilometers
+                    </p>
+                </div>
+            </div>
+            <div class="bg-surface-container p-4 rounded-xl flex flex-col gap-2 items-center text-center">
+                <span class="material-symbols-outlined text-on-surface-variant" data-icon="bolt">bolt</span>
+                <div>
+                    <p class="font-stat-value text-stat-value text-on-surface" id="stat-calories">0</p>
+                    <p class="font-label-bold text-[10px] text-on-surface-variant uppercase tracking-widest">Kcal Burnt
+                    </p>
+                </div>
+            </div>
+            <div class="bg-surface-container p-4 rounded-xl flex flex-col gap-2 items-center text-center">
+                <span class="material-symbols-outlined text-on-surface-variant" data-icon="timer">timer</span>
+                <div>
+                    <p class="font-stat-value text-stat-value text-on-surface" id="stat-active-mins">0</p>
+                    <p class="font-label-bold text-[10px] text-on-surface-variant uppercase tracking-widest">Active Mins
+                    </p>
+                </div>
+            </div>
+        </section>
+        <!-- Action Button -->
+        <section>
+            <button onclick="startTrackingWithAd()"
+                class="w-full bg-primary-fixed text-on-primary-fixed font-label-bold py-5 rounded-xl flex items-center justify-center gap-3 tonal-glow active:scale-[0.98] transition-all duration-200">
+                <span class="material-symbols-outlined" data-icon="play_arrow"
+                    style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                <span class="text-body-lg font-bold">START TRACKING WALK</span>
+            </button>
+        </section>
+        <!-- Daily Goals Progress -->
+        <section class="flex flex-col gap-stack-md">
+            <div class="flex justify-between items-center">
+                <h3 class="font-headline-md text-headline-md text-on-background">Daily Goals</h3>
+                <span onclick="openGoalsWithAd()" class="text-primary-fixed font-label-bold text-label-bold cursor-pointer hover:underline">View All</span>
+            </div>
+            <div class="flex flex-col gap-base bg-surface-container p-container-margin rounded-xl">
+                <div class="flex justify-between mb-1">
+                    <span class="font-label-bold text-label-bold text-on-surface">Distance</span>
+                    <span class="font-stat-value text-sm text-on-surface-variant" id="goal-dist-label">0.0 / 6.0
+                        km</span>
+                </div>
+                <div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+                    <div class="bg-gradient-to-r from-primary-fixed to-primary-fixed-dim h-full rounded-full"
+                        id="goal-dist-bar" style="width: 0%"></div>
+                </div>
+            </div>
+            <div class="flex flex-col gap-base bg-surface-container p-container-margin rounded-xl">
+                <div class="flex justify-between mb-1">
+                    <span class="font-label-bold text-label-bold text-on-surface">Calories</span>
+                    <span class="font-stat-value text-sm text-on-surface-variant" id="goal-cal-label">0 / 500
+                        kcal</span>
+                </div>
+                <div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+                    <div class="bg-gradient-to-r from-primary-fixed to-primary-fixed-dim h-full rounded-full"
+                        id="goal-cal-bar" style="width: 0%"></div>
+                </div>
+            </div>
+        </section>
+        <!-- Google AdMob Reward Card -->
+        <section
+            class="bg-surface-container border border-white/5 p-4 rounded-xl flex items-center justify-between shadow-lg relative overflow-hidden group mb-1">
+            <div class="flex items-center gap-3">
+                <div
+                    class="w-12 h-12 rounded-xl bg-primary-container/10 flex items-center justify-center text-primary-fixed shadow-[0_0_15px_rgba(202,243,0,0.1)]">
+                    <span class="material-symbols-outlined text-2xl animate-pulse">featured_video</span>
+                </div>
+                <div>
+                    <p class="font-label-bold text-label-bold text-on-surface uppercase">Free Ad Reward</p>
+                    <p class="text-on-surface-variant text-[11px]">Watch a video to get <span
+                            class="text-primary-fixed font-bold">+5.0 SFX</span></p>
+                </div>
+            </div>
+            <button
+                onclick="if(window.StepFlux) { StepFlux.triggerRewardedAd(); } else { alert('AdMob Simulator: +5.0 SFX Added!'); }"
+                class="bg-primary-container text-on-primary-container font-label-bold px-4 py-2 rounded-lg active:scale-95 transition-all text-xs uppercase shadow-[0_2px_10px_rgba(202,243,0,0.15)] flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-sm">play_circle</span> WATCH
+            </button>
+        </section>
+        <!-- Recent Activity Mini Map Bento -->
+        <section class="grid grid-cols-2 gap-gutter h-48">
+            <div onclick="location.href='../activity_history/code.html'"
+                class="bg-surface-container rounded-xl overflow-hidden relative group cursor-pointer"
+                id="recent-activity-card">
+                <img id="recent-activity-img" alt="Recent Map"
+                    class="w-full h-full object-cover opacity-60 transition-transform duration-500 group-hover:scale-110"
+                    data-alt="A dark-themed stylized GPS map view of a city neighborhood at night, featuring a vibrant glowing neon green path tracing a walking route. The aesthetic is clean and high-tech, with simplified geometry and a sophisticated dark mode palette that matches the StepFlux brand colors."
+                    data-location="London"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCR4u7roTzUpw8caTsx9aq_EiSKiM81nVsPFANcmMU-npZHzFrriHg7Kyi7bhWTe0e4vg4XMiCvpPTWTDbCtPmEMydAP4wUPHOCJ1mBYqZ3_LY5YlZb6WOJyWscM4VSdf2OxZjPaYp9sfy2flzYbJakIuVZU8pUhWEcS2veMm22V9arOUOhAhQWPFX0_SUj5dazznQekdwQZtCU131v-hz-KYxir93Kyg-rBOCdDqHPZguwLgplAb3IO5Ca3qwyL3wthpRdW-ICQos" />
+                <div class="absolute bottom-3 left-3 flex flex-col">
+                    <span
+                        class="font-label-bold text-[10px] text-on-primary-fixed bg-primary-fixed px-2 py-0.5 rounded-full w-fit mb-1"
+                        id="recent-activity-badge">YESTERDAY</span>
+                    <span class="font-body-md font-bold text-white" id="recent-activity-title">Evening Loop</span>
+                </div>
+            </div>
+            <div onclick="claimWeeklyBonus()" id="weekly-bonus-card"
+                class="bg-tertiary-container text-on-tertiary-container rounded-xl p-4 flex flex-col justify-between cursor-pointer hover:scale-[1.03] hover:shadow-[0_8px_30px_rgba(255,223,148,0.25)] transition-all duration-300 relative overflow-hidden group">
+                <!-- Sleek dynamic backdrop overlay for claimed state -->
+                <div id="weekly-claimed-overlay"
+                    class="absolute inset-0 bg-black/70 backdrop-blur-[2px] flex flex-col items-center justify-center text-center opacity-0 pointer-events-none transition-all duration-300">
+                    <span
+                        class="material-symbols-outlined text-primary-fixed text-3xl animate-bounce">check_circle</span>
+                    <span class="font-label-bold text-[10px] text-white tracking-widest mt-1 uppercase">CLAIMED</span>
+                </div>
+                <span
+                    class="material-symbols-outlined text-[32px] group-hover:rotate-12 transition-transform duration-300"
+                    data-icon="card_giftcard">card_giftcard</span>
+                <div>
+                    <p class="font-label-bold text-label-bold uppercase">Weekly Bonus</p>
+                    <p class="font-stat-value text-xl leading-tight" id="weekly-bonus-text">25 SFX</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Bottom Navigation Bar -->
+    <nav
+        class="fixed bottom-0 left-0 w-full flex justify-around items-center px-base py-stack-md bg-surface-container z-50 rounded-t-xl shadow-lg">
+        <!-- Home (Active) -->
+        <a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-transform duration-150"
+            href="../stepflux_dashboard/code.html">
+            <span class="material-symbols-outlined" data-icon="home"
+                style="font-variation-settings: 'FILL' 1;">home</span>
+            <span class="font-label-bold text-[10px]">Home</span>
+        </a>
+        <!-- Map -->
+        <a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-fixed-dim active:scale-90 transition-transform duration-150"
+            href="../live_walking_tracker/code.html">
+            <span class="material-symbols-outlined" data-icon="explore">explore</span>
+            <span class="font-label-bold text-[10px]">Map</span>
+        </a>
+        <!-- Wallet -->
+        <a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-fixed-dim active:scale-90 transition-transform duration-150"
+            href="../wallet_rewards/code.html">
+            <span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+            <span class="font-label-bold text-[10px]">Wallet</span>
+        </a>
+        <!-- History -->
+        <a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-fixed-dim active:scale-90 transition-transform duration-150"
+            href="../activity_history/code.html">
+            <span class="material-symbols-outlined" data-icon="history">history</span>
+            <span class="font-label-bold text-[10px]">History</span>
+        </a>
+        <!-- Profile -->
+        <a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-fixed-dim active:scale-90 transition-transform duration-150"
+            href="../profile/code.html">
+            <span class="material-symbols-outlined" data-icon="person">person</span>
+            <span class="font-label-bold text-[10px]">Profile</span>
+        </a>
+    </nav>
+    <script>
+        const stepDisplay = document.getElementById('centerpiece-steps');
+        let currentSteps = 0;
+        let isWeeklyBonusClaimed = false;
+        let dailyStepGoal = parseInt(localStorage.getItem('dailyStepGoal') || '10000');
+
+        // Milestone tracking state
+        let celebratedMilestones = JSON.parse(localStorage.getItem('celebrated_milestones') || '[]');
+        const MILESTONES = [
+            { steps: 5000, title: '5K Steps!', emoji: '🏃', reward: '+50 SFX Bonus' },
+            { steps: 10000, title: '10K Steps!', emoji: '🏆', reward: '+100 SFX Bonus' }
+        ];
+
+        // ==================== AD TRIGGERS FOR DASHBOARD ACTIONS ====================
+
+        /**
+         * Shows an interstitial ad before navigating to the live walking tracker.
+         * If ad is not loaded or native bridge is unavailable, navigates immediately.
+         */
+        function startTrackingWithAd() {
+            if (window.StepFlux) {
+                // Set a global callback so native can call after ad dismiss
+                window._pendingNavAfterAd = '../live_walking_tracker/code.html';
+                try {
+                    StepFlux.triggerInterstitialAd();
+                } catch(e) {
+                    console.log('Interstitial ad error, navigating directly:', e);
+                }
+                // Fallback: navigate after 800ms even if ad didn't show
+                setTimeout(() => {
+                    if (window._pendingNavAfterAd) {
+                        window._pendingNavAfterAd = null;
+                        location.href = '../live_walking_tracker/code.html';
+                    }
+                }, 800);
+            } else {
+                // Browser preview - navigate directly
+                location.href = '../live_walking_tracker/code.html';
+            }
+        }
+
+        /**
+         * Shows a rewarded ad when user taps "View All" on Daily Goals.
+         * This is a non-intrusive ad placement - user gets a small bonus for viewing.
+         */
+        function openGoalsWithAd() {
+            if (window.StepFlux) {
+                try {
+                    StepFlux.triggerRewardedAd();
+                } catch(e) {
+                    console.log('Rewarded ad error on goals:', e);
+                }
+            }
+            // Always open the goals customizer regardless of ad
+            openGoalsCustomizer();
+        }
+
+        function updateStepUI(steps) {
+            const previousSteps = currentSteps;
+            currentSteps = steps;
+            if (stepDisplay) {
+                stepDisplay.textContent = currentSteps.toLocaleString();
+            }
+
+            const circle = document.getElementById('progress-ring-circle');
+            if (circle) {
+                const circumference = 2 * Math.PI * 120; // Exact SVG radius (120px) 
+                const offset = circumference - Math.min(1.0, currentSteps / dailyStepGoal) * circumference;
+                circle.style.strokeDashoffset = offset;
+            }
+
+            const goalLabel = document.getElementById('steps-goal-label');
+            if (goalLabel) {
+                goalLabel.textContent = `/ ${dailyStepGoal.toLocaleString()} STEPS`;
+            }
+
+            // Update stats dynamically based on steps
+            const distance = (currentSteps * 0.00075).toFixed(1); // 0.75m per step avg
+            const calories = Math.round(currentSteps * 0.04);
+            const activeMins = Math.round(currentSteps * 0.008);
+
+            const distEl = document.getElementById('stat-distance');
+            const calEl = document.getElementById('stat-calories');
+            const activeEl = document.getElementById('stat-active-mins');
+            if (distEl) distEl.textContent = distance;
+            if (calEl) calEl.textContent = calories;
+            if (activeEl) activeEl.textContent = activeMins;
+
+            // 2. Completely dynamic Daily Goals update!
+            const distGoal = 6.0;
+            const calGoal = 500;
+
+            const distLabel = document.getElementById('goal-dist-label');
+            const distBar = document.getElementById('goal-dist-bar');
+            if (distLabel && distBar) {
+                distLabel.textContent = `${distance} / ${distGoal} km`;
+                const distPct = Math.min(100, Math.round((parseFloat(distance) / distGoal) * 100));
+                distBar.style.width = `${distPct}%`;
+                distBar.style.transition = 'width 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
+            }
+
+            const calLabel = document.getElementById('goal-cal-label');
+            const calBar = document.getElementById('goal-cal-bar');
+            if (calLabel && calBar) {
+                calLabel.textContent = `${calories} / ${calGoal} kcal`;
+                const calPct = Math.min(100, Math.round((calories / calGoal) * 100));
+                calBar.style.width = `${calPct}%`;
+                calBar.style.transition = 'width 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
+            }
+
+            // 🎊 Step Milestone Celebration Check
+            checkMilestoneCelebration(previousSteps, currentSteps);
+        }
+
+        function checkMilestoneCelebration(prevSteps, newSteps) {
+            const todayKey = new Date().toISOString().split('T')[0];
+            MILESTONES.forEach(ms => {
+                const msKey = `${todayKey}_${ms.steps}`;
+                if (prevSteps < ms.steps && newSteps >= ms.steps && !celebratedMilestones.includes(msKey)) {
+                    celebratedMilestones.push(msKey);
+                    localStorage.setItem('celebrated_milestones', JSON.stringify(celebratedMilestones));
+                    triggerMilestoneCelebration(ms);
+                }
+            });
+        }
+
+        function triggerMilestoneCelebration(milestone) {
+            // 1. Spawn confetti particles
+            const colors = ['#caf300', '#b0d500', '#f5bf00', '#ffdf94', '#ffffff', '#4dabf7', '#ff6b6b'];
+            for (let i = 0; i < 60; i++) {
+                const p = document.createElement('div');
+                p.className = 'confetti-particle';
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                p.style.width = (4 + Math.random() * 8) + 'px';
+                p.style.height = (6 + Math.random() * 10) + 'px';
+                p.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                p.style.animationDuration = (2 + Math.random() * 3) + 's';
+                p.style.animationDelay = Math.random() * 1.5 + 's';
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 6000);
+            }
+
+            // 2. Show celebration modal
+            setTimeout(() => {
+                const modal = document.createElement('div');
+                modal.className = 'fixed inset-0 z-[300] flex flex-col items-center justify-center bg-black/85 backdrop-blur-lg px-container-margin text-center transition-all duration-500 opacity-0';
+                modal.innerHTML = `
+                    <div class="bg-surface-container border border-primary-fixed/30 p-8 rounded-3xl max-w-sm flex flex-col items-center gap-5 scale-90 transition-all duration-500 shadow-[0_20px_60px_rgba(202,243,0,0.25)]">
+                        <div class="text-6xl animate-bounce">${milestone.emoji}</div>
+                        <div class="w-20 h-20 rounded-full bg-primary-container/15 flex items-center justify-center text-primary-fixed shadow-[0_0_50px_rgba(202,243,0,0.3)]">
+                            <span class="material-symbols-outlined text-5xl" style="font-variation-settings:'FILL' 1;">celebration</span>
+                        </div>
+                        <h2 class="font-headline-lg text-3xl text-primary-fixed font-extrabold uppercase tracking-tight">${milestone.title}</h2>
+                        <p class="text-on-surface-variant text-body-md">Amazing! You've hit <span class="text-primary-fixed font-bold">${milestone.steps.toLocaleString()} steps</span> today!</p>
+                        <div class="w-full bg-primary-container/10 border border-primary-fixed/20 p-4 rounded-xl flex items-center justify-center gap-2">
+                            <span class="material-symbols-outlined text-tertiary-fixed-dim text-xl" style="font-variation-settings:'FILL' 1;">monetization_on</span>
+                            <span class="font-stat-value text-tertiary-fixed text-xl">${milestone.reward}</span>
+                        </div>
+                        <button id="close-milestone-modal" class="w-full bg-primary-container text-on-primary-container font-label-bold py-3.5 rounded-xl uppercase active:scale-95 transition-all shadow-[0_4px_15px_rgba(202,243,0,0.15)]">Claim Reward! 🎉</button>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+                setTimeout(() => {
+                    modal.classList.remove('opacity-0');
+                    modal.querySelector('div').classList.remove('scale-90');
+                }, 50);
+                modal.querySelector('#close-milestone-modal').addEventListener('click', () => {
+                    if (window.StepFlux && typeof StepFlux.claimMilestoneBonus === 'function') {
+                        StepFlux.claimMilestoneBonus(milestone.steps);
+                    } else {
+                        // Simulator Fallback
+                        let currentBalance = parseFloat(localStorage.getItem('wallet_balance_sim') || '0');
+                        let bonus = milestone.steps === 5000 ? 50 : 100;
+                        localStorage.setItem('wallet_balance_sim', (currentBalance + bonus).toString());
+                        const balanceVal = document.getElementById('wallet-balance');
+                        if (balanceVal) balanceVal.textContent = Math.round(currentBalance + bonus).toLocaleString();
+                    }
+                    modal.classList.add('opacity-0');
+                    modal.querySelector('div').classList.add('scale-90');
+                    setTimeout(() => modal.remove(), 400);
+                });
+            }, 600);
+        }
+
+        // ==================== STREAK TRACKER SYSTEM ====================
+        let streakDays = 5;
+        const streakDayNames = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+
+        function getStreakData() {
+            if (window.StepFlux && typeof StepFlux.getStreakCount === 'function') {
+                streakDays = StepFlux.getStreakCount();
+            } else {
+                streakDays = parseInt(localStorage.getItem('streak_days') || '5');
+            }
+            return streakDays;
+        }
+
+        function updateStreakBadge() {
+            const badge = document.getElementById('streak-badge-text');
+            if (badge) badge.textContent = `${streakDays} Day Streak`;
+        }
+
+        function openStreakModal() {
+            getStreakData();
+            const today = new Date().getDay(); // 0=Sun, 1=Mon...
+            const todayIdx = today === 0 ? 6 : today - 1; // convert to Mon=0 index
+
+            let dotsHTML = '';
+            for (let i = 0; i < 7; i++) {
+                let cls = 'inactive';
+                let icon = streakDayNames[i];
+                if (i < todayIdx && i >= todayIdx - streakDays) cls = 'active';
+                if (todayIdx - streakDays < 0 && (i >= 7 + (todayIdx - streakDays))) cls = 'active';
+                if (i === todayIdx) {
+                    cls = 'today';
+                    icon = '🔥';
+                }
+                if (i < todayIdx) {
+                    // Check if this day is within streak range
+                    const daysAgo = todayIdx - i;
+                    cls = daysAgo <= streakDays ? 'active' : 'inactive';
+                    if (cls === 'active') icon = '✓';
+                }
+                dotsHTML += `<div class="streak-dot ${cls}"><span>${icon}</span></div>`;
+            }
+
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 z-[200] flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-md px-container-margin transition-all duration-300 opacity-0';
+            modal.innerHTML = `
+                <div class="bg-[#171c25] border border-white/10 p-6 rounded-t-2xl sm:rounded-2xl w-full max-w-sm flex flex-col gap-4 scale-95 translate-y-10 sm:translate-y-0 transition-all duration-300 shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-tertiary-fixed-dim" style="font-variation-settings:'FILL' 1;">local_fire_department</span>
+                            <h2 class="font-headline-md text-lg font-bold uppercase tracking-tight text-on-surface">Daily Streak</h2>
+                        </div>
+                        <button id="close-streak-modal" class="text-on-surface-variant hover:text-white p-1">
+                            <span class="material-symbols-outlined text-2xl">close</span>
+                        </button>
+                    </div>
+
+                    <div class="text-center py-2">
+                        <div class="text-5xl mb-2">🔥</div>
+                        <p class="font-stat-value text-4xl text-tertiary-fixed-dim drop-shadow-[0_0_15px_rgba(245,191,0,0.4)]">${streakDays}</p>
+                        <p class="text-on-surface-variant text-xs uppercase font-label-bold tracking-wider mt-1">Day Streak</p>
+                    </div>
+
+                    <div class="flex justify-between items-center gap-1 px-2 py-3 bg-surface-container rounded-xl border border-white/5">
+                        ${dotsHTML}
+                    </div>
+
+                    <div class="bg-surface-container p-3 rounded-xl border border-white/5 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-tertiary-container/15 flex items-center justify-center text-tertiary-fixed-dim">
+                            <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">card_giftcard</span>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-xs font-label-bold text-on-surface">7-Day Streak Reward</p>
+                            <p class="text-[10px] text-on-surface-variant">Complete 7 days to earn <span class="text-tertiary-fixed-dim font-bold">+500 SFX Bonus</span></p>
+                        </div>
+                        <div class="text-xs font-stat-value text-on-surface-variant">${streakDays}/7</div>
+                    </div>
+
+                    <div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-tertiary-fixed-dim to-tertiary-container h-full rounded-full transition-all duration-500" style="width: ${Math.min(100, (streakDays / 7) * 100)}%"></div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.querySelector('div').classList.remove('translate-y-10', 'scale-95');
+            }, 50);
+            modal.querySelector('#close-streak-modal').addEventListener('click', () => {
+                modal.classList.add('opacity-0');
+                modal.querySelector('div').classList.add('translate-y-10', 'scale-95');
+                setTimeout(() => modal.remove(), 300);
+            });
+        }
+
+        // 3. Claim Weekly Bonus card with interactive particle modal popup and balance increase
+        function claimWeeklyBonus() {
+            if (isWeeklyBonusClaimed) return;
+
+            isWeeklyBonusClaimed = true;
+            localStorage.setItem('weeklyBonusClaimed', 'true');
+
+            // Get original balance
+            const balanceVal = document.getElementById('wallet-balance');
+            let currentBalance = 0;
+            if (window.StepFlux) {
+                currentBalance = parseFloat(StepFlux.getWalletBalance());
+            } else if (balanceVal) {
+                currentBalance = parseFloat(balanceVal.textContent.replace(/,/g, ''));
+            }
+
+            const bonusAmount = 25;
+            const targetBalance = currentBalance + bonusAmount;
+
+            // Save earnings to native Android storage & Firebase if bridge available
+            if (window.StepFlux) {
+                StepFlux.claimStreakBonus();
+            }
+
+            // Trigger beautiful congratulatory modal popup
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 z-[200] flex flex-col items-center justify-center bg-black/80 backdrop-blur-md px-container-margin text-center transition-all duration-300 opacity-0';
+            modal.innerHTML = `
+                <div class="bg-surface-container border border-white/10 p-8 rounded-2xl max-w-sm flex flex-col items-center gap-4 scale-95 transition-transform duration-300 shadow-[0_20px_50px_rgba(255,223,148,0.2)]">
+                    <div class="w-20 h-20 rounded-full bg-tertiary-container/20 flex items-center justify-center text-tertiary-fixed shadow-[0_0_40px_rgba(255,223,148,0.3)]">
+                        <span class="material-symbols-outlined text-5xl animate-bounce">card_giftcard</span>
+                    </div>
+                    <h2 class="font-headline-lg text-2xl text-on-background font-extrabold uppercase tracking-tight">Bonus Claimed!</h2>
+                    <p class="text-on-surface-variant text-body-md">Congratulations! You've successfully claimed <span class="text-tertiary-fixed font-bold">+25 SFX Coins</span> for maintaining your weekly streak.</p>
+                    
+                    <div class="w-full bg-surface-container-highest p-4 rounded-xl flex items-center justify-center gap-3 border border-white/5 my-2">
+                        <span class="material-symbols-outlined text-tertiary-fixed text-2xl" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+                        <span class="font-stat-value text-tertiary-fixed text-3xl leading-none" id="modal-counter-text">${currentBalance.toLocaleString()}</span>
+                    </div>
+
+                    <button id="close-bonus-modal" class="w-full bg-primary-container text-on-primary-container font-label-bold py-3.5 rounded-xl flex items-center justify-center gap-2 active:scale-95 transition-all shadow-[0_4px_15px_rgba(202,243,0,0.15)] uppercase">
+                        Awesome, thanks!
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+
+            // Animate entry
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.querySelector('div').classList.remove('scale-95');
+            }, 50);
+
+            // Animate counter from currentBalance to targetBalance
+            const counterText = modal.querySelector('#modal-counter-text');
+            let start = currentBalance;
+            const timer = setInterval(() => {
+                start += 5;
+                if (start >= targetBalance) {
+                    start = targetBalance;
+                    clearInterval(timer);
+                }
+                if (counterText) counterText.textContent = Math.round(start).toLocaleString();
+                if (balanceVal) balanceVal.textContent = Math.round(start).toLocaleString();
+            }, 20);
+
+            // Dynamically show the Claimed state of the weekly bonus card
+            const overlay = document.getElementById('weekly-claimed-overlay');
+            if (overlay) {
+                overlay.classList.remove('pointer-events-none');
+                overlay.classList.add('opacity-100');
+            }
+            const card = document.getElementById('weekly-bonus-card');
+            if (card) {
+                card.removeAttribute('onclick');
+                card.classList.remove('cursor-pointer', 'hover:scale-[1.03]');
+            }
+
+            // Close listener
+            modal.querySelector('#close-bonus-modal').addEventListener('click', () => {
+                modal.classList.add('opacity-0');
+                modal.querySelector('div').classList.add('scale-95');
+                setTimeout(() => modal.remove(), 300);
+            });
+        }
+
+        // 1. Dynamic Greeting based on time of day
+        function getDynamicGreeting() {
+            const hr = new Date().getHours();
+            if (hr >= 5 && hr < 12) return "Morning";
+            if (hr >= 12 && hr < 17) return "Afternoon";
+            if (hr >= 17 && hr < 21) return "Evening";
+            return "Night";
+        }
+
+        // Apply profile photos and check claimed weekly bonus state
+        function initDashboard() {
+            // Apply Dynamic Greeting
+            const welcomeHeader = document.getElementById('welcome-greeting');
+            let name = "Alex";
+
+            if (window.StepFlux) {
+                isWeeklyBonusClaimed = StepFlux.isWeeklyBonusClaimed();
+                const nativeName = StepFlux.getUserName();
+                name = nativeName.split(" ")[0]; // Get first name
+
+                // Sync profile photo if available
+                const photo = StepFlux.getUserPhoto();
+                const profileImg = document.getElementById('user-profile-img');
+                if (photo && photo !== "" && profileImg) {
+                    profileImg.src = photo;
+                }
+
+                // Update Balance
+                const nativeBalance = StepFlux.getWalletBalance();
+                const balanceVal = document.getElementById('wallet-balance');
+                if (balanceVal) {
+                    balanceVal.textContent = parseFloat(nativeBalance).toLocaleString('en-IN', { maximumFractionDigits: 0 });
+                }
+            } else {
+                // Simulator Mode fallback
+                isWeeklyBonusClaimed = localStorage.getItem('weeklyBonusClaimed') === 'true';
+                const isSimLoggedIn = localStorage.getItem('sim_logged_in') === 'true';
+                if (isSimLoggedIn) {
+                    name = "Sim";
+                    const simBalance = parseFloat(localStorage.getItem('wallet_balance_sim') || '0');
+                    const balanceVal = document.getElementById('wallet-balance');
+                    if (balanceVal) {
+                        balanceVal.textContent = Math.round(simBalance).toLocaleString();
+                    }
+                    const profileImg = document.getElementById('user-profile-img');
+                    if (profileImg) {
+                        profileImg.src = "https://lh3.googleusercontent.com/aida-public/AB6AXuDN64yvrASZK4t9NfY2fLCEmKnhIoj3ZhKFuB8c7uSLbmzNbPDWqghI_Q973uM7q73qlEop-stm4c0suUcNS1vAUTGxOznOoEYUyalO8agYQPlHMoYJ9S4YPJwig7ceaN39k_0qGa7mSXAbC05CgY_KRyqyrlO9IgSq8QIXOv1kc7QfPxTapyZjxAiLedoKUL79npQXOXDskWlPP1y8WKRW9Qd3t1RaRVt-IWAbQbFjPKd6f_amk8ZX82QExB4XKy7co0a9RsRrCO8";
+                    }
+                }
+            }
+
+            if (welcomeHeader) {
+                welcomeHeader.textContent = `${getDynamicGreeting()}, ${name}`;
+            }
+
+            // Sync Weekly Bonus state
+            if (isWeeklyBonusClaimed) {
+                const overlay = document.getElementById('weekly-claimed-overlay');
+                if (overlay) {
+                    overlay.classList.remove('pointer-events-none');
+                    overlay.classList.add('opacity-100');
+                }
+                const card = document.getElementById('weekly-bonus-card');
+                if (card) {
+                    card.removeAttribute('onclick');
+                    card.classList.remove('cursor-pointer', 'hover:scale-[1.03]');
+                }
+            }
+
+            // Sync Recent Activity from last completed walk session!
+            const lastSessionRaw = window.StepFlux ? StepFlux.getLastWalkSession() : null;
+            if (lastSessionRaw) {
+                const lastSession = JSON.parse(lastSessionRaw);
+                try {
+                    const badge = document.getElementById('recent-activity-badge');
+                    if (badge) {
+                        const ageMs = Date.now() - lastSession.timestamp;
+                        const ageMins = Math.floor(ageMs / 60000);
+                        if (ageMins < 60) {
+                            badge.textContent = "JUST NOW";
+                        } else if (new Date(lastSession.timestamp).toDateString() === new Date().toDateString()) {
+                            badge.textContent = "TODAY";
+                        } else {
+                            badge.textContent = "RECENT";
+                        }
+                    }
+
+                    const title = document.getElementById('recent-activity-title');
+                    if (title) {
+                        title.textContent = `${lastSession.distance} km in ${lastSession.time}`;
+                    }
+                } catch (e) {
+                    console.error("Error loading last walk session:", e);
+                }
+            }
+        }
+
+        // ==================== PREMIUM ENHANCEMENTS CONTROLLERS ====================
+
+        function toggleNotificationDrawer() {
+            const drawer = document.getElementById('notification-drawer');
+            const backdrop = document.getElementById('notification-backdrop');
+            if (drawer.classList.contains('translate-x-full')) {
+                drawer.classList.remove('translate-x-full');
+                backdrop.classList.remove('pointer-events-none', 'opacity-0');
+                backdrop.classList.add('opacity-100');
+            } else {
+                drawer.classList.add('translate-x-full');
+                backdrop.classList.add('pointer-events-none', 'opacity-0');
+                backdrop.classList.remove('opacity-100');
+            }
+        }
+
+        function loadNotifications() {
+            const container = document.getElementById('notifications-list-container');
+            if (!container) return;
+
+            const notifications = [
+                { title: "🔥 5 Day Streak Active!", desc: "Walk today to keep your streak alive and claim +25 SFX weekly bonus.", time: "1 hour ago", icon: "local_fire_department", color: "text-tertiary-fixed-dim" },
+                { title: "💰 Coins Credited", desc: "You received +5.00 SFX coins for watching a rewarded video ad.", time: "4 hours ago", icon: "monetization_on", color: "text-primary-fixed" },
+                { title: "🚶‍♂️ Session Saved Successfully", desc: "Your walk was saved to history. Coins credited to your wallet.", time: "Yesterday", icon: "check_circle", color: "text-primary-fixed" },
+                { title: "🎉 Welcome to StepFlux!", desc: "Get walking outdoors with GPS, count steps, and cash out premium discount coupons.", time: "3 days ago", icon: "emoji_events", color: "text-tertiary-fixed-dim" }
+            ];
+
+            container.innerHTML = notifications.map(n => `
+                <div class="bg-surface-container-high border border-white/5 p-3 rounded-xl flex gap-3">
+                    <div class="w-8 h-8 rounded-full bg-surface-bright flex items-center justify-center shrink-0 ${n.color}">
+                        <span class="material-symbols-outlined text-lg">${n.icon}</span>
+                    </div>
+                    <div class="flex-grow">
+                        <p class="text-xs font-label-bold text-on-surface leading-tight">${n.title}</p>
+                        <p class="text-[10px] text-on-surface-variant mt-1 leading-snug">${n.desc}</p>
+                        <p class="text-[9px] text-on-surface-variant/40 mt-1 uppercase font-bold">${n.time}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openGoalsCustomizer() {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 z-[200] flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-md px-container-margin transition-all duration-300 opacity-0';
+            modal.innerHTML = `
+                <div class="bg-[#171c25] border border-white/10 p-6 rounded-t-2xl sm:rounded-2xl w-full max-w-sm flex flex-col gap-4 scale-95 translate-y-10 sm:translate-y-0 transition-all duration-300 shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+                    <div class="flex justify-between items-center border-b border-white/5 pb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary-fixed">track_changes</span>
+                            <h2 class="font-headline-md text-lg font-bold uppercase tracking-tight text-on-surface">Daily Goal Target</h2>
+                        </div>
+                        <button id="close-goals-modal" class="text-on-surface-variant hover:text-white p-1">
+                            <span class="material-symbols-outlined text-2xl">close</span>
+                        </button>
+                    </div>
+                    <div class="flex flex-col gap-2 my-2">
+                        <p class="text-xs text-on-surface-variant mb-1">Select your daily target steps. The app will update your charts, active calorie burn targets, and progress loops accordingly.</p>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="setDailyGoal(5000)" class="goals-opt-btn bg-surface-container p-3 rounded-xl border border-white/5 text-xs text-on-surface font-label-bold transition-all active:scale-95 ${dailyStepGoal === 5000 ? 'border-primary-fixed text-primary-fixed bg-primary-fixed/5' : ''}">5,000 Steps</button>
+                            <button onclick="setDailyGoal(7500)" class="goals-opt-btn bg-surface-container p-3 rounded-xl border border-white/5 text-xs text-on-surface font-label-bold transition-all active:scale-95 ${dailyStepGoal === 7500 ? 'border-primary-fixed text-primary-fixed bg-primary-fixed/5' : ''}">7,500 Steps</button>
+                            <button onclick="setDailyGoal(10000)" class="goals-opt-btn bg-surface-container p-3 rounded-xl border border-white/5 text-xs text-on-surface font-label-bold transition-all active:scale-95 ${dailyStepGoal === 10000 ? 'border-primary-fixed text-primary-fixed bg-primary-fixed/5' : ''}">10,000 Steps</button>
+                            <button onclick="setDailyGoal(15000)" class="goals-opt-btn bg-surface-container p-3 rounded-xl border border-white/5 text-xs text-on-surface font-label-bold transition-all active:scale-95 ${dailyStepGoal === 15000 ? 'border-primary-fixed text-primary-fixed bg-primary-fixed/5' : ''}">15,000 Steps</button>
+                        </div>
+                    </div>
+                    <button id="save-goals-btn" class="w-full bg-primary-container text-on-primary-container font-label-bold py-3.5 rounded-xl uppercase">Apply Daily Goal</button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.querySelector('div').classList.remove('translate-y-10', 'scale-95');
+            }, 50);
+
+            modal.querySelector('#close-goals-modal').addEventListener('click', () => {
+                modal.classList.add('opacity-0');
+                modal.querySelector('div').classList.add('translate-y-10', 'scale-95');
+                setTimeout(() => modal.remove(), 300);
+            });
+
+            modal.querySelector('#save-goals-btn').addEventListener('click', () => {
+                modal.classList.add('opacity-0');
+                modal.querySelector('div').classList.add('translate-y-10', 'scale-95');
+                setTimeout(() => modal.remove(), 300);
+            });
+        }
+
+        function setDailyGoal(newGoal) {
+            dailyStepGoal = newGoal;
+            localStorage.setItem('dailyStepGoal', newGoal);
+            updateStepUI(currentSteps);
+            
+            const btns = document.querySelectorAll('.goals-opt-btn');
+            btns.forEach(btn => {
+                if (btn.textContent.includes(newGoal.toLocaleString())) {
+                    btn.classList.add('border-primary-fixed', 'text-primary-fixed', 'bg-primary-fixed/5');
+                } else {
+                    btn.classList.remove('border-primary-fixed', 'text-primary-fixed', 'bg-primary-fixed/5');
+                }
+            });
+            showToast(`Daily step goal set to ${newGoal.toLocaleString()}!`);
+        }
+
+        function toggleSimulator() {
+            const panel = document.getElementById('web-sim-panel');
+            if (panel.classList.contains('pointer-events-none')) {
+                panel.classList.remove('pointer-events-none', 'opacity-0', 'scale-90', 'translate-y-10');
+            } else {
+                panel.classList.add('pointer-events-none', 'opacity-0', 'scale-90', 'translate-y-10');
+            }
+        }
+
+        function simAddSteps(amount) {
+            currentSteps += amount;
+            localStorage.setItem('stepflux_mock_steps', currentSteps);
+            updateStepUI(currentSteps);
+            showToast(`Simulator: Added ${amount} Steps!`);
+        }
+
+        function simAddSFX(amount) {
+            let balance = parseFloat(localStorage.getItem('wallet_balance_sim') || '0');
+            balance += amount;
+            localStorage.setItem('wallet_balance_sim', balance);
+            
+            currentBalance = balance;
+            const balanceVal = document.getElementById('wallet-balance');
+            if (balanceVal) {
+                balanceVal.textContent = Math.round(currentBalance).toLocaleString();
+            }
+            showToast(`Simulator: Added +${amount} SFX!`);
+        }
+
+        function simWatchAd() {
+            simAddSFX(5.0);
+            const defaultHistory = [
+                { id: Date.now(), title: 'Ad Reward Bonus', time: 'Just Now', type: 'walk', amount: 5.0 }
+            ];
+            const history = JSON.parse(localStorage.getItem('wallet_history') || '[]');
+            localStorage.setItem('wallet_history', JSON.stringify([...defaultHistory, ...history]));
+            alert("AdMob Simulator: +5.0 SFX Added!");
+        }
+
+        function updateSimLoginButtonLabel() {
+            const btn = document.getElementById('sim-login-btn');
+            if (!btn) return;
+            const isLoggedIn = localStorage.getItem('sim_logged_in') === 'true';
+            btn.textContent = isLoggedIn ? "Sim Logout" : "Sim Login";
+        }
+
+        function simLoginToggle() {
+            const isLoggedIn = localStorage.getItem('sim_logged_in') === 'true';
+            if (isLoggedIn) {
+                localStorage.removeItem('sim_logged_in');
+                localStorage.removeItem('wallet_balance_sim');
+                localStorage.removeItem('stepflux_mock_steps');
+                showToast("Simulated Logout!");
+                location.reload();
+            } else {
+                localStorage.setItem('sim_logged_in', 'true');
+                localStorage.setItem('wallet_balance_sim', '5420');
+                localStorage.setItem('stepflux_mock_steps', '8740');
+                showToast("Simulated Google Login Successful!");
+                location.reload();
+            }
+        }
+
+        function simReset() {
+            localStorage.clear();
+            sessionStorage.clear();
+            showToast("Simulator State Cleared!");
+            location.reload();
+        }
+
+        function showToast(msg) {
+            if (window.StepFlux) {
+                StepFlux.showToast(msg);
+            } else {
+                const toast = document.createElement('div');
+                toast.className = 'fixed bottom-24 left-1/2 -translate-x-1/2 z-[300] bg-surface-container border border-white/10 px-4 py-2.5 rounded-xl shadow-2xl text-xs text-primary-fixed font-bold uppercase tracking-wider animate-bounce';
+                toast.textContent = msg;
+                document.body.appendChild(toast);
+                setTimeout(() => toast.remove(), 2500);
+            }
+        }
+
+        function setupPremiumFeatures() {
+            // 1. Inject Notification Drawer & Backdrop
+            const drawerHTML = `
+                <div id="notification-drawer" class="fixed inset-y-0 right-0 z-[250] w-80 bg-[#171c25] border-l border-white/10 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
+                    <div class="flex justify-between items-center p-4 border-b border-white/5">
+                        <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary-fixed">notifications</span>
+                            <span class="font-headline-md text-sm font-bold uppercase tracking-wider text-on-surface">Notifications</span>
+                        </div>
+                        <button onclick="toggleNotificationDrawer()" class="text-on-surface-variant hover:text-white p-1">
+                            <span class="material-symbols-outlined">close</span>
+                        </button>
+                    </div>
+                    <div class="flex-grow overflow-y-auto p-4 space-y-3" id="notifications-list-container">
+                    </div>
+                </div>
+                <div id="notification-backdrop" onclick="toggleNotificationDrawer()" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[240] opacity-0 pointer-events-none transition-opacity duration-300"></div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', drawerHTML);
+            loadNotifications();
+
+            // 2. Inject Web Simulator if NOT on Native Android app
+            if (!window.StepFlux) {
+                const simulatorHTML = `
+                    <div id="web-sim-btn" onclick="toggleSimulator()" class="fixed bottom-24 right-4 z-[100] w-12 h-12 bg-primary-fixed text-on-primary-fixed rounded-full flex items-center justify-center shadow-[0_4px_20px_rgba(202,243,0,0.4)] cursor-pointer active:scale-90 transition-transform">
+                        <span class="material-symbols-outlined font-bold">terminal</span>
+                    </div>
+
+                    <div id="web-sim-panel" class="fixed bottom-40 right-4 z-[100] w-72 bg-[#171c25] border border-white/10 rounded-2xl shadow-2xl p-4 flex flex-col gap-3 scale-90 translate-y-10 opacity-0 pointer-events-none transition-all duration-300">
+                        <div class="flex justify-between items-center border-b border-white/5 pb-2">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary-fixed text-sm">terminal</span>
+                                <span class="font-label-bold text-xs uppercase text-on-surface">Web Sim Console</span>
+                            </div>
+                            <span class="text-[9px] bg-primary-container/10 text-primary-fixed px-1.5 py-0.5 rounded font-label-bold uppercase">Dev Mode</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-center">
+                            <button onclick="simAddSteps(500)" class="bg-white/5 hover:bg-white/10 py-2 rounded-lg text-xs font-label-bold text-on-surface">+500 Steps</button>
+                             <button onclick="simAddSFX(25)" class="bg-white/5 hover:bg-white/10 py-2 rounded-lg text-xs font-label-bold text-on-surface">+25 SFX</button>
+                            <button onclick="simWatchAd()" class="bg-white/5 hover:bg-white/10 py-2 rounded-lg text-xs font-label-bold text-on-surface">Simulate Ad</button>
+                            <button onclick="simLoginToggle()" class="bg-white/5 hover:bg-white/10 py-2 rounded-lg text-xs font-label-bold text-on-surface" id="sim-login-btn">Sim Login</button>
+                            <button onclick="openWidgetPreview()" class="bg-white/5 hover:bg-white/10 py-2 rounded-lg text-xs font-label-bold text-on-surface col-span-2">📱 Widget Preview</button>
+                            <button onclick="resetAndTriggerPermissions()" class="bg-white/5 hover:bg-white/10 py-2 rounded-lg text-xs font-label-bold text-on-surface col-span-2">🔄 Re-trigger Permissions</button>
+                        </div>
+                        <div class="flex flex-col gap-1 border-t border-white/5 pt-2">
+                            <button onclick="simReset()" class="w-full bg-error-container/20 border border-error-container/30 text-error py-1.5 rounded-lg text-[10px] font-label-bold uppercase tracking-wider">Reset Simulator</button>
+                        </div>
+                    </div>
+                `;
+                document.body.insertAdjacentHTML('beforeend', simulatorHTML);
+                updateSimLoginButtonLabel();
+            }
+
+            // 3. Inject Permission Prompts, Bottom Sheets & Home Screen Simulator HTML
+            const permissionsAndWidgetsHTML = `
+                <!-- Notification Permission System Dialog -->
+                <div id="notification-permission-dialog" class="fixed inset-0 z-[260] flex items-center justify-center p-4 bg-black/70 opacity-0 pointer-events-none transition-all duration-300">
+                    <div class="w-full max-w-[280px] bg-[#2d2d2d] rounded-[28px] p-6 text-center shadow-2xl border border-white/5 scale-90 opacity-0 transition-all duration-300" id="notification-permission-content">
+                        <div class="w-12 h-12 mx-auto mb-4 bg-primary-container text-on-primary-container rounded-2xl flex items-center justify-center shadow-inner">
+                            <span class="material-symbols-outlined text-[28px] font-bold text-[#caf300]">directions_walk</span>
+                        </div>
+                        <h4 class="text-sm font-bold text-white leading-snug mb-2 font-sans">Allow StepFlux - Step Counter to send you notifications?</h4>
+                        <p class="text-[10px] text-white/50 mb-6 leading-relaxed font-sans font-normal">Notifications may include alerts, sounds, and icon badges. These can be configured in Settings.</p>
+                        <div class="flex flex-col border-t border-white/10 pt-2">
+                            <button onclick="handleNotificationPermission('allow')" class="w-full py-3.5 text-xs font-bold text-[#8eb6fb] hover:bg-white/5 transition-colors uppercase tracking-wider font-sans">Allow</button>
+                            <button onclick="handleNotificationPermission('deny')" class="w-full py-3.5 text-xs font-semibold text-[#ec5d5d] hover:bg-white/5 transition-colors uppercase tracking-wider font-sans">Don't allow</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Permission Required Bottom Sheet -->
+                <div id="permission-required-bottom-sheet" class="fixed inset-0 z-[250] flex items-end justify-center bg-black/75 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-300">
+                    <div class="w-full max-w-md bg-[#171c25] border-t border-white/10 rounded-t-[32px] p-6 pb-8 shadow-2xl flex flex-col gap-6 translate-y-full transition-transform duration-300" id="permission-required-content">
+                        <div class="w-12 h-1.5 bg-white/15 rounded-full mx-auto -mt-2"></div>
+                        
+                        <div class="flex justify-between items-start">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-full bg-[#fa4a0c]/10 border border-[#fa4a0c]/20 flex items-center justify-center text-[#fa4a0c]">
+                                    <span class="material-symbols-outlined text-2xl font-bold">shield_with_heart</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-headline-md text-lg font-bold text-white tracking-tight">Permission Required</h3>
+                                    <p class="text-[10px] text-on-surface-variant font-normal">StepFlux needs authorization to run in the background</p>
+                                </div>
+                            </div>
+                            <button onclick="dismissPermissionBottomSheet()" class="text-on-surface-variant hover:text-white p-1">
+                                <span class="material-symbols-outlined text-2xl">close</span>
+                            </button>
+                        </div>
+
+                        <p class="text-xs text-on-surface-variant/90 leading-relaxed -mt-2 font-normal">
+                            Step tracking requires persistent background operation permissions to ensure steps are correctly registered by Android's motion sensors without being suspended by OS battery saver algorithms.
+                        </p>
+
+                        <div class="bg-surface-container-high rounded-2xl p-4 border border-white/5 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-surface-bright flex items-center justify-center text-primary-fixed">
+                                    <span class="material-symbols-outlined text-xl">verified_user</span>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-label-bold text-on-surface">Protected apps status</p>
+                                    <p class="text-[10px] text-on-surface-variant font-normal">Recommended optimization exemption</p>
+                                </div>
+                            </div>
+                            <div class="w-5 h-5 rounded-full border-2 border-white/20 flex items-center justify-center transition-all duration-300" id="protected-apps-checkbox">
+                                <div class="w-2.5 h-2.5 rounded-full bg-[#fa4a0c] opacity-0 transition-opacity" id="protected-apps-checkdot"></div>
+                            </div>
+                        </div>
+
+                        <button onclick="triggerBackgroundDialogPrompt()" class="w-full bg-gradient-to-r from-[#fa4a0c] to-[#ff6a00] text-white font-label-bold py-4 rounded-2xl uppercase shadow-[0_4px_20px_rgba(250,74,12,0.3)] active:scale-[0.98] transition-all tracking-wider text-sm flex items-center justify-center gap-2">
+                            GO TO SET
+                            <span class="material-symbols-outlined text-lg">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Always Run In Background Dialog -->
+                <div id="background-run-dialog" class="fixed inset-0 z-[260] flex items-center justify-center p-4 bg-black/60 opacity-0 pointer-events-none transition-all duration-300">
+                    <div class="w-full max-w-[290px] bg-[#2d2d2d] rounded-[28px] p-6 shadow-2xl border border-white/5 scale-90 opacity-0 transition-all duration-300" id="background-run-content">
+                        <h4 class="text-sm font-bold text-white leading-snug mb-3 font-sans">Let app always run in background?</h4>
+                        <p class="text-[11px] text-white/50 mb-6 leading-relaxed font-sans font-normal">
+                            Allowing <span class="text-white font-semibold font-normal">StepFlux - Step Counter</span> to always run in the background may reduce battery life. You can change this later from Settings > Apps.
+                        </p>
+                        <div class="flex justify-end gap-6 border-t border-white/10 pt-4">
+                            <button onclick="handleBackgroundPermission('deny')" class="text-xs font-semibold text-[#8eb6fb] hover:text-[#aecbfa] active:scale-95 transition-all uppercase tracking-wider font-sans">Deny</button>
+                            <button onclick="handleBackgroundPermission('allow')" class="text-xs font-bold text-[#8eb6fb] hover:text-[#aecbfa] active:scale-95 transition-all uppercase tracking-wider font-sans">Set now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Home Screen Widget Simulator Modal -->
+                <div id="home-screen-simulator-modal" class="fixed inset-0 z-[300] flex items-center justify-center p-4 bg-black/90 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300">
+                    <div class="w-full max-w-sm transform scale-95 opacity-0 transition-all duration-300 bg-surface-container rounded-[40px] border border-white/15 overflow-hidden shadow-2xl flex flex-col items-center p-6 relative" id="simulator-phone-frame">
+                        <button onclick="closeWidgetPreview()" class="absolute top-4 right-4 text-on-surface-variant hover:text-white p-1.5 rounded-full hover:bg-surface-bright/50 transition-colors z-[310]">
+                            <span class="material-symbols-outlined">close</span>
+                        </button>
+
+                        <div class="w-full aspect-[9/18.5] bg-[#0c1015] rounded-[36px] border-8 border-slate-800 shadow-[0_25px_60px_rgba(0,0,0,0.8)] overflow-hidden relative flex flex-col" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80'); background-size: cover; background-position: center;">
+                            <div class="absolute inset-0 bg-black/15 pointer-events-none"></div>
+
+                            <!-- Phone Top Status Bar -->
+                            <div class="w-full px-5 py-2.5 flex justify-between items-center text-[10px] text-white/95 font-semibold font-sans z-10 select-none">
+                                <span id="phone-time">14:03</span>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="material-symbols-outlined text-[12px] font-bold">network_cell</span>
+                                    <span class="material-symbols-outlined text-[12px] font-bold">wifi</span>
+                                    <span class="material-symbols-outlined text-[12px] font-bold">battery_very_low</span>
+                                    <span>34%</span>
+                                </div>
+                            </div>
+
+                            <!-- Phone Home Widget Grid -->
+                            <div class="flex-grow p-4 flex flex-col justify-start gap-4">
+                                <!-- Widget Preview Card (matching Screenshot 4 perfectly) -->
+                                <div onclick="tapWidgetToOpenApp()" class="w-full aspect-[1.15/1] bg-[#322f2b]/95 border border-white/10 rounded-[28px] p-5 shadow-[0_8px_30px_rgba(0,0,0,0.5)] cursor-pointer active:scale-95 transition-transform duration-200 select-none flex flex-col justify-between text-left mt-4">
+                                    <div class="flex flex-col gap-1">
+                                        <span class="text-[12px] text-white/60 font-semibold tracking-wide font-sans">Step</span>
+                                        <h2 class="font-stat-value text-3xl font-extrabold text-white tracking-tight leading-none font-sans" id="widget-steps">5,122</h2>
+                                    </div>
+
+                                    <!-- Progress bar row -->
+                                    <div class="flex flex-col gap-1.5 my-2">
+                                        <span class="text-[11px] text-white/80 font-bold font-sans self-start" id="widget-pct">85%</span>
+                                        <div class="w-full h-2 bg-white/15 rounded-full overflow-hidden">
+                                            <div class="bg-white h-full rounded-full transition-all duration-500" id="widget-progress-bar" style="width: 85%"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-[11px] text-white/70 font-sans">Distance</span>
+                                        <span class="text-[11px] text-white font-bold font-sans" id="widget-dist">1.5km</span>
+                                    </div>
+                                </div>
+
+                                <p class="text-[10px] text-white/70 bg-black/40 px-3 py-1.5 rounded-full backdrop-blur-md text-center max-w-[220px] mx-auto select-none mt-2 font-sans font-normal">
+                                    💡 Tap Widget to launch StepFlux
+                                </p>
+                            </div>
+
+                            <!-- Phone Bottom Navigation Bar Mock -->
+                            <div class="w-full py-4 flex justify-around items-center bg-black/10 backdrop-blur-sm mt-auto select-none">
+                                <div class="w-10 h-10 rounded-2xl bg-emerald-500 flex items-center justify-center text-white shadow-lg active:scale-90 transition-transform">
+                                    <span class="material-symbols-outlined text-[20px] font-bold">call</span>
+                                </div>
+                                <div class="w-10 h-10 rounded-2xl bg-blue-500 flex items-center justify-center text-white shadow-lg active:scale-90 transition-transform">
+                                    <span class="material-symbols-outlined text-[20px] font-bold">chat_bubble</span>
+                                </div>
+                                <div class="w-10 h-10 rounded-2xl bg-slate-900 border border-white/10 flex items-center justify-center text-[#caf300] shadow-lg active:scale-90 transition-transform">
+                                    <span class="material-symbols-outlined text-[20px] font-bold">globe</span>
+                                </div>
+                                <div onclick="tapWidgetToOpenApp()" class="w-10 h-10 rounded-2xl bg-[#171c25] border-2 border-[#caf300] flex items-center justify-center text-[#caf300] shadow-[0_0_15px_rgba(202,243,0,0.3)] active:scale-90 transition-transform cursor-pointer">
+                                    <span class="material-symbols-outlined text-[20px] font-bold">directions_walk</span>
+                                </div>
+                            </div>
+                            
+                            <div class="w-24 h-1 bg-white/50 rounded-full mx-auto mb-1.5 select-none"></div>
+                        </div>
+
+                        <!-- Installation Instruction Panel -->
+                        <div class="w-full mt-5 bg-surface-container-high border border-white/5 p-4 rounded-2xl flex flex-col gap-2">
+                            <h4 class="font-label-bold text-xs uppercase text-primary-fixed tracking-wider">How to Add Pedometer Widget</h4>
+                            <ul class="text-[10px] text-on-surface-variant/90 text-left list-disc list-inside space-y-1 font-normal">
+                                <li>Go to your phone's Home Screen.</li>
+                                <li>Long-press on any empty space.</li>
+                                <li>Tap <strong>Widgets</strong> in the bottom menu.</li>
+                                <li>Search for <strong>StepFlux</strong>, select the Step Count Widget.</li>
+                                <li>Drag and place it anywhere on your home screen!</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulated Android System Settings Overlay -->
+                <div id="android-settings-overlay" class="fixed inset-0 z-[320] bg-black text-[#e3e2e6] font-sans opacity-0 pointer-events-none transition-opacity duration-300 flex flex-col">
+                    <!-- Screen A: App Battery Usage -->
+                    <div id="android-settings-screen-a" class="flex-grow flex flex-col">
+                        <div class="flex items-center px-4 py-4 gap-4 select-none">
+                            <button onclick="exitAndroidSettings()" class="text-[#e3e2e6] hover:bg-white/10 p-2 rounded-full transition-colors">
+                                <span class="material-symbols-outlined text-2xl font-bold">arrow_back</span>
+                            </button>
+                            <span class="text-xl font-medium font-sans">App battery usage</span>
+                        </div>
+
+                        <div class="flex flex-col items-center py-6 select-none">
+                            <div class="w-14 h-14 bg-emerald-500 rounded-2xl flex items-center justify-center text-white shadow-md mb-3">
+                                <span class="material-symbols-outlined text-3xl font-bold">directions_walk</span>
+                            </div>
+                            <h2 class="text-xl font-semibold font-sans text-center text-white">Step Counter - Pedometer</h2>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-3 px-6 pb-6 border-b border-white/10 select-none">
+                            <div class="flex flex-col items-center justify-center p-3 rounded-2xl border border-white/10 opacity-50">
+                                <span class="material-symbols-outlined text-xl text-[#8eb6fb] mb-1">open_in_new</span>
+                                <span class="text-[10px] font-semibold text-[#8eb6fb] uppercase">Open</span>
+                            </div>
+                            <div class="flex flex-col items-center justify-center p-3 rounded-2xl border border-white/10 opacity-50">
+                                <span class="material-symbols-outlined text-xl text-[#8eb6fb] mb-1">delete</span>
+                                <span class="text-[10px] font-semibold text-[#8eb6fb] uppercase">Uninstall</span>
+                            </div>
+                            <div class="flex flex-col items-center justify-center p-3 rounded-2xl border border-white/10 opacity-50">
+                                <span class="material-symbols-outlined text-xl text-[#8eb6fb] mb-1">cancel</span>
+                                <span class="text-[10px] font-semibold text-[#8eb6fb] uppercase">Force stop</span>
+                            </div>
+                        </div>
+
+                        <div class="p-6 flex flex-col gap-4">
+                            <h3 class="text-sm font-semibold text-[#8eb6fb] uppercase tracking-wider font-sans select-none text-left">Manage battery usage</h3>
+                            
+                            <div onclick="goToAndroidSettingsScreenB()" class="flex items-center justify-between p-4 bg-white/5 rounded-2xl border border-white/5 hover:bg-white/10 transition-colors cursor-pointer select-none">
+                                <div class="flex-grow pr-4 text-left">
+                                    <p class="text-sm font-bold text-white font-sans">Allow background usage</p>
+                                    <p class="text-[11px] text-[#c5c6d0] font-sans font-normal mt-0.5 leading-snug">Enable for real-time updates, disable to save battery</p>
+                                </div>
+                                <div class="w-12 h-6 bg-white/20 rounded-full p-0.5 transition-colors duration-200 relative shrink-0" id="battery-toggle-bg">
+                                    <div class="w-5 h-5 bg-[#c5c6d0] rounded-full transition-transform duration-200 transform translate-x-0 shadow-md" id="battery-toggle-thumb"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Screen B: Allow Background Usage Options -->
+                    <div id="android-settings-screen-b" class="flex-grow flex flex-col hidden">
+                        <div class="flex items-center px-4 py-4 gap-4 select-none">
+                            <button onclick="backToAndroidSettingsScreenA()" class="text-[#e3e2e6] hover:bg-white/10 p-2 rounded-full transition-colors">
+                                <span class="material-symbols-outlined text-2xl font-bold">arrow_back</span>
+                            </button>
+                            <span class="text-xl font-medium font-sans">Allow background usage</span>
+                        </div>
+
+                        <div class="flex flex-col items-center py-6 select-none">
+                            <div class="w-14 h-14 bg-emerald-500 rounded-2xl flex items-center justify-center text-white shadow-md mb-3">
+                                <span class="material-symbols-outlined text-3xl font-bold">directions_walk</span>
+                            </div>
+                            <h2 class="text-xl font-semibold font-sans text-center text-white">Step Counter - Pedometer</h2>
+                        </div>
+
+                        <div class="px-6 flex flex-col gap-4 text-left">
+                            <div onclick="selectBatteryMode('unrestricted')" class="flex items-start gap-4 p-4 rounded-2xl border border-white/5 bg-white/5 hover:bg-white/10 transition-colors cursor-pointer select-none">
+                                <div class="w-5 h-5 rounded-full border-2 border-white/30 flex items-center justify-center mt-0.5 shrink-0 animate-pulse" id="radio-unrestricted">
+                                    <div class="w-2.5 h-2.5 rounded-full bg-[#8eb6fb] opacity-0 transition-opacity"></div>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-white font-sans">Unrestricted</h4>
+                                    <p class="text-[11px] text-[#c5c6d0] font-sans font-normal mt-0.5 leading-snug">Allow battery usage in background without restrictions. May use more battery.</p>
+                                </div>
+                            </div>
+
+                            <div onclick="selectBatteryMode('optimized')" class="flex items-start gap-4 p-4 rounded-2xl border border-white/5 bg-white/5 hover:bg-white/10 transition-colors cursor-pointer select-none">
+                                <div class="w-5 h-5 rounded-full border-2 border-[#8eb6fb] flex items-center justify-center mt-0.5 shrink-0" id="radio-optimized">
+                                    <div class="w-2.5 h-2.5 rounded-full bg-[#8eb6fb] opacity-100 transition-opacity"></div>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-[#8eb6fb] font-sans">Optimized</h4>
+                                    <p class="text-[11px] text-[#c5c6d0] font-sans font-normal mt-0.5 leading-snug">Optimize based on your usage. Recommended for most apps.</p>
+                                </div>
+                            </div>
+
+                            <div onclick="selectBatteryMode('restricted')" class="flex items-start gap-4 p-4 rounded-2xl border border-white/5 bg-white/5 hover:bg-white/10 transition-colors cursor-pointer select-none">
+                                <div class="w-5 h-5 rounded-full border-2 border-white/30 flex items-center justify-center mt-0.5 shrink-0" id="radio-restricted">
+                                    <div class="w-2.5 h-2.5 rounded-full bg-[#8eb6fb] opacity-0 transition-opacity"></div>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-white font-sans">Restricted</h4>
+                                    <p class="text-[11px] text-[#c5c6d0] font-sans font-normal mt-0.5 leading-snug">Restrict battery usage while in background. App may not work as expected. Notifications may be delayed.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-[10px] text-white/50 px-8 py-6 text-center select-none font-sans font-normal leading-relaxed mt-auto font-sans">
+                            Changing how an app uses your battery can affect its performance.
+                        </p>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', permissionsAndWidgetsHTML);
+        }
+
+        // ==================== SYSTEM PERMISSIONS WORKFLOW ====================
+
+        function triggerPermissionsWorkflow() {
+            // If running inside the native Android app, do not show any simulated HTML popups!
+            if (window.StepFlux) {
+                console.log("Running in native app. Bypassing HTML mock permissions workflow.");
+                // Start background foreground service automatically if permissions are set
+                if (typeof StepFlux.startForegroundService === 'function') {
+                    StepFlux.startForegroundService();
+                }
+                return;
+            }
+
+            // Check if already completed
+            const isNotificationsAsked = localStorage.getItem('stepflux_notifications_granted');
+            if (isNotificationsAsked) return; // Do not interrupt existing users
+
+            // First show Notification Permission Dialog
+            setTimeout(() => {
+                const modal = document.getElementById('notification-permission-dialog');
+                const content = document.getElementById('notification-permission-content');
+                if (modal && content) {
+                    modal.classList.remove('pointer-events-none', 'opacity-0');
+                    modal.classList.add('opacity-100');
+                    content.classList.remove('scale-90', 'opacity-0');
+                    content.classList.add('scale-100', 'opacity-100');
+                }
+            }, 1800);
+        }
+
+        function handleNotificationPermission(state) {
+            localStorage.setItem('stepflux_notifications_granted', state);
+            
+            // Close Notification permission dialog
+            const modal = document.getElementById('notification-permission-dialog');
+            const content = document.getElementById('notification-permission-content');
+            if (content && modal) {
+                content.classList.remove('scale-100', 'opacity-100');
+                content.classList.add('scale-90', 'opacity-0');
+                setTimeout(() => {
+                    modal.classList.add('pointer-events-none', 'opacity-0');
+                    modal.classList.remove('opacity-100');
+                }, 300);
+            }
+
+            // Trigger step 2: Protected Apps bottom sheet after 1.2 seconds
+            setTimeout(() => {
+                const sheet = document.getElementById('permission-required-bottom-sheet');
+                const contentSheet = document.getElementById('permission-required-content');
+                if (sheet && contentSheet) {
+                    sheet.classList.remove('pointer-events-none', 'opacity-0');
+                    sheet.classList.add('opacity-100');
+                    contentSheet.classList.remove('translate-y-full');
+                }
+            }, 1200);
+        }
+
+        function dismissPermissionBottomSheet() {
+            localStorage.setItem('stepflux_protected_apps_granted', 'denied');
+            const sheet = document.getElementById('permission-required-bottom-sheet');
+            const contentSheet = document.getElementById('permission-required-content');
+            if (contentSheet && sheet) {
+                contentSheet.classList.add('translate-y-full');
+                setTimeout(() => {
+                    sheet.classList.add('pointer-events-none', 'opacity-0');
+                    sheet.classList.remove('opacity-100');
+                }, 300);
+            }
+        }
+
+        function triggerBackgroundDialogPrompt() {
+            // Tick checkdot
+            const dot = document.getElementById('protected-apps-checkdot');
+            if (dot) {
+                dot.classList.remove('opacity-0');
+                dot.classList.add('opacity-100');
+            }
+            localStorage.setItem('stepflux_protected_apps_granted', 'allowed');
+
+            if (window.StepFlux && typeof StepFlux.showToast === 'function') {
+                StepFlux.showToast("Opening protected apps settings... ⚙️");
+            }
+
+            // Slide down bottom sheet
+            setTimeout(() => {
+                const sheet = document.getElementById('permission-required-bottom-sheet');
+                const contentSheet = document.getElementById('permission-required-content');
+                if (contentSheet && sheet) {
+                    contentSheet.classList.add('translate-y-full');
+                    setTimeout(() => {
+                        sheet.classList.add('pointer-events-none', 'opacity-0');
+                        sheet.classList.remove('opacity-100');
+                    }, 300);
+                }
+            }, 800);
+
+            // Trigger step 3: Let app always run in background system dialog
+            setTimeout(() => {
+                const bgModal = document.getElementById('background-run-dialog');
+                const bgContent = document.getElementById('background-run-content');
+                if (bgModal && bgContent) {
+                    bgModal.classList.remove('pointer-events-none', 'opacity-0');
+                    bgModal.classList.add('opacity-100');
+                    bgContent.classList.remove('scale-90', 'opacity-0');
+                    bgContent.classList.add('scale-100', 'opacity-100');
+                }
+            }, 1400);
+        }
+
+        function handleBackgroundPermission(state) {
+            localStorage.setItem('stepflux_background_run_granted', state);
+            
+            const bgModal = document.getElementById('background-run-dialog');
+            const bgContent = document.getElementById('background-run-content');
+            if (bgContent && bgModal) {
+                bgContent.classList.remove('scale-100', 'opacity-100');
+                bgContent.classList.add('scale-90', 'opacity-0');
+                setTimeout(() => {
+                    bgModal.classList.add('pointer-events-none', 'opacity-0');
+                    bgModal.classList.remove('opacity-100');
+                }, 300);
+            }
+
+            if (state === 'allow') {
+                // Open Simulated Android battery settings page
+                setTimeout(() => {
+                    openAndroidSettings();
+                }, 350);
+            } else {
+                showToast("Background optimizations denied.");
+            }
+        }
+
+        // ==================== SIMULATED ANDROID BATTERY SETTINGS ====================
+
+        function openAndroidSettings() {
+            const overlay = document.getElementById('android-settings-overlay');
+            const screenA = document.getElementById('android-settings-screen-a');
+            const screenB = document.getElementById('android-settings-screen-b');
+
+            if (screenA && screenB && overlay) {
+                screenA.classList.remove('hidden');
+                screenB.classList.add('hidden');
+                
+                const toggleBg = document.getElementById('battery-toggle-bg');
+                const toggleThumb = document.getElementById('battery-toggle-thumb');
+                if (toggleBg && toggleThumb) {
+                    toggleBg.className = "w-12 h-6 bg-white/20 rounded-full p-0.5 transition-colors duration-200 relative shrink-0";
+                    toggleThumb.className = "w-5 h-5 bg-[#c5c6d0] rounded-full transition-transform duration-200 transform translate-x-0 shadow-md";
+                }
+
+                updateRadioSelection('optimized');
+
+                overlay.classList.remove('pointer-events-none', 'opacity-0');
+                overlay.classList.add('opacity-100');
+            }
+        }
+
+        function exitAndroidSettings() {
+            const overlay = document.getElementById('android-settings-overlay');
+            if (overlay) {
+                overlay.classList.add('pointer-events-none', 'opacity-0');
+                overlay.classList.remove('opacity-100');
+            }
+        }
+
+        function goToAndroidSettingsScreenB() {
+            const toggleBg = document.getElementById('battery-toggle-bg');
+            const toggleThumb = document.getElementById('battery-toggle-thumb');
+            if (toggleBg && toggleThumb) {
+                toggleBg.className = "w-12 h-6 bg-[#8eb6fb] rounded-full p-0.5 transition-colors duration-200 relative shrink-0";
+                toggleThumb.className = "w-5 h-5 bg-slate-900 rounded-full transition-transform duration-200 transform translate-x-6 shadow-md";
+            }
+
+            setTimeout(() => {
+                const screenA = document.getElementById('android-settings-screen-a');
+                const screenB = document.getElementById('android-settings-screen-b');
+                if (screenA && screenB) {
+                    screenA.classList.add('hidden');
+                    screenB.classList.remove('hidden');
+                }
+            }, 350);
+        }
+
+        function backToAndroidSettingsScreenA() {
+            const screenA = document.getElementById('android-settings-screen-a');
+            const screenB = document.getElementById('android-settings-screen-b');
+            if (screenA && screenB) {
+                screenB.classList.add('hidden');
+                screenA.classList.remove('hidden');
+            }
+        }
+
+        function updateRadioSelection(selectedMode) {
+            const modes = ['unrestricted', 'optimized', 'restricted'];
+            modes.forEach(mode => {
+                const radio = document.getElementById(`radio-${mode}`);
+                if (!radio) return;
+                const dot = radio.firstElementChild;
+                if (mode === selectedMode) {
+                    radio.className = "w-5 h-5 rounded-full border-2 border-[#8eb6fb] flex items-center justify-center mt-0.5 shrink-0";
+                    if (dot) {
+                        dot.classList.remove('opacity-0');
+                        dot.classList.add('opacity-100');
+                    }
+                    radio.nextElementSibling.firstElementChild.className = "text-sm font-bold text-[#8eb6fb] font-sans";
+                } else {
+                    radio.className = "w-5 h-5 rounded-full border-2 border-white/30 flex items-center justify-center mt-0.5 shrink-0";
+                    if (dot) {
+                        dot.classList.add('opacity-0');
+                        dot.classList.remove('opacity-100');
+                    }
+                    radio.nextElementSibling.firstElementChild.className = "text-sm font-bold text-white font-sans";
+                }
+            });
+        }
+
+        function selectBatteryMode(mode) {
+            updateRadioSelection(mode);
+            localStorage.setItem('stepflux_background_run_granted', mode);
+
+            if (mode === 'unrestricted') {
+                showToast("Background tracking optimized! 🏃‍♂️");
+                setTimeout(() => {
+                    exitAndroidSettings();
+                }, 1000);
+            }
+        }
+
+        function resetAndTriggerPermissions() {
+            if (window.StepFlux) {
+                showToast("Requesting real native Android permissions... ⚙️");
+                if (typeof StepFlux.requestNotificationPermission === 'function') {
+                    StepFlux.requestNotificationPermission();
+                }
+                setTimeout(() => {
+                    if (typeof StepFlux.requestBackgroundPermission === 'function') {
+                        StepFlux.requestBackgroundPermission();
+                    }
+                }, 1000);
+                return;
+            }
+
+            localStorage.removeItem('stepflux_notifications_granted');
+            localStorage.removeItem('stepflux_protected_apps_granted');
+            localStorage.removeItem('stepflux_background_run_granted');
+            
+            const dot = document.getElementById('protected-apps-checkdot');
+            if (dot) {
+                dot.classList.add('opacity-0');
+                dot.classList.remove('opacity-100');
+            }
+
+            showToast("Resetting permissions... Triggering! 🔄");
+            toggleSimulator();
+
+            setTimeout(() => {
+                triggerPermissionsWorkflow();
+            }, 600);
+        }
+
+        // ==================== HOME SCREEN PEDOMETER WIDGET ====================
+
+        function openWidgetPreview() {
+            // Update widget data inside simulated widget card
+            const stepsVal = document.getElementById('widget-steps');
+            const pctVal = document.getElementById('widget-pct');
+            const progress = document.getElementById('widget-progress-bar');
+            const distVal = document.getElementById('widget-dist');
+
+            // Format phone clock time dynamically
+            const timeVal = document.getElementById('phone-time');
+            if (timeVal) {
+                const now = new Date();
+                timeVal.textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
+            }
+
+            if (stepsVal && pctVal && progress && distVal) {
+                stepsVal.textContent = currentSteps.toLocaleString();
+                const pct = Math.min(100, Math.round((currentSteps / dailyStepGoal) * 100));
+                pctVal.textContent = `${pct}%`;
+                progress.style.width = `${pct}%`;
+                distVal.textContent = `${(currentSteps * 0.00075).toFixed(1)}km`;
+            }
+
+            const modal = document.getElementById('home-screen-simulator-modal');
+            const content = document.getElementById('simulator-phone-frame');
+            if (modal && content) {
+                modal.classList.remove('pointer-events-none', 'opacity-0');
+                modal.classList.add('opacity-100');
+                setTimeout(() => {
+                    content.classList.remove('scale-95', 'opacity-0');
+                    content.classList.add('scale-100', 'opacity-100');
+                }, 50);
+            }
+
+            // Close simulator panel
+            const panel = document.getElementById('web-sim-panel');
+            if (panel && !panel.classList.contains('pointer-events-none')) {
+                toggleSimulator();
+            }
+        }
+
+        function closeWidgetPreview() {
+            const modal = document.getElementById('home-screen-simulator-modal');
+            const content = document.getElementById('simulator-phone-frame');
+            if (content && modal) {
+                content.classList.remove('scale-100', 'opacity-100');
+                content.classList.add('scale-95', 'opacity-0');
+                setTimeout(() => {
+                    modal.classList.add('pointer-events-none', 'opacity-0');
+                    modal.classList.remove('opacity-100');
+                }, 300);
+            }
+        }
+
+        function tapWidgetToOpenApp() {
+            closeWidgetPreview();
+            showToast("Welcome back to StepFlux! 🏆");
+        }
+
+        function initThemeState() {
+            let isDarkMode = false;
+            if (window.StepFlux && typeof window.StepFlux.getThemeMode === 'function') {
+                isDarkMode = window.StepFlux.getThemeMode() === 'dark';
+            } else {
+                isDarkMode = localStorage.getItem('theme_mode') === 'dark';
+            }
+            
+            let styleTag = document.getElementById('light-mode-styles');
+            if (isDarkMode) {
+                document.documentElement.classList.add('dark');
+                if (styleTag) styleTag.remove();
+            } else {
+                document.documentElement.classList.remove('dark');
+                if (!styleTag) {
+                    styleTag = document.createElement('style');
+                    styleTag.id = 'light-mode-styles';
+                    styleTag.innerHTML = `
+                        body { background-color: #f4f6f9 !important; color: #1e293b !important; }
+                        header { background-color: #f4f6f9 !important; }
+                        header h1 { color: #1e293b !important; }
+                        .bg-surface-container { background-color: #ffffff !important; border: 1px solid rgba(0, 0, 0, 0.05) !important; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03) !important; }
+                        .bg-surface-container-low { background-color: #f8fafc !important; border: 1px solid rgba(0, 0, 0, 0.05) !important; }
+                        .bg-surface-container-high { background-color: #ffffff !important; border: 1px solid rgba(0, 0, 0, 0.05) !important; }
+                        .bg-surface-container-highest { background-color: #e2e8f0 !important; }
+                        .text-on-surface { color: #1e293b !important; }
+                        .text-on-surface-variant { color: #64748b !important; }
+                        .text-on-background { color: #1e293b !important; }
+                        .text-white { color: #0f172a !important; }
+                        #centerpiece-steps { color: #84cc16 !important; }
+                        nav { background-color: #ffffff !important; border-top: 1px solid rgba(0, 0, 0, 0.05) !important; box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.03) !important; }
+                        nav a { color: #64748b !important; }
+                        nav a.bg-primary-container { background-color: #caf300 !important; color: #171e00 !important; }
+                        h1.text-on-surface { color: #1e293b !important; }
+                    `;
+                    document.head.appendChild(styleTag);
+                }
+            }
+        }
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', () => {
+            initThemeState();
+            window.syncProfileData = initDashboard;
+            initDashboard();
+            setupPremiumFeatures();
+            getStreakData();
+            updateStreakBadge();
+            triggerPermissionsWorkflow(); // Initialize permission sequence on start!
+
+            // Universal Back/Navigation Ad Interception
+            let pendingNavigationUrl = null;
+            window.proceedWithNavigation = function() {
+                if (pendingNavigationUrl) {
+                    window.location.href = pendingNavigationUrl;
+                }
+            };
+
+            const navLinks = document.querySelectorAll('nav a, a[href*="code.html"]');
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const targetUrl = link.getAttribute('href');
+                    if (window.StepFlux && targetUrl && targetUrl.includes('code.html')) {
+                        const currentScreenDir = window.location.pathname.split('/').slice(-2, -1)[0];
+                        const targetScreenDir = targetUrl.split('/').slice(-2, -1)[0];
+                        if (currentScreenDir && targetScreenDir && currentScreenDir !== targetScreenDir) {
+                            e.preventDefault();
+                            pendingNavigationUrl = targetUrl;
+                            StepFlux.triggerBackNavigationAd();
+                        }
+                    }
+                });
+            });
+
+            // Initialize with Native Bridge if available
+            if (window.StepFlux) {
+                const nativeSteps = StepFlux.getStepCount();
+                updateStepUI(nativeSteps);
+
+                // Register callback for active background tracking
+                window.onDailyStepUpdate = function (steps) {
+                    updateStepUI(steps);
+                };
+            } else {
+                // Web Mock simulator initialization
+                const isSimLoggedIn = localStorage.getItem('sim_logged_in') === 'true';
+                if (isSimLoggedIn) {
+                    currentSteps = parseInt(localStorage.getItem('stepflux_mock_steps') || '0');
+                } else {
+                    currentSteps = 0;
+                }
+                updateStepUI(currentSteps);
+                setInterval(() => {
+                    if (Math.random() > 0.7) {
+                        currentSteps += Math.floor(Math.random() * 5) + 1;
+                        localStorage.setItem('stepflux_mock_steps', currentSteps);
+                        updateStepUI(currentSteps);
+                    }
+                }, 3000);
+            }
+
+            // Notify native app that the dashboard has loaded and is ready for rendering
+            function notifyReady() {
+                if (window.StepFlux && typeof window.StepFlux.onDashboardReady === 'function') {
+                    window.StepFlux.onDashboardReady();
+                }
+            }
+
+            if (document.fonts) {
+                document.fonts.ready.then(() => {
+                    setTimeout(notifyReady, 150); // small delay to ensure tailwind has compiled style passes
+                }).catch(() => {
+                    setTimeout(notifyReady, 150);
+                });
+            } else {
+                setTimeout(notifyReady, 150);
+            }
+        });
+    </script>
+</body>
+
+</html>

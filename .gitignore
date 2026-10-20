@@ -1,0 +1,59 @@
+# ==========================================
+# StepFlux - Comprehensive Android .gitignore
+# ==========================================
+
+# Built application files
+*.apk
+*.aar
+*.ap_
+*.aab
+
+# Files for the ART/Dalvik VM
+*.dex
+
+# Java class files
+*.class
+
+# Generated files
+bin/
+gen/
+out/
+app/build/
+build/
+.gradle/
+wrapper/
+Captures/
+
+# Android Studio & IntelliJ IDEA files
+.idea/
+*.iml
+*.iws
+*.ipr
+.idea/caches/
+.idea/libraries/
+.idea/modules.xml
+.idea/workspace.xml
+.idea/assetWizardSettings.xml
+
+# Local configuration file (contains SDK paths)
+local.properties
+
+# Log files
+*.log
+
+# Keystores & Signing Secrets (NEVER COMMIT)
+*.jks
+*.keystore
+signing.properties
+
+# Google Services / Firebase Credentials (Keep private)
+# To use, copy google-services.json.example to google-services.json and add your project keys
+google-services.json
+app/google-services.json
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
