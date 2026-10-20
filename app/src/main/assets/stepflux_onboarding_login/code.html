@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https: https://*.googleusercontent.com; connect-src 'self' https://*.openstreetmap.org https://photon.komoot.io https://router.project-osrm.org https://*.basemaps.cartocdn.com https://mt1.google.com; frame-src 'self';">
+    <title>StepFlux - Onboarding</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Inter:wght@400;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#343944",
+                        "on-primary-container": "#596c00",
+                        "surface-dim": "#0e131d",
+                        "surface-container-highest": "#30353f",
+                        "on-tertiary-fixed-variant": "#594400",
+                        "inverse-primary": "#536600",
+                        "tertiary-container": "#ffdf94",
+                        "tertiary-fixed-dim": "#f5bf00",
+                        "on-secondary": "#2d3137",
+                        "on-background": "#dee2f0",
+                        "on-error-container": "#ffdad6",
+                        "surface-variant": "#30353f",
+                        "on-error": "#690005",
+                        "inverse-surface": "#dee2f0",
+                        "primary-fixed": "#caf300",
+                        "on-primary-fixed": "#171e00",
+                        "on-primary": "#2a3400",
+                        "on-secondary-fixed-variant": "#43474e",
+                        "secondary-fixed-dim": "#c3c6cf",
+                        "outline-variant": "#444932",
+                        "primary-fixed-dim": "#b0d500",
+                        "surface-container-low": "#171c25",
+                        "secondary-fixed": "#dfe2eb",
+                        "outline": "#8f9378",
+                        "secondary-container": "#454950",
+                        "secondary": "#c3c6cf",
+                        "surface-container-lowest": "#090e18",
+                        "inverse-on-surface": "#2b303b",
+                        "on-secondary-container": "#b5b8c1",
+                        "primary-container": "#caf300",
+                        "surface-container": "#1b202a",
+                        "on-secondary-fixed": "#181c22",
+                        "background": "#0e131d",
+                        "surface-tint": "#b0d500",
+                        "on-tertiary-fixed": "#251a00",
+                        "tertiary-fixed": "#ffdf94",
+                        "on-surface": "#dee2f0",
+                        "on-tertiary-container": "#7d6000",
+                        "tertiary": "#ffffff",
+                        "error": "#ffb4ab",
+                        "error-container": "#93000a",
+                        "primary": "#ffffff",
+                        "on-tertiary": "#3e2e00",
+                        "surface-container-high": "#252a34",
+                        "on-primary-fixed-variant": "#3e4c00",
+                        "on-surface-variant": "#c5c9ac",
+                        "surface": "#0e131d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "gutter": "12px",
+                        "stack-md": "16px",
+                        "stack-sm": "4px",
+                        "container-margin": "20px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "stat-value": ["Montserrat"],
+                        "headline-md": ["Montserrat"],
+                        "display-lg": ["Montserrat"],
+                        "label-bold": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Montserrat"],
+                        "headline-lg": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "stat-value": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "label-bold": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "34px", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(180deg, rgba(14, 19, 29, 0) 0%, rgba(14, 19, 29, 0.9) 70%, rgba(14, 19, 29, 1) 100%);
+        }
+
+        .glow-button {
+            box-shadow: 0 0 15px rgba(212, 255, 0, 0.15);
+        }
+
+        .glow-button:active {
+            transform: scale(0.97);
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md overflow-x-hidden">
+    <!-- Onboarding Hero Section -->
+    <section class="relative h-[530px] md:h-[574px] w-full overflow-hidden">
+        <!-- Energetic Background Image -->
+        <div class="absolute inset-0 w-full h-full">
+            <img alt="Runner in motion" class="w-full h-full object-cover"
+                data-alt="A dynamic action shot of a professional runner sprinting on a modern urban track during twilight. The scene is illuminated by streaks of neon Volt Green light that trace the runner's movement, creating a sense of high-speed momentum. The overall atmosphere is energetic and cinematic, utilizing a dark, high-contrast palette with deep blacks and vibrant neon accents consistent with a premium fitness brand aesthetic."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSyqwKEKBnK5B0vPYFg1vhFsGto-cwicTj5MO0DOwcmhvDbRDCfdcYfADfVCNmExmjl0FJD_v8BjX_LqthJk9U22DHv5VcGwk6ytZ_uU-FxYAQYlnngTfFj0XXVBQKucQ_aCwkRjaX7toZsLlf-BR1d_zpyiEFaWOykvwEO-c6po_pkXUPFOowIHLLHJHi98AS0G4yW91bjRIFZhB2EZPFDO-uAdUtjTlB7H1sL_0HKghyTLJgORMm_v8SnBNhNEUS2W6ogA2ENms" />
+            <div class="absolute inset-0 hero-gradient"></div>
+        </div>
+        <!-- Brand Positioning -->
+        <div
+            class="absolute bottom-0 left-0 w-full px-container-margin pb-stack-lg flex flex-col items-center text-center">
+            <h1 class="font-display-lg text-primary-fixed text-display-lg tracking-tighter mb-base">STEPFLUX</h1>
+            <p class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface max-w-[280px]">Turn your steps
+                into rewards.</p>
+        </div>
+    </section>
+    <!-- Interactive Login Canvas -->
+    <main
+        class="flex-grow bg-background px-container-margin flex flex-col items-center pt-stack-md pb-stack-lg z-10 relative">
+        <!-- Login Options Stack -->
+        <div class="w-full max-w-md space-y-stack-md">
+            <!-- Primary Action: Google -->
+            <button onclick="handleGoogleLogin()"
+                class="w-full bg-primary-container text-on-primary-container h-[56px] rounded-xl flex items-center justify-center gap-base glow-button transition-all duration-200 active:scale-95">
+                <svg class="w-5 h-5" viewbox="0 0 24 24">
+                    <path
+                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                        fill="currentColor"></path>
+                    <path
+                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                        fill="currentColor"></path>
+                    <path
+                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"
+                        fill="currentColor"></path>
+                    <path
+                        d="M12 5.38c1.62 0 3.06.56 4.21 1.66l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 6.36l3.66 2.84c.87-2.6 3.3-4.53 12-4.53z"
+                        fill="currentColor"></path>
+                </svg>
+                <span class="font-label-bold text-label-bold">Continue with Google</span>
+            </button>
+            <!-- Referral Action -->
+            <button onclick="openOnboardingReferral()"
+                class="w-full text-on-surface-variant hover:text-on-surface transition-colors py-1 text-xs font-label-bold uppercase tracking-wider">
+                Have a Referral Code? <span class="text-primary-fixed font-bold">Redeem Here</span>
+            </button>
+        </div>
+        <!-- Footer / Legal -->
+        <div class="mt-auto pt-stack-lg text-center max-w-[300px]">
+            <p class="text-[12px] text-on-surface-variant leading-relaxed">
+                By continuing, you agree to StepFlux's
+                <a class="underline hover:text-primary-fixed transition-colors" href="../terms_of_service/code.html">Terms
+                    of Service</a>
+                and
+                <a class="underline hover:text-primary-fixed transition-colors"
+                    href="../privacy_policy/code.html">Privacy Policy</a>.
+            </p>
+        </div>
+    </main>
+    <!-- Subtle Background Element: Ambient Glow -->
+    <div
+        class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] h-[150%] pointer-events-none z-0 opacity-20 bg-[radial-gradient(circle,rgba(212,255,0,0.05)_0%,rgba(14,19,29,0)_70%)]">
+    </div>
+    <script>
+        function handleGoogleLogin() {
+            if (window.StepFlux) {
+                StepFlux.showToast("Opening Google Sign-In... 🔐");
+                StepFlux.startGoogleLogin();
+            } else {
+                // Browser preview bypass simulation
+                localStorage.setItem('sim_logged_in', 'true');
+                localStorage.setItem('wallet_balance_sim', '1240');
+                localStorage.setItem('stepflux_mock_steps', '6432');
+                alert("Simulating Google Login... Redirecting to Dashboard!");
+                location.href = '../stepflux_dashboard/code.html';
+            }
+        }
+
+        function openOnboardingReferral() {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 z-[200] flex items-end sm:items-center justify-center bg-black/85 backdrop-blur-md px-container-margin transition-all duration-300 opacity-0';
+            modal.innerHTML = `
+                <div class="bg-[#171c25] border border-white/10 p-6 rounded-t-2xl sm:rounded-2xl w-full max-w-sm flex flex-col gap-4 scale-95 translate-y-10 sm:translate-y-0 transition-all duration-300 shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+                    <div class="flex justify-between items-center border-b border-white/5 pb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary-fixed">group_add</span>
+                            <h2 class="font-headline-md text-lg font-bold uppercase tracking-tight text-on-surface">Redeem Referral</h2>
+                        </div>
+                        <button id="close-onboarding-ref-modal" class="text-on-surface-variant hover:text-white p-1">
+                            <span class="material-symbols-outlined text-2xl">close</span>
+                        </button>
+                    </div>
+                    <div class="flex flex-col gap-3 my-2 text-left">
+                        <p class="text-xs text-on-surface-variant leading-relaxed">Enter a friend's referral code to receive <span class="text-primary-fixed font-bold">+100 SFX Coins</span> instantly as soon as you sign in!</p>
+                        
+                        <div class="flex flex-col gap-2">
+                            <label class="text-[9px] text-on-surface-variant uppercase font-bold tracking-wider">Referral Code</label>
+                            <div class="flex gap-2">
+                                <input type="text" placeholder="STITCH100" id="onboarding-ref-input" class="flex-grow bg-surface-container border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-on-surface focus:border-primary-fixed outline-none uppercase font-mono tracking-widest" />
+                                <button onclick="applyOnboardingReferral()" class="bg-primary-container text-on-primary-container text-xs px-4 py-2.5 rounded-xl font-label-bold uppercase">Apply</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.querySelector('div').classList.remove('translate-y-10', 'scale-95');
+            }, 50);
+
+            modal.querySelector('#close-onboarding-ref-modal').addEventListener('click', () => {
+                modal.classList.add('opacity-0');
+                modal.querySelector('div').classList.add('translate-y-10', 'scale-95');
+                setTimeout(() => modal.remove(), 300);
+            });
+        }
+
+        function applyOnboardingReferral() {
+            const input = document.getElementById('onboarding-ref-input');
+            if (!input) return;
+            const code = input.value.trim().toUpperCase();
+            if (code === '') {
+                alert("Please enter a code!");
+                return;
+            }
+
+            if (code === 'STITCH100' || code === 'BRO2026' || code === 'FLUXWALK') {
+                localStorage.setItem('onboarding_referral_code', code);
+                
+                let balance = parseFloat(localStorage.getItem('wallet_balance_sim') || '1240');
+                balance += 100;
+                localStorage.setItem('wallet_balance_sim', balance);
+                localStorage.setItem('sim_logged_in', 'true');
+                localStorage.setItem('stepflux_mock_steps', '8740');
+                localStorage.setItem('referral_claimed_sim', 'true');
+                
+                const defaultHistory = [
+                    { id: Date.now(), title: 'Referral Credit (' + code + ')', time: 'Just Now', type: 'referral', amount: 100.0 }
+                ];
+                localStorage.setItem('wallet_history', JSON.stringify(defaultHistory));
+
+                const modal = document.querySelector('#close-onboarding-ref-modal').closest('.fixed');
+                modal.classList.add('opacity-0');
+                modal.querySelector('div').classList.add('translate-y-10', 'scale-95');
+                setTimeout(() => modal.remove(), 300);
+
+                alert("Code Applied! +100 SFX credited successfully! (Logged in simulator user).");
+                location.href = '../stepflux_dashboard/code.html';
+            } else {
+                alert("Invalid code! Try STITCH100 or BRO2026.");
+            }
+        }
+
+        // Micro-interaction for the "Continue with Google" button pulse
+        document.addEventListener('DOMContentLoaded', () => {
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.addEventListener('touchstart', () => {
+                    btn.classList.add('scale-95');
+                });
+                btn.addEventListener('touchend', () => {
+                    btn.classList.remove('scale-95');
+                });
+            });
+
+            // Smooth entrance animation
+            const mainContent = document.querySelector('main');
+            const heroText = document.querySelector('.absolute.bottom-0');
+
+            mainContent.style.opacity = '0';
+            mainContent.style.transform = 'translateY(20px)';
+            heroText.style.opacity = '0';
+            heroText.style.transform = 'translateY(10px)';
+
+            setTimeout(() => {
+                mainContent.style.transition = 'all 0.8s cubic-bezier(0.16, 1, 0.3, 1)';
+                mainContent.style.opacity = '1';
+                mainContent.style.transform = 'translateY(0)';
+
+                heroText.style.transition = 'all 1s cubic-bezier(0.16, 1, 0.3, 1)';
+                heroText.style.opacity = '1';
+                heroText.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <script id="theme-preload-script">
+        (function() {
+            let isDarkMode = false;
+            if (window.StepFlux && typeof window.StepFlux.getThemeMode === 'function') {
+                isDarkMode = window.StepFlux.getThemeMode() === 'dark';
+            } else {
+                isDarkMode = localStorage.getItem('theme_mode') === 'dark';
+            }
+            if (isDarkMode) {
+                document.documentElement.classList.remove('light');
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.documentElement.classList.add('light');
+                const styleTag = document.createElement('style');
+                styleTag.id = 'light-mode-styles';
+                styleTag.innerHTML = `
+                    body { background-color: #f4f6f9 !important; color: #1e293b !important; }
+                    header { background-color: #f4f6f9 !important; }
+                    header h1 { color: #1e293b !important; }
+                    .bg-kinetic-neutral { background-color: #ffffff !important; border-color: rgba(0, 0, 0, 0.05) !important; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03) !important; }
+                    .bg-kinetic-neutral button, .bg-kinetic-neutral div { color: #1e293b !important; }
+                    .bg-kinetic-neutral button:hover { background-color: #f8fafc !important; }
+                    .text-on-surface { color: #1e293b !important; }
+                    .text-on-surface-variant { color: #64748b !important; }
+                    .text-white { color: #0f172a !important; }
+                    #stat-total-steps { color: #84cc16 !important; }
+                    #stat-rank { color: #1e293b !important; }
+                    #sync-status-desc { color: #64748b !important; }
+                    nav { background-color: #ffffff !important; border-top: 1px solid rgba(0, 0, 0, 0.05) !important; box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.03) !important; }
+                    nav a { color: #64748b !important; }
+                    nav a.bg-primary-container { background-color: #caf300 !important; color: #171e00 !important; }
+                    h1.text-on-surface { color: #1e293b !important; }
+                `;
+                document.head.appendChild(styleTag);
+            }
+        })();
+    </script>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https: https://*.googleusercontent.com; connect-src 'self' https://*.openstreetmap.org https://photon.komoot.io https://router.project-osrm.org https://*.basemaps.cartocdn.com https://mt1.google.com; frame-src 'self';">
+    <title>StepFlux - Profile</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;family=Montserrat:wght@600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#f5bf00",
+                        "on-surface": "#dee2f0",
+                        "on-secondary": "#2d3137",
+                        "surface-container-high": "#252a34",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#43474e",
+                        "on-secondary-fixed": "#181c22",
+                        "secondary-container": "#454950",
+                        "surface-container": "#1b202a",
+                        "secondary": "#c3c6cf",
+                        "on-tertiary-container": "#7d6000",
+                        "error-container": "#93000a",
+                        "surface-container-lowest": "#090e18",
+                        "secondary-fixed-dim": "#c3c6cf",
+                        "on-tertiary-fixed-variant": "#594400",
+                        "error": "#ffb4ab",
+                        "surface": "#0e131d",
+                        "on-error": "#690005",
+                        "surface-tint": "#b0d500",
+                        "primary-fixed": "#caf300",
+                        "primary": "#ffffff",
+                        "surface-container-low": "#171c25",
+                        "on-surface-variant": "#c5c9ac",
+                        "primary-container": "#caf300",
+                        "tertiary-container": "#ffdf94",
+                        "on-primary-container": "#596c00",
+                        "tertiary-fixed": "#ffdf94",
+                        "background": "#0e131d",
+                        "surface-dim": "#0e131d",
+                        "inverse-surface": "#dee2f0",
+                        "inverse-on-surface": "#2b303b",
+                        "on-tertiary-fixed": "#251a00",
+                        "on-primary": "#2a3400",
+                        "on-background": "#dee2f0",
+                        "on-tertiary": "#3e2e00",
+                        "surface-bright": "#343944",
+                        "secondary-fixed": "#dfe2eb",
+                        "outline-variant": "#444932",
+                        "inverse-primary": "#536600",
+                        "surface-container-highest": "#30353f",
+                        "on-primary-fixed-variant": "#3e4c00",
+                        "primary-fixed-dim": "#b0d500",
+                        "outline": "#8f9378",
+                        "surface-variant": "#30353f",
+                        "on-secondary-container": "#b5b8c1",
+                        "on-primary-fixed": "#171e00",
+                        "tertiary": "#ffffff",
+                        "kinetic-volt": "#D4FF00",
+                        "kinetic-neutral": "#1E232D"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "4px",
+                        "stack-md": "16px",
+                        "base": "8px",
+                        "stack-lg": "32px",
+                        "gutter": "12px",
+                        "container-margin": "20px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter", "sans-serif"],
+                        "label-bold": ["Inter", "sans-serif"],
+                        "headline-md": ["Montserrat", "sans-serif"],
+                        "stat-value": ["Montserrat", "sans-serif"],
+                        "headline-lg-mobile": ["Montserrat", "sans-serif"],
+                        "display-lg": ["Montserrat", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "headline-lg": ["Montserrat", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-bold": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "stat-value": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "34px", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-surface antialiased min-h-screen pb-24">
+    <!-- Top App Bar -->
+    <header class="w-full top-0 sticky bg-surface-dim z-40 flex justify-between items-center px-container-margin py-base" style="padding-top: 36px;">
+        <div onclick="location.href='../stepflux_dashboard/code.html'" class="flex items-center gap-3 cursor-pointer hover:opacity-85 transition-opacity">
+            <h1 class="font-display-lg text-headline-md font-extrabold text-primary-fixed uppercase tracking-tight">STEPFLUX</h1>
+        </div>
+        <button onclick="toggleNotificationDrawer()" class="material-symbols-outlined text-primary-fixed hover:opacity-80 transition-opacity active:scale-95 duration-200">notifications</button>
+    </header>
+    <main class="w-full max-w-md mx-auto pt-14 pb-12 px-container-margin flex flex-col space-y-stack-lg">
+        <!-- Profile Header -->
+        <section class="flex flex-col items-center justify-center space-y-stack-md">
+            <div class="relative inline-block">
+                <div
+                    class="w-28 h-28 rounded-full p-[2px] bg-gradient-to-br from-primary-fixed to-primary-fixed-dim shadow-[0_0_15px_rgba(212,255,0,0.15)]">
+                    <img alt="Profile Picture" onclick="handleAdminClick(event)" ontouchstart="handleAdminClick(event)"
+                        class="w-full h-full rounded-full object-cover bg-surface-container-high border-4 border-background cursor-pointer"
+                        data-alt="A high quality, professionally lit headshot of a fit, athletic man in his early 30s. He has short dark hair and a neat beard, looking directly at the camera with a confident, approachable expression. The lighting is dramatic but flattering, emphasizing his features against a deep, dark studio background, perfectly complementing a high-end fitness tracking app's dark mode aesthetic."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDn7dA3_O8DQ6qWdKRc4OEhIoJzOBLwWfTilxnT9RspV0hXxeRimUWXhQaMQfUBgKYZIjktbea-nNU79N_xEanPpkHR-CnTSGhm1gesy9GSmGEOpFoRewq3k-RtYovWzJ82FOhKVTdDFsh7CUa-Ps-y9OSFwc3pPJBp3FlEvkqnaMOKCm7pB9YIFJUM4TW_rsijpBrSBipsoXn5YTsWsmOA_6Vi8e_2uT5O1tF_G1rBKcUznKVgCRGxfd_eR9vNbb2oPDmIhTaOj5w" />
+                </div>
+                <button onclick="triggerImageUpload()"
+                    class="absolute bottom-0 right-0 w-8 h-8 bg-surface-container rounded-full border border-primary-fixed flex items-center justify-center text-primary-fixed hover:bg-primary-fixed hover:text-on-primary-fixed transition-colors">
+                    <span class="material-symbols-outlined filled text-[18px]">edit</span>
+                </button>
+            </div>
+            <div class="text-center space-y-stack-sm">
+                <h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface"> </h1>
+                <p class="font-body-md text-body-md text-on-surface-variant"> </p>
+            </div>
+        </section>
+        <!-- Stats Bento Grid -->
+        <section class="grid grid-cols-1 gap-stack-md">
+            <!-- Total Steps -->
+            <div
+                class="bg-kinetic-neutral rounded-xl p-4 flex items-center justify-between border border-white/5 relative overflow-hidden group">
+                <div
+                    class="absolute inset-0 bg-gradient-to-r from-primary-fixed/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+                </div>
+                <div class="flex items-center space-x-3 z-10">
+                    <div
+                        class="w-10 h-10 rounded-full bg-surface/50 flex items-center justify-center text-primary-fixed">
+                        <span class="material-symbols-outlined filled">directions_walk</span>
+                    </div>
+                    <span class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider">Total
+                        Steps</span>
+                </div>
+                <div class="font-stat-value text-stat-value text-primary-fixed z-10 drop-shadow-[0_0_8px_rgba(212,255,0,0.3)]"
+                    id="stat-total-steps">
+                    0
+                </div>
+            </div>
+            <!-- Earned SFX -->
+            <div
+                class="bg-kinetic-neutral rounded-xl p-4 flex items-center justify-between border border-white/5 relative overflow-hidden group">
+                <div
+                    class="absolute inset-0 bg-gradient-to-r from-tertiary-fixed-dim/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+                </div>
+                <div class="flex items-center space-x-3 z-10">
+                    <div
+                        class="w-10 h-10 rounded-full bg-surface/50 flex items-center justify-center text-tertiary-fixed-dim">
+                        <span class="material-symbols-outlined filled">toll</span>
+                    </div>
+                    <span
+                        class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider">Earned
+                        SFX</span>
+                </div>
+                <div class="font-stat-value text-stat-value text-tertiary-fixed-dim z-10 drop-shadow-[0_0_8px_rgba(245,191,0,0.3)]"
+                    id="stat-earned-sfx">
+                    0
+                </div>
+            </div>
+            <!-- Rank -->
+            <div
+                class="bg-kinetic-neutral rounded-xl p-4 flex items-center justify-between border border-white/5 relative overflow-hidden group">
+                <div
+                    class="absolute inset-0 bg-gradient-to-r from-primary-fixed/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+                </div>
+                <div class="flex items-center space-x-3 z-10">
+                    <div
+                        class="w-10 h-10 rounded-full bg-surface/50 flex items-center justify-center text-primary-fixed">
+                        <span class="material-symbols-outlined filled">military_tech</span>
+                    </div>
+                    <span
+                        class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider">Rank</span>
+                </div>
+                <div class="font-stat-value text-stat-value text-on-surface z-10" id="stat-rank">
+                    Beginner
+                </div>
+            </div>
+        </section>
+
+        <!-- Backup & Restore Card -->
+        <button onclick="handleSyncCardClick()" class="w-full text-left bg-kinetic-neutral rounded-xl p-4 border border-white/5 relative overflow-hidden group cursor-pointer hover:bg-surface-container-high transition-colors select-none block">
+            <div class="absolute inset-0 bg-gradient-to-r from-primary-fixed/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            <div class="flex items-center justify-between z-10 relative">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-full bg-surface/50 flex items-center justify-center text-white shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"/>
+                            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                        </svg>
+                    </div>
+                    <div class="text-left">
+                        <h4 class="text-sm font-bold text-white font-sans">Backup &amp; Restore</h4>
+                        <p class="text-[10px] text-on-surface-variant font-normal leading-tight mt-0.5" id="sync-status-desc">Sign in and synchronize your data</p>
+                    </div>
+                </div>
+                <div class="w-8 h-8 rounded-full bg-[#fa4a0c] flex items-center justify-center text-white shadow-md transition-transform group-hover:rotate-180 duration-500" id="sync-status-indicator">
+                    <span class="material-symbols-outlined text-[18px] font-bold">sync</span>
+                </div>
+            </div>
+        </button>
+
+        <!-- Settings List -->
+        <section class="bg-kinetic-neutral rounded-xl border border-white/5 overflow-hidden">
+            <div class="divide-y divide-surface/50">
+                <button onclick="showProfileInfoModal()"
+                    class="w-full flex items-center justify-between p-4 hover:bg-surface-container-high transition-colors group">
+                    <div class="flex items-center space-x-3">
+                        <span
+                            class="material-symbols-outlined text-on-surface-variant group-hover:text-primary-fixed transition-colors">person</span>
+                        <span class="font-body-md text-body-md text-on-surface">Personal Information</span>
+                    </div>
+                    <span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+                </button>
+                <button onclick="showAchievementsModal()"
+                    class="w-full flex items-center justify-between p-4 hover:bg-surface-container-high transition-colors group">
+                    <div class="flex items-center space-x-3">
+                        <span
+                            class="material-symbols-outlined text-on-surface-variant group-hover:text-primary-fixed transition-colors">emoji_events</span>
+                        <span class="font-body-md text-body-md text-on-surface">My Achievements</span>
+                    </div>
+                    <span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+                </button>
+                <button onclick="openLeaderboardModal()"
+                    class="w-full flex items-center justify-between p-4 hover:bg-surface-container-high transition-colors group">
+                    <div class="flex items-center space-x-3">
+                        <span
+                            class="material-symbols-outlined text-on-surface-variant group-hover:text-primary-fixed transition-colors">leaderboard</span>
+                        <span class="font-body-md text-body-md text-on-surface">Global Leaderboard</span>
+                    </div>
+                    <span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+                </button>
+                <button onclick="showDeviceAppsModal()"
+                    class="w-full flex items-center justify-between p-4 hover:bg-surface-container-high transition-colors group">
+                    <div class="flex items-center space-x-3">
+                        <span
+                            class="material-symbols-outlined text-on-surface-variant group-hover:text-primary-fixed transition-colors">devices</span>
+                        <div class="flex flex-col items-start text-left">
+                            <span class="font-body-md text-body-md text-on-surface">Device &amp; Apps</span>
+                            <span class="text-[12px] text-on-surface-variant mt-0.5">Sync Google Fit / Apple
+                                Health</span>
+                        </div>
+                    </div>
+                    <span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+                </button>
+                <!-- Premium Purchase Settings Item -->
+                <button id="premium-btn" onclick="handlePremiumAction()"
+                    class="w-full flex items-center justify-between p-4 hover:bg-surface-container-high transition-colors group select-none border-t border-white/5">
+                    <div class="flex items-center space-x-3">
+                        <span id="premium-icon" class="material-symbols-outlined text-primary-fixed group-hover:scale-110 transition-transform">workspace_premium</span>
+                        <div class="flex flex-col items-start text-left">
+                            <span class="font-body-md text-body-md text-on-surface font-bold">Go Premium (Ad-Free)</span>
+                            <span class="text-[10px] text-on-surface-variant font-normal">Remove banner/interstitial ads for ₹99</span>
+                        </div>
+                    </div>
+                    <span id="premium-status-label" class="text-sm font-bold text-primary-fixed bg-primary-container/10 border border-primary-fixed/20 px-3 py-1 rounded-full">₹99 Buy Now</span>
+                </button>
+                <button onclick="toggleThemeMode()"
+                    class="w-full flex items-center justify-between p-4 hover:bg-surface-container-high transition-colors group border-t border-white/5">
+                    <div class="flex items-center space-x-3">
+                        <span
+                            class="material-symbols-outlined text-on-surface-variant group-hover:text-primary-fixed transition-colors" id="theme-toggle-icon">dark_mode</span>
+                        <div class="flex flex-col items-start text-left">
+                            <span class="font-body-md text-body-md text-on-surface">Appearance</span>
+                            <span class="text-[12px] text-on-surface-variant mt-0.5" id="theme-toggle-label">Dark Mode Active</span>
+                        </div>
+                    </div>
+                    <div class="w-12 h-7 rounded-full p-0.5 transition-colors duration-300" id="theme-toggle-track" style="background: #caf300;">
+                        <div class="w-6 h-6 rounded-full bg-white shadow-md transition-transform duration-300" id="theme-toggle-thumb" style="transform: translateX(20px);"></div>
+                    </div>
+                </button>
+                <button onclick="openStepGoalPicker()" class="w-full flex items-center justify-between p-4 hover:bg-surface-container-high transition-colors group select-none">
+                    <div class="flex items-center space-x-3">
+                        <span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary-fixed transition-colors">track_changes</span>
+                        <span class="font-body-md text-body-md text-on-surface">Step Goal</span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <span class="text-sm font-bold text-[#fa4a0c]" id="settings-step-goal-val">10,000</span>
+                        <span class="material-symbols-outlined text-[#fa4a0c] text-lg">arrow_drop_down</span>
+                    </div>
+                </button>
+                <button onclick="openReminderTimePicker()" class="w-full flex items-center justify-between p-4 hover:bg-surface-container-high transition-colors group select-none">
+                    <div class="flex items-center space-x-3">
+                        <span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary-fixed transition-colors">notifications_active</span>
+                        <div class="flex flex-col items-start text-left">
+                            <span class="font-body-md text-body-md text-on-surface">Reminder</span>
+                            <span class="text-[10px] text-on-surface-variant font-normal">Daily alarm to keep streak active</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <span class="text-sm font-bold text-[#fa4a0c]" id="settings-reminder-val">09:00 AM</span>
+                        <span class="material-symbols-outlined text-[#fa4a0c] text-lg">arrow_drop_down</span>
+                    </div>
+                </button>
+                <button onclick="handleShareApp()"
+                    class="w-full flex items-center justify-between p-4 hover:bg-surface-container-high transition-colors group">
+                    <div class="flex items-center space-x-3">
+                        <span
+                            class="material-symbols-outlined text-on-surface-variant group-hover:text-primary-fixed transition-colors">share</span>
+                        <span class="font-body-md text-body-md text-on-surface">Share with friends</span>
+                    </div>
+                    <span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+                </button>
+                <button onclick="location.href='../privacy_policy/code.html'"
+                    class="w-full flex items-center justify-between p-4 hover:bg-surface-container-high transition-colors group">
+                    <div class="flex items-center space-x-3">
+                        <span
+                            class="material-symbols-outlined text-on-surface-variant group-hover:text-primary-fixed transition-colors">security</span>
+                        <span class="font-body-md text-body-md text-on-surface">Security &amp; Privacy</span>
+                    </div>
+                    <span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+                </button>
+                <button onclick="location.href='../terms_of_service/code.html'"
+                    class="w-full flex items-center justify-between p-4 hover:bg-surface-container-high transition-colors group border-t border-white/5">
+                    <div class="flex items-center space-x-3">
+                        <span
+                            class="material-symbols-outlined text-on-surface-variant group-hover:text-primary-fixed transition-colors">description</span>
+                        <span class="font-body-md text-body-md text-on-surface">Terms of Service</span>
+                    </div>
+                    <span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+                </button>
+                <button onclick="showHelpModal()"
+                    class="w-full flex items-center justify-between p-4 hover:bg-surface-container-high transition-colors group">
+                    <div class="flex items-center space-x-3">
+                        <span
+                            class="material-symbols-outlined text-on-surface-variant group-hover:text-primary-fixed transition-colors">help_center</span>
+                        <span class="font-body-md text-body-md text-on-surface">Help &amp; Support</span>
+                    </div>
+                    <span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+                </button>
+                <button onclick="showAboutModal()"
+                    class="w-full flex items-center justify-between p-4 hover:bg-surface-container-high transition-colors group">
+                    <div class="flex items-center space-x-3">
+                        <span
+                            class="material-symbols-outlined text-on-surface-variant group-hover:text-primary-fixed transition-colors">info</span>
+                        <span class="font-body-md text-body-md text-on-surface">About StepFlux</span>
+                    </div>
+                    <span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+                </button>
+            </div>
+        </section>
+        <!-- Logout Action -->
+        <section class="pt-4">
+            <button onclick="handleLogout()"
+                class="w-full py-4 rounded-xl border border-error-container text-error hover:bg-error-container/20 transition-colors flex items-center justify-center space-x-2">
+                <span class="material-symbols-outlined">logout</span>
+                <span class="font-label-bold text-label-bold">Logout</span>
+            </button>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav
+        class="fixed bottom-0 left-0 w-full flex justify-around items-center px-base py-stack-md bg-surface-container z-50 rounded-t-xl shadow-lg">
+        <a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-fixed-dim active:scale-90 transition-transform duration-150"
+            href="../stepflux_dashboard/code.html">
+            <span class="material-symbols-outlined">home</span>
+            <span class="font-label-bold text-[10px] mt-1">Home</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-fixed-dim active:scale-90 transition-transform duration-150"
+            href="../live_walking_tracker/code.html">
+            <span class="material-symbols-outlined">explore</span>
+            <span class="font-label-bold text-[10px] mt-1">Map</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-fixed-dim active:scale-90 transition-transform duration-150"
+            href="../wallet_rewards/code.html">
+            <span class="material-symbols-outlined">account_balance_wallet</span>
+            <span class="font-label-bold text-[10px] mt-1">Wallet</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-fixed-dim active:scale-90 transition-transform duration-150"
+            href="../activity_history/code.html">
+            <span class="material-symbols-outlined">history</span>
+            <span class="font-label-bold text-[10px] mt-1">History</span>
+        </a>
+        <!-- Profile - Active State -->
+        <a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-transform duration-150"
+            href="../profile/code.html">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+            <span class="font-label-bold text-[10px]">Profile</span>
+        </a>
+    </nav>
+        <script>
+            const StepFlux = window.StepFlux || null;
+
+            function showToast(message) {
+                if (StepFlux && typeof StepFlux.showToast === 'function') {
+                    StepFlux.showToast(message);
+                } else {
+                    const toast = document.createElement('div');
+                    toast.className = 'fixed bottom-24 left-1/2 -translate-x-1/2 z-[300] bg-primary-container text-on-primary-container px-4 py-2.5 rounded-full shadow-lg font-label-bold text-xs uppercase tracking-wider animate-bounce';
+                    toast.textContent = message;
+                    document.body.appendChild(toast);
+                    setTimeout(() => toast.remove(), 2500);
+                }
+            }
+
+            let userName = 'StepFlux User';
+            let userEmail = '';
+            let userSteps = 0;
+            let userBalance = 0;
+            let isDarkMode = false;
+            if (window.StepFlux && typeof window.StepFlux.getThemeMode === 'function') {
+                isDarkMode = window.StepFlux.getThemeMode() === 'dark';
+            } else {
+                isDarkMode = localStorage.getItem('theme_mode') === 'dark';
+            }
+            let adminTapCount = 0;
+            let lastTapTime = 0;
+            let adminRedemptions = [];
+            let currentAdminFilter = 'pending'; // 'pending' or 'all'
+            let tempReminderEnabled = localStorage.getItem('reminder_enabled') !== 'false';
+
+            function handleLogout() {
+                localStorage.clear();
+                sessionStorage.clear();
+                if (window.StepFlux) {
+                    StepFlux.signOut();
+                } else {
+                    location.href = '../stepflux_onboarding_login/code.html';
+                }
+            }
+
+            function getRank(balance) {
+                if (balance >= 10000) return 'Legend';
+                if (balance >= 5000) return 'Elite Walker';
+                if (balance >= 2000) return 'Pro Walker';
+                if (balance >= 500) return 'Active Walker';
+                if (balance >= 100) return 'Rising Star';
+                return 'Beginner';
+            }
+
+            function formatSteps(steps) {
+                if (steps >= 1000000) return (steps / 1000000).toFixed(1) + 'M';
+                if (steps >= 1000) return (steps / 1000).toFixed(1) + 'K';
+                return steps.toString();
+            }
+
+            // Initialize with Native Bridge
+            function loadUserProfile() {
+                if (window.StepFlux) {
+                    userName = StepFlux.getUserName() || 'StepFlux User';
+                    userEmail = StepFlux.getUserEmail() || '';
+                    const nativePhoto = StepFlux.getUserPhoto();
+                    userSteps = parseInt(StepFlux.getStepCount()) || 0;
+                    userBalance = parseFloat(StepFlux.getWalletBalance()) || 0;
+
+                    document.querySelector('h1').textContent = userName;
+                    const handle = userName.toLowerCase().replace(/[^a-z0-9]/g, '_');
+                    document.querySelector('p.text-on-surface-variant').textContent = '@' + handle;
+
+                    if (nativePhoto) {
+                        const img = document.querySelector('img[alt="Profile Picture"]');
+                        if (img) img.src = nativePhoto;
+                    }
+
+                    document.getElementById('stat-total-steps').textContent = formatSteps(userSteps);
+                    document.getElementById('stat-earned-sfx').textContent = Math.floor(userBalance).toLocaleString('en-IN');
+                    document.getElementById('stat-rank').textContent = getRank(userBalance);
+                } else {
+                    // Browser preview mock values
+                    userName = localStorage.getItem('sim_user_name') || 'User';
+                    userEmail = localStorage.getItem('sim_user_email') || '';
+                    userSteps = parseInt(localStorage.getItem('stepflux_mock_steps') || '0');
+                    userBalance = parseFloat(localStorage.getItem('wallet_balance_sim') || '0');
+
+                    document.querySelector('h1').textContent = userName;
+                    const handle = userName.toLowerCase().replace(/[^a-z0-9]/g, '_');
+                    document.querySelector('p.text-on-surface-variant').textContent = '@' + handle;
+
+                    document.getElementById('stat-total-steps').textContent = formatSteps(userSteps);
+                    document.getElementById('stat-earned-sfx').textContent = Math.floor(userBalance).toLocaleString('en-IN');
+                    document.getElementById('stat-rank').textContent = getRank(userBalance);
+                }
+
+                // Initialize goals, reminders and sync status indicators
+                initSettingsUI();
+            }
+
+            window.loadUserProfile = loadUserProfile;
+
+            function triggerImageUpload() {
+                if (window.StepFlux) {
+                    StepFlux.pickImage();
+                } else {
+                    // Browser preview mock: trigger normal file input
+                    const fileInput = document.createElement('input');
+                    fileInput.type = 'file';
+                    fileInput.accept = 'image/*';
+                    fileInput.onchange = (e) => {
+                        const file = e.target.files[0];
+                        if (file) {
+                            const reader = new FileReader();
+                            reader.onload = (event) => {
+                                const base64Data = event.target.result;
+                                const img = document.querySelector('img[alt="Profile Picture"]');
+                                if (img) img.src = base64Data;
+                            };
+                            reader.readAsDataURL(file);
+                        }
+                    };
+                    fileInput.click();
+                }
+            }
+
+            // === MODALS ===
+            function createModal(title, icon, content) {
+                const m = document.createElement('div');
+                m.className = 'fixed inset-0 z-[200] flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-md px-5 transition-all duration-300 opacity-0';
+                m.innerHTML = `<div class="bg-surface-container-high border border-white/10 p-6 rounded-t-2xl sm:rounded-2xl w-full max-w-md flex flex-col gap-4 scale-95 translate-y-10 sm:translate-y-0 transition-all duration-300 shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-y-auto max-h-[85vh]">
+                <div class="flex justify-between items-center"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-fixed text-2xl">${icon}</span><h2 class="font-headline-md text-lg font-bold uppercase tracking-tight text-on-surface">${title}</h2></div><button id="close-modal" class="text-on-surface-variant hover:text-white p-1"><span class="material-symbols-outlined text-2xl">close</span></button></div>
+                ${content}</div>`;
+                document.body.appendChild(m);
+                setTimeout(() => { m.classList.remove('opacity-0'); m.querySelector('div').classList.remove('translate-y-10', 'scale-95'); }, 50);
+                m.querySelector('#close-modal').addEventListener('click', () => { m.classList.add('opacity-0'); m.querySelector('div').classList.add('translate-y-10', 'scale-95'); setTimeout(() => m.remove(), 300); });
+            }
+
+            function showProfileInfoModal() {
+                const email = window.StepFlux ? StepFlux.getUserEmail() : 'demo@stepflux.com';
+                createModal('Personal Info', 'person', `
+                <div class="flex flex-col gap-3">
+                    <div class="bg-surface-container p-4 rounded-xl flex justify-between border border-white/5"><span class="text-on-surface-variant text-sm">Name</span><span class="text-on-surface font-bold text-sm">${userName}</span></div>
+                    <div class="bg-surface-container p-4 rounded-xl flex justify-between border border-white/5"><span class="text-on-surface-variant text-sm">Email</span><span class="text-on-surface font-bold text-sm">${email}</span></div>
+                    <div class="bg-surface-container p-4 rounded-xl flex justify-between border border-white/5"><span class="text-on-surface-variant text-sm">Rank</span><span class="text-primary-fixed font-bold text-sm">${getRank(userBalance)}</span></div>
+                    <div class="bg-surface-container p-4 rounded-xl flex justify-between border border-white/5"><span class="text-on-surface-variant text-sm">Member Since</span><span class="text-on-surface font-bold text-sm">May 2026</span></div>
+                </div>`);
+            }
+
+            function showAchievementsModal() {
+                const badges = [
+                    { icon: 'directions_walk', name: 'First Steps', desc: 'Complete your first walk', done: userSteps > 0 },
+                    { icon: 'local_fire_department', name: '1K Steps', desc: 'Walk 1,000 steps', done: userSteps >= 1000 },
+                    { icon: 'military_tech', name: '10K Steps', desc: 'Walk 10,000 steps', done: userSteps >= 10000 },
+                    { icon: 'toll', name: 'First Earning', desc: 'Earn your first SFX', done: userBalance > 0 },
+                    { icon: 'redeem', name: 'First Reward', desc: 'Claim your first reward', done: userBalance >= 100 },
+                    { icon: 'emoji_events', name: 'Pro Walker', desc: 'Earn 2,000 SFX total', done: userBalance >= 2000 },
+                ];
+                const html = badges.map(b => `<div class="bg-surface-container p-3.5 rounded-xl flex items-center gap-3 border border-white/5 ${b.done ? '' : 'opacity-40'}">
+                <div class="w-10 h-10 rounded-full ${b.done ? 'bg-primary-container/20 text-primary-fixed' : 'bg-white/5 text-on-surface-variant'} flex items-center justify-center"><span class="material-symbols-outlined">${b.icon}</span></div>
+                <div class="flex-1"><p class="font-label-bold text-sm text-on-surface">${b.name}</p><p class="text-[11px] text-on-surface-variant">${b.desc}</p></div>
+                ${b.done ? '<span class="material-symbols-outlined text-primary-fixed">check_circle</span>' : '<span class="material-symbols-outlined text-on-surface-variant text-sm">lock</span>'}
+            </div>`).join('');
+                createModal('Achievements', 'emoji_events', `<div class="flex flex-col gap-2">${html}</div>`);
+            }
+
+            function showHelpModal() {
+                createModal('Help & Support', 'help_center', `
+                <div class="flex flex-col gap-3">
+                    <div class="bg-surface-container p-4 rounded-xl border border-white/5"><p class="font-label-bold text-sm text-on-surface">How do I earn SFX?</p><p class="text-[12px] text-on-surface-variant mt-1">Start a walking session from the Map tab. Walk outdoors with GPS enabled. SFX is credited based on your steps and distance.</p></div>
+                    <div class="bg-surface-container p-4 rounded-xl border border-white/5"><p class="font-label-bold text-sm text-on-surface">How do I redeem rewards?</p><p class="text-[12px] text-on-surface-variant mt-1">Go to Wallet tab and tap "Redeem Rewards & Vouchers". Choose from Google Play codes, gift cards, or brand coupons.</p></div>
+                    <div class="bg-surface-container p-4 rounded-xl border border-white/5"><p class="font-label-bold text-sm text-on-surface">Why was my walk rejected?</p><p class="text-[12px] text-on-surface-variant mt-1">Walks may be rejected if: too short (under 30s), too few steps, fake GPS detected, or unusual speed detected.</p></div>
+                    <div class="bg-surface-container p-4 rounded-xl border border-white/5"><p class="font-label-bold text-sm text-primary-fixed">Contact: stepflux.app@gmail.com</p></div>
+                </div>`);
+            }
+
+            function showAboutModal() {
+                createModal('About StepFlux', 'info', `
+                <div class="flex flex-col items-center gap-4 py-4">
+                    <div class="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-on-primary-container text-3xl" style="font-variation-settings:'FILL' 1;">directions_walk</span></div>
+                    <h3 class="font-headline-md text-xl text-primary-fixed font-bold">STEPFLUX</h3>
+                    <p class="text-on-surface-variant text-sm text-center">Turn your steps into rewards. Walk, earn SFX coins, and redeem them for gift cards, redeem codes, and brand discounts.</p>
+                    <div class="w-full flex flex-col gap-2 mt-2">
+                        <div class="bg-surface-container p-3 rounded-xl flex justify-between border border-white/5"><span class="text-on-surface-variant text-sm">Version</span><span class="text-on-surface font-bold text-sm">1.0.0</span></div>
+                        <div class="bg-surface-container p-3 rounded-xl flex justify-between border border-white/5"><span class="text-on-surface-variant text-sm">Developer</span><span class="text-on-surface font-bold text-sm">StepFlux Team</span></div>
+                    </div>
+                </div>`);
+            }
+
+            // ==================== DEVICE & APPS MODAL ====================
+            function showDeviceAppsModal() {
+                let sensorStatus = 'Unknown';
+                let deviceModel = navigator.userAgent.includes('Android') ? 'Android Device' : 'Browser Preview';
+                let osVersion = navigator.platform || 'Unknown';
+
+                if (window.StepFlux) {
+                    if (typeof StepFlux.getDeviceModel === 'function') deviceModel = StepFlux.getDeviceModel();
+                    if (typeof StepFlux.getSensorStatus === 'function') sensorStatus = StepFlux.getSensorStatus();
+                } else {
+                    sensorStatus = 'Simulated (Web)';
+                    deviceModel = navigator.userAgent.split('(')[1]?.split(')')[0] || 'Desktop Browser';
+                }
+
+                const googleFitSync = localStorage.getItem('google_fit_sync') === 'true';
+                const appleHealthSync = localStorage.getItem('apple_health_sync') === 'true';
+
+                createModal('Device & Apps', 'devices', `
+                <div class="flex flex-col gap-3">
+                    <div class="bg-surface-container p-4 rounded-xl border border-white/5">
+                        <p class="font-label-bold text-xs text-on-surface-variant uppercase tracking-wider mb-3">Device Info</p>
+                        <div class="space-y-2">
+                            <div class="flex justify-between"><span class="text-on-surface-variant text-sm">Device</span><span class="text-on-surface font-bold text-sm">${deviceModel}</span></div>
+                            <div class="flex justify-between"><span class="text-on-surface-variant text-sm">Platform</span><span class="text-on-surface font-bold text-sm">${osVersion}</span></div>
+                            <div class="flex justify-between"><span class="text-on-surface-variant text-sm">Step Sensor</span><span class="text-primary-fixed font-bold text-sm">${sensorStatus}</span></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-surface-container p-4 rounded-xl border border-white/5">
+                        <p class="font-label-bold text-xs text-on-surface-variant uppercase tracking-wider mb-3">Connected Apps</p>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-8 h-8 rounded-full bg-blue-500/15 flex items-center justify-center text-blue-400"><span class="material-symbols-outlined text-lg">fitness_center</span></div>
+                                    <span class="text-on-surface text-sm font-bold">Google Fit</span>
+                                </div>
+                                <div onclick="toggleAppSync('google_fit_sync', this)" class="w-11 h-6 rounded-full p-0.5 cursor-pointer transition-colors duration-300 ${googleFitSync ? 'bg-primary-fixed' : 'bg-surface-container-highest'}">
+                                    <div class="w-5 h-5 rounded-full bg-white shadow-sm transition-transform duration-300 ${googleFitSync ? 'translate-x-5' : 'translate-x-0'}"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-8 h-8 rounded-full bg-red-500/15 flex items-center justify-center text-red-400"><span class="material-symbols-outlined text-lg">favorite</span></div>
+                                    <span class="text-on-surface text-sm font-bold">Apple Health</span>
+                                </div>
+                                <div onclick="toggleAppSync('apple_health_sync', this)" class="w-11 h-6 rounded-full p-0.5 cursor-pointer transition-colors duration-300 ${appleHealthSync ? 'bg-primary-fixed' : 'bg-surface-container-highest'}">
+                                    <div class="w-5 h-5 rounded-full bg-white shadow-sm transition-transform duration-300 ${appleHealthSync ? 'translate-x-5' : 'translate-x-0'}"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-[10px] text-on-surface-variant/50 text-center">Sync your fitness data across platforms for a unified health dashboard.</p>
+                </div>`);
+            }
+
+            function toggleAppSync(key, el) {
+                const current = localStorage.getItem(key) === 'true';
+                localStorage.setItem(key, !current);
+                const track = el;
+                const thumb = el.querySelector('div');
+                if (!current) {
+                    track.classList.remove('bg-surface-container-highest');
+                    track.classList.add('bg-primary-fixed');
+                    thumb.classList.remove('translate-x-0');
+                    thumb.classList.add('translate-x-5');
+                } else {
+                    track.classList.add('bg-surface-container-highest');
+                    track.classList.remove('bg-primary-fixed');
+                    thumb.classList.add('translate-x-0');
+                    thumb.classList.remove('translate-x-5');
+                }
+            }
+
+            // ==================== THEME TOGGLE ====================
+
+            function initThemeState() {
+                const icon = document.getElementById('theme-toggle-icon');
+                const label = document.getElementById('theme-toggle-label');
+                const track = document.getElementById('theme-toggle-track');
+                const thumb = document.getElementById('theme-toggle-thumb');
+                
+                let styleTag = document.getElementById('light-mode-styles');
+                
+                if (isDarkMode) {
+                    if (icon) icon.textContent = 'dark_mode';
+                    if (label) label.textContent = 'Dark Mode Active';
+                    if (track) track.style.background = '#caf300';
+                    if (thumb) thumb.style.transform = 'translateX(20px)';
+                    document.documentElement.classList.add('dark');
+                    if (styleTag) styleTag.remove();
+                } else {
+                    if (icon) icon.textContent = 'light_mode';
+                    if (label) label.textContent = 'Light Mode Active';
+                    if (track) track.style.background = '#454950';
+                    if (thumb) thumb.style.transform = 'translateX(0px)';
+                    document.documentElement.classList.remove('dark');
+                    
+                    if (!styleTag) {
+                        styleTag = document.createElement('style');
+                        styleTag.id = 'light-mode-styles';
+                        styleTag.innerHTML = `
+                            body { background-color: #f4f6f9 !important; color: #1e293b !important; }
+                            header { background-color: #f4f6f9 !important; }
+                            header h1 { color: #1e293b !important; }
+                            .bg-kinetic-neutral { background-color: #ffffff !important; border-color: rgba(0, 0, 0, 0.05) !important; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03) !important; }
+                            .bg-kinetic-neutral button, .bg-kinetic-neutral div { color: #1e293b !important; }
+                            .bg-kinetic-neutral button:hover { background-color: #f8fafc !important; }
+                            .text-on-surface { color: #1e293b !important; }
+                            .text-on-surface-variant { color: #64748b !important; }
+                            .text-white { color: #0f172a !important; }
+                            #stat-total-steps { color: #84cc16 !important; }
+                            #stat-rank { color: #1e293b !important; }
+                            #sync-status-desc { color: #64748b !important; }
+                            nav { background-color: #ffffff !important; border-top: 1px solid rgba(0, 0, 0, 0.05) !important; box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.03) !important; }
+                            nav a { color: #64748b !important; }
+                            nav a.bg-primary-container { background-color: #caf300 !important; color: #171e00 !important; }
+                            h1.text-on-surface { color: #1e293b !important; }
+                        `;
+                        document.head.appendChild(styleTag);
+                    }
+                }
+            }
+
+            function toggleThemeMode() {
+                isDarkMode = !isDarkMode;
+                const modeStr = isDarkMode ? 'dark' : 'light';
+                localStorage.setItem('theme_mode', modeStr);
+                if (window.StepFlux && typeof window.StepFlux.saveThemeMode === 'function') {
+                    window.StepFlux.saveThemeMode(modeStr);
+                }
+                initThemeState();
+                showToast(isDarkMode ? 'Dark Mode Enabled 🌙' : 'Light Mode Enabled ☀️');
+            }
+
+            // ==================== SECRET ADMIN PANEL ====================
+
+             function handleAdminClick(e) {
+                if (e) {
+                    if (e.type === 'touchstart') {
+                        e.preventDefault();
+                    }
+                }
+                const now = Date.now();
+                if (now - lastTapTime > 1500) {
+                    adminTapCount = 0;
+                }
+                adminTapCount++;
+                lastTapTime = now;
+
+                if (adminTapCount >= 5) {
+                    adminTapCount = 0;
+                    promptAdminPassword();
+                }
+            }
+
+            function promptAdminPassword() {
+                const m = document.createElement('div');
+                m.className = 'fixed inset-0 z-[200] flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-md px-5 transition-all duration-300 opacity-0';
+                m.innerHTML = `
+                <div class="bg-surface-container-high border border-white/10 p-6 rounded-t-2xl sm:rounded-2xl w-full max-w-sm flex flex-col gap-4 scale-95 translate-y-10 sm:translate-y-0 transition-all duration-300 shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-primary-fixed text-2xl">admin_panel_settings</span>
+                            <h2 class="font-headline-md text-lg font-bold uppercase tracking-tight text-on-surface">Developer Auth</h2>
+                        </div>
+                        <button id="close-auth-modal" class="text-on-surface-variant hover:text-white p-1">
+                            <span class="material-symbols-outlined text-2xl">close</span>
+                        </button>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label class="font-label-bold text-xs uppercase text-on-surface-variant">Admin PIN</label>
+                        <input type="password" id="admin-pin-input" placeholder="••••••" maxlength="6"
+                            class="w-full text-center bg-surface-container-low border border-white/10 rounded-xl px-4 py-3 text-on-surface font-body-md focus:border-primary-fixed focus:ring-1 focus:ring-primary-fixed outline-none tracking-widest text-lg" />
+                    </div>
+                    <button id="auth-submit-btn" class="w-full bg-primary-container text-on-primary-container font-label-bold py-3.5 rounded-xl uppercase">Verify PIN</button>
+                </div>`;
+                document.body.appendChild(m);
+                setTimeout(() => { 
+                    m.classList.remove('opacity-0'); 
+                    m.querySelector('div').classList.remove('translate-y-10', 'scale-95'); 
+                }, 50);
+
+                const closeBtn = m.querySelector('#close-auth-modal');
+                const submitBtn = m.querySelector('#auth-submit-btn');
+                const inputEl = m.querySelector('#admin-pin-input');
+
+                closeBtn.addEventListener('click', () => {
+                    m.classList.add('opacity-0');
+                    m.querySelector('div').classList.add('translate-y-10', 'scale-95');
+                    setTimeout(() => m.remove(), 300);
+                });
+
+                submitBtn.addEventListener('click', () => {
+                    const pin = inputEl.value;
+                    let authorized = false;
+                    if (window.StepFlux && typeof StepFlux.authorizeAdmin === 'function') {
+                        authorized = StepFlux.authorizeAdmin(pin);
+                    } else {
+                        authorized = (pin === '826057');
+                    }
+
+                    if (authorized) {
+                        m.remove();
+                        openAdminPanelModal();
+                    } else {
+                        if (window.StepFlux) {
+                            StepFlux.showToast("Incorrect PIN! ❌");
+                        } else {
+                            alert("Incorrect PIN!");
+                        }
+                    }
+                });
+            }
+
+
+
+            function openAdminPanelModal() {
+                const m = document.createElement('div');
+                m.className = 'fixed inset-0 z-[220] flex items-end sm:items-center justify-center bg-black/90 backdrop-blur-md px-4 transition-all duration-300 opacity-0';
+                m.innerHTML = `
+                <div class="bg-surface-container-high border border-white/10 p-6 rounded-t-3xl sm:rounded-3xl w-full max-w-lg flex flex-col gap-4 scale-95 translate-y-10 sm:translate-y-0 transition-all duration-300 shadow-[0_20px_65px_rgba(0,0,0,0.6)] overflow-y-auto max-h-[90vh]">
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-primary-fixed text-3xl">admin_panel_settings</span>
+                            <div>
+                                <h2 class="font-headline-md text-xl font-bold uppercase tracking-tight text-on-surface">Admin Control Panel</h2>
+                                <p class="text-[10px] text-on-surface-variant uppercase tracking-wider font-bold">Manage Store Redemptions</p>
+                            </div>
+                        </div>
+                        <button id="close-admin-modal" class="text-on-surface-variant hover:text-white p-1">
+                            <span class="material-symbols-outlined text-2xl">close</span>
+                        </button>
+                    </div>
+
+                    <!-- Filter Tabs -->
+                    <div class="grid grid-cols-2 bg-surface-container p-1 rounded-xl border border-white/5">
+                        <button id="tab-pending" class="py-2.5 rounded-lg text-xs font-label-bold uppercase transition-all bg-primary-container text-on-primary-container">Pending Claims</button>
+                        <button id="tab-all" class="py-2.5 rounded-lg text-xs font-label-bold uppercase transition-all text-on-surface-variant hover:text-white">All Records</button>
+                    </div>
+
+                    <!-- Scrollable List Area -->
+                    <div id="admin-redemptions-list" class="flex flex-col gap-3 min-h-[300px] max-h-[50vh] overflow-y-auto pr-1">
+                        <div class="flex flex-col items-center justify-center py-20 text-center gap-3">
+                            <div class="w-10 h-10 rounded-full border-2 border-primary-fixed/20 border-t-primary-fixed animate-spin"></div>
+                            <p class="text-xs text-on-surface-variant uppercase font-label-bold">Loading redemption records...</p>
+                        </div>
+                    </div>
+                </div>`;
+                document.body.appendChild(m);
+                setTimeout(() => { 
+                    m.classList.remove('opacity-0'); 
+                    m.querySelector('div').classList.remove('translate-y-10', 'scale-95'); 
+                }, 50);
+
+                m.querySelector('#close-admin-modal').addEventListener('click', () => {
+                    m.classList.add('opacity-0');
+                    m.querySelector('div').classList.add('translate-y-10', 'scale-95');
+                    setTimeout(() => m.remove(), 300);
+                });
+
+                const tabPending = m.querySelector('#tab-pending');
+                const tabAll = m.querySelector('#tab-all');
+
+                tabPending.addEventListener('click', () => {
+                    currentAdminFilter = 'pending';
+                    tabPending.className = "py-2.5 rounded-lg text-xs font-label-bold uppercase transition-all bg-primary-container text-on-primary-container";
+                    tabAll.className = "py-2.5 rounded-lg text-xs font-label-bold uppercase transition-all text-on-surface-variant hover:text-white";
+                    renderAdminRedemptions();
+                });
+
+                tabAll.addEventListener('click', () => {
+                    currentAdminFilter = 'all';
+                    tabAll.className = "py-2.5 rounded-lg text-xs font-label-bold uppercase transition-all bg-primary-container text-on-primary-container";
+                    tabPending.className = "py-2.5 rounded-lg text-xs font-label-bold uppercase transition-all text-on-surface-variant hover:text-white";
+                    renderAdminRedemptions();
+                });
+
+                // Set callback
+                window.onAllRedemptionsLoaded = function (jsonStr) {
+                    try {
+                        adminRedemptions = JSON.parse(jsonStr);
+                        renderAdminRedemptions();
+                    } catch (e) {
+                        console.error("Failed to parse redemptions:", e);
+                    }
+                };
+
+                // Trigger load
+                if (window.StepFlux) {
+                    StepFlux.fetchAllRedemptions();
+                } else {
+                    // Inject mock data for browser view
+                    setTimeout(() => {
+                        window.onAllRedemptionsLoaded(JSON.stringify([
+                            {
+                                id: "mock1",
+                                userId: "user123",
+                                userEmail: "rahul@gmail.com",
+                                rewardName: "₹50 Google Play Code",
+                                sfxCost: 5000,
+                                valAmt: 50,
+                                destination: "rahul.pay@gmail.com",
+                                claimType: "email",
+                                status: "pending",
+                                timestamp: Date.now() - 3600000,
+                                giftCode: "",
+                                pin: "",
+                                cardNo: ""
+                            },
+                            {
+                                id: "mock2",
+                                userId: "user456",
+                                userEmail: "simran@gmail.com",
+                                rewardName: "₹100 Amazon Pay Card",
+                                sfxCost: 10000,
+                                valAmt: 100,
+                                destination: "simran.shopping@gmail.com",
+                                claimType: "email",
+                                status: "completed",
+                                timestamp: Date.now() - 86400000,
+                                giftCode: "AMZN-1234-5678",
+                                pin: "998822",
+                                cardNo: "6001299388277291"
+                            }
+                        ]));
+                    }, 1000);
+                }
+            }
+
+            function renderAdminRedemptions() {
+                const listEl = document.getElementById('admin-redemptions-list');
+                if (!listEl) return;
+                listEl.innerHTML = '';
+
+                const filtered = adminRedemptions.filter(item => {
+                    if (currentAdminFilter === 'pending') {
+                        return item.status === 'pending';
+                    }
+                    return true;
+                });
+
+                if (filtered.length === 0) {
+                    listEl.innerHTML = `
+                    <div class="flex flex-col items-center justify-center py-16 text-center text-on-surface-variant gap-2 select-none">
+                        <span class="material-symbols-outlined text-4xl text-on-surface-variant/40">inventory_2</span>
+                        <p class="font-label-bold text-xs uppercase tracking-wider text-on-surface-variant/60">No Records Found</p>
+                        <p class="text-[10px] text-on-surface-variant/40">There are no ${currentAdminFilter} redemption claims at the moment.</p>
+                    </div>`;
+                    return;
+                }
+
+                filtered.forEach(item => {
+                    const date = new Date(item.timestamp);
+                    const timeLabel = date.toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+                    
+                    const itemEl = document.createElement('div');
+                    itemEl.className = 'bg-surface-container p-4 rounded-xl border border-white/5 flex flex-col gap-3';
+                    
+                    let statusBadgeClass = 'bg-yellow-500/10 text-yellow-500 border-yellow-500/20';
+                    if (item.status === 'completed') statusBadgeClass = 'bg-primary-container/10 text-primary-fixed border-primary-fixed/20';
+                    if (item.status === 'rejected') statusBadgeClass = 'bg-error-container/25 text-error border-error-container/30';
+
+                    const brandBadge = getAdminBrandBadge(item.rewardName);
+
+                    let controlFormHTML = '';
+                    if (item.status === 'pending') {
+                        controlFormHTML = `
+                        <div class="border-t border-white/5 pt-3 flex flex-col gap-2.5">
+                            <p class="text-[10px] uppercase font-bold text-on-surface-variant">Process Reward Details:</p>
+                            <div class="grid grid-cols-2 gap-2">
+                                <input type="text" placeholder="Gift Code" id="code-input-${item.id}" class="bg-surface-container-low border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-on-surface focus:border-primary-fixed outline-none" />
+                                <input type="text" placeholder="PIN (Optional)" id="pin-input-${item.id}" class="bg-surface-container-low border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-on-surface focus:border-primary-fixed outline-none" />
+                            </div>
+                            <div class="flex gap-2 mt-1">
+                                <button onclick="processAdminApproval('${item.id}', 'completed')" class="flex-1 bg-primary-container text-on-primary-container py-2 rounded-lg text-xs font-label-bold uppercase active:scale-95 transition-all">Approve & Complete</button>
+                                <button onclick="processAdminApproval('${item.id}', 'rejected')" class="bg-error-container/20 border border-error-container/30 text-error hover:bg-error-container/30 px-4 py-2 rounded-lg text-xs font-label-bold uppercase active:scale-95 transition-all">Reject</button>
+                            </div>
+                        </div>`;
+                    } else if (item.status === 'completed') {
+                        controlFormHTML = `
+                        <div class="border-t border-white/5 pt-3 text-xs text-on-surface-variant flex flex-col gap-1">
+                            <p><span class="font-bold text-white">Code:</span> <code class="bg-black/30 px-1 py-0.5 rounded select-all text-primary-fixed font-mono">${item.giftCode}</code></p>
+                            ${item.pin ? `<p><span class="font-bold text-white">PIN:</span> <code class="bg-black/30 px-1 py-0.5 rounded select-all font-mono">${item.pin}</code></p>` : ''}
+                        </div>`;
+                    } else {
+                        controlFormHTML = `
+                        <div class="border-t border-white/5 pt-3 text-[10px] uppercase font-bold text-error">
+                            Coins refunded to user wallet.
+                        </div>`;
+                    }
+
+                    itemEl.innerHTML = `
+                    <div class="flex justify-between items-start gap-2">
+                        <div class="flex items-center gap-2.5">
+                            ${brandBadge}
+                            <div>
+                                <p class="font-label-bold text-xs text-white">${item.rewardName}</p>
+                                <p class="text-[10px] text-on-surface-variant mt-0.5">${timeLabel}</p>
+                            </div>
+                        </div>
+                        <span class="text-[9px] font-label-bold uppercase border px-2 py-0.5 rounded-full ${statusBadgeClass}">${item.status}</span>
+                    </div>
+
+                    <div class="bg-surface-container-low p-2.5 rounded-lg text-[11px] space-y-1 text-on-surface-variant border border-white/5">
+                        <p><span class="text-white">Delivery Email:</span> <span class="select-all font-bold text-white">${item.destination}</span></p>
+                        <p><span class="text-white">User:</span> ${item.userEmail} (${item.userId.substring(0, 8)}...)</p>
+                        <p><span class="text-white">Cost:</span> <span class="text-primary-fixed">${item.sfxCost.toLocaleString()} SFX</span></p>
+                    </div>
+
+                    ${controlFormHTML}`;
+                    
+                    listEl.appendChild(itemEl);
+                });
+            }
+
+            function getAdminBrandBadge(rewardName) {
+                if (rewardName.includes('Google Play')) {
+                    return `<span class="w-8 h-8 rounded-full bg-blue-600/20 text-blue-400 flex items-center justify-center font-bold text-sm">GP</span>`;
+                } else if (rewardName.includes('Amazon Pay') || rewardName.includes('Amazon Prime')) {
+                    return `<span class="w-8 h-8 rounded-full bg-orange-500/20 text-orange-400 flex items-center justify-center font-bold text-sm">AP</span>`;
+                } else if (rewardName.includes('Flipkart')) {
+                    return `<span class="w-8 h-8 rounded-full bg-yellow-500/20 text-yellow-400 flex items-center justify-center font-bold text-sm">FK</span>`;
+                } else if (rewardName.includes('Myntra')) {
+                    return `<span class="w-8 h-8 rounded-full bg-pink-500/20 text-pink-400 flex items-center justify-center font-bold text-sm">MY</span>`;
+                } else if (rewardName.includes('Ajio')) {
+                    return `<span class="w-8 h-8 rounded-full bg-slate-500/20 text-slate-300 flex items-center justify-center font-bold text-xs">AJ</span>`;
+                } else if (rewardName.includes('Dominos')) {
+                    return `<span class="w-8 h-8 rounded-full bg-blue-500/20 text-red-400 flex items-center justify-center font-bold text-sm">DM</span>`;
+                } else if (rewardName.includes('Inox')) {
+                    return `<span class="w-8 h-8 rounded-full bg-red-600/20 text-red-400 flex items-center justify-center font-bold text-sm">IX</span>`;
+                }
+                return `<span class="w-8 h-8 rounded-full bg-primary-container/20 text-primary-fixed flex items-center justify-center"><span class="material-symbols-outlined text-sm">redeem</span></span>`;
+            }
+
+            window.processAdminApproval = function(id, status) {
+                let code = "";
+                let pin = "";
+                
+                if (status === 'completed') {
+                    const codeEl = document.getElementById(`code-input-${id}`);
+                    const pinEl = document.getElementById(`pin-input-${id}`);
+                    
+                    if (codeEl) code = codeEl.value.trim();
+                    if (pinEl) pin = pinEl.value.trim();
+                    
+                    if (!code) {
+                        if (window.StepFlux) StepFlux.showToast("Please enter a Gift Code first!");
+                        else alert("Please enter a Gift Code first!");
+                        return;
+                    }
+                }
+                
+                if (window.StepFlux) {
+                    const cardNo = "60012" + (10000000000 + Math.floor(Math.random() * 90000000000));
+                    const success = StepFlux.updateRedemptionStatus(id, status, code, pin, cardNo);
+                    if (success) {
+                        setTimeout(() => {
+                            StepFlux.fetchAllRedemptions();
+                        }, 500);
+                    }
+                } else {
+                    // Browser mock fallback
+                    const index = adminRedemptions.findIndex(x => x.id === id);
+                    if (index !== -1) {
+                        adminRedemptions[index].status = status;
+                        adminRedemptions[index].giftCode = code;
+                        adminRedemptions[index].pin = pin;
+                        adminRedemptions[index].cardNo = "6001201948375829";
+                        renderAdminRedemptions();
+                    }
+                }
+            };
+
+            // ==================== PREMIUM ENHANCEMENTS CONTROLLERS ====================
+
+            function toggleNotificationDrawer() {
+                const drawer = document.getElementById('notification-drawer');
+                const backdrop = document.getElementById('notification-backdrop');
+                if (drawer.classList.contains('translate-x-full')) {
+                    drawer.classList.remove('translate-x-full');
+                    backdrop.classList.remove('pointer-events-none', 'opacity-0');
+                    backdrop.classList.add('opacity-100');
+                } else {
+                    drawer.classList.add('translate-x-full');
+                    backdrop.classList.add('pointer-events-none', 'opacity-0');
+                    backdrop.classList.remove('opacity-100');
+                }
+            }
+
+            function loadNotifications() {
+                const container = document.getElementById('notifications-list-container');
+                if (!container) return;
+
+                const notifications = [
+                    { title: "🔥 5 Day Streak Active!", desc: "Walk today to keep your streak alive and claim +25 SFX weekly bonus.", time: "1 hour ago", icon: "local_fire_department", color: "text-tertiary-fixed-dim" },
+                    { title: "💰 Coins Credited", desc: "You received +5.00 SFX coins for watching a rewarded video ad.", time: "4 hours ago", icon: "monetization_on", color: "text-primary-fixed" },
+                    { title: "🚶‍♂️ Session Saved Successfully", desc: "Your walk was saved to history. Coins credited to your wallet.", time: "Yesterday", icon: "check_circle", color: "text-primary-fixed" },
+                    { title: "🎉 Welcome to StepFlux!", desc: "Get walking outdoors with GPS, count steps, and cash out premium discount coupons.", time: "3 days ago", icon: "emoji_events", color: "text-tertiary-fixed-dim" }
+                ];
+
+                container.innerHTML = notifications.map(n => `
+                    <div class="bg-surface-container-high border border-white/5 p-3 rounded-xl flex gap-3">
+                        <div class="w-8 h-8 rounded-full bg-surface-bright flex items-center justify-center shrink-0 ${n.color}">
+                            <span class="material-symbols-outlined text-lg">${n.icon}</span>
+                        </div>
+                        <div class="flex-grow">
+                            <p class="text-xs font-label-bold text-on-surface leading-tight">${n.title}</p>
+                            <p class="text-[10px] text-on-surface-variant mt-1 leading-snug">${n.desc}</p>
+                            <p class="text-[9px] text-on-surface-variant/40 mt-1 uppercase font-bold">${n.time}</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            function setupPremiumFeatures() {
+                const drawerHTML = `
+                    <div id="notification-drawer" class="fixed inset-y-0 right-0 z-[250] w-80 bg-[#171c25] border-l border-white/10 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
+                        <div class="flex justify-between items-center p-4 border-b border-white/5">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary-fixed">notifications</span>
+                                <span class="font-headline-md text-sm font-bold uppercase tracking-wider text-on-surface">Notifications</span>
+                            </div>
+                            <button onclick="toggleNotificationDrawer()" class="text-on-surface-variant hover:text-white p-1">
+                                <span class="material-symbols-outlined">close</span>
+                            </button>
+                        </div>
+                        <div class="flex-grow overflow-y-auto p-4 space-y-3" id="notifications-list-container">
+                        </div>
+                    </div>
+                    <div id="notification-backdrop" onclick="toggleNotificationDrawer()" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[240] opacity-0 pointer-events-none transition-opacity duration-300"></div>
+                `;
+                document.body.insertAdjacentHTML('beforeend', drawerHTML);
+                loadNotifications();
+            }
+
+            window.openLeaderboardModal = function() {
+                const users = [
+                    { rank: 1, name: "Simran Kaur", steps: "14.2K", balance: "14,200", avatar: "👩‍🚀", current: false },
+                    { rank: 2, name: "Rohan Verma", steps: "11.5K", balance: "11,500", avatar: "👨‍💻", current: false },
+                    { rank: 3, name: "Rahul Sharma", steps: "10.8K", balance: "10,800", avatar: "🏃‍♂️", current: false },
+                    { rank: 4, name: "Alex Rivera (You)", steps: formatSteps(userSteps), balance: Math.floor(userBalance).toLocaleString(), avatar: "🦁", current: true },
+                    { rank: 5, name: "Preeti Singh", steps: "8.4K", balance: "8,400", avatar: "🧘‍♀️", current: false },
+                    { rank: 6, name: "Amit Patel", steps: "7.1K", balance: "7,100", avatar: "🚴‍♂️", current: false }
+                ];
+
+                const html = users.map(u => `
+                    <div class="p-3 rounded-xl flex items-center justify-between border ${u.current ? 'bg-primary-container/10 border-primary-fixed/30' : 'bg-surface-container border-white/5'}">
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs ${u.rank === 1 ? 'bg-yellow-500/20 text-yellow-500' : u.rank === 2 ? 'bg-slate-400/20 text-slate-300' : u.rank === 3 ? 'bg-amber-700/20 text-amber-600' : 'text-on-surface-variant'}">
+                                #${u.rank}
+                            </div>
+                            <div class="w-8 h-8 rounded-full bg-surface-bright flex items-center justify-center text-lg shadow-sm">
+                                ${u.avatar}
+                            </div>
+                            <div class="text-left">
+                                <p class="font-label-bold text-xs ${u.current ? 'text-primary-fixed font-bold' : 'text-white'}">${u.name}</p>
+                                <p class="text-[9px] text-on-surface-variant uppercase font-bold tracking-wider">${u.steps} Steps Today</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1 font-stat-value text-xs text-tertiary-fixed-dim">
+                            <span>${u.balance}</span>
+                            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+                        </div>
+                    </div>
+                `).join('');
+
+                createModal('Global Leaderboard', 'leaderboard', `<div class="flex flex-col gap-2">${html}</div>`);
+            };
+
+            // ==================== NEW PROFILE SETTINGS LOGIC ====================
+
+            window.handleSyncCardClick = function() {
+                // Action to run after video ad completes
+                window.onBackupAdCompleted = function() {
+                    const isLoggedIn = window.StepFlux ? StepFlux.isLoggedIn() : (localStorage.getItem('sim_logged_in') === 'true');
+                    
+                    if (isLoggedIn) {
+                        const email = window.StepFlux ? StepFlux.getUserEmail() : 'alex.flux@gmail.com';
+                        
+                        const contentHTML = `
+                        <div class="flex flex-col items-center text-center gap-4 py-4 select-none">
+                            <div class="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-4xl font-bold">check_circle</span>
+                            </div>
+                            <div>
+                                <h3 class="font-headline-md text-lg font-bold text-white tracking-tight">Cloud Backup Active</h3>
+                                <p class="text-xs text-on-surface-variant mt-1 leading-relaxed">Your walk history, streak days, wallet earnings, and progress milestones are safely synchronized.</p>
+                            </div>
+                            <div class="w-full bg-surface-container p-4 rounded-xl border border-white/5 space-y-2 mt-2">
+                                <div class="flex justify-between text-xs"><span class="text-on-surface-variant">Connected Email</span><span class="text-white font-bold">${email}</span></div>
+                                <div class="flex justify-between text-xs"><span class="text-on-surface-variant">Last Synchronized</span><span class="text-primary-fixed font-bold">Just Now</span></div>
+                            </div>
+                            <button onclick="document.getElementById('close-modal').click()" class="w-full bg-primary-container text-on-primary-container font-label-bold py-3.5 rounded-xl uppercase mt-2">Got It</button>
+                        </div>`;
+                        
+                        createModal('Backup Status', 'cloud_done', contentHTML);
+                    } else {
+                        location.href = '../stepflux_onboarding_login/code.html';
+                    }
+                };
+
+                // Show backup video ad (always, every click)
+                if (window.StepFlux) {
+                    StepFlux.showBackupRewardedAd();
+                } else {
+                    window.onBackupAdCompleted();
+                }
+            };
+
+            window.openStepGoalPicker = function() {
+                const currentGoal = parseInt(localStorage.getItem('dailyStepGoal') || '10000');
+                const goals = [5000, 6000, 7500, 10000, 15000];
+                
+                const contentHTML = `
+                <div class="flex flex-col gap-3 py-2">
+                    <p class="text-xs text-on-surface-variant leading-relaxed">Select your daily walking target. The charts, streaks, and widgets will scale dynamically.</p>
+                    <div class="flex flex-col gap-2">
+                        ${goals.map(g => `
+                            <button onclick="setDailyGoalFromSettings(${g})" 
+                                class="w-full flex items-center justify-between p-4 rounded-xl border transition-all active:scale-98 ${g === currentGoal ? 'border-primary-fixed bg-primary-fixed/5 text-primary-fixed font-bold' : 'border-white/5 bg-surface-container hover:bg-surface-container-high text-on-surface'}">
+                                <span class="text-sm font-sans">${g.toLocaleString()} Steps</span>
+                                ${g === currentGoal ? '<span class="material-symbols-outlined text-primary-fixed text-lg">check_circle</span>' : ''}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>`;
+                
+                createModal('Daily Step Goal', 'track_changes', contentHTML);
+            };
+
+            window.setDailyGoalFromSettings = function(newGoal) {
+                localStorage.setItem('dailyStepGoal', newGoal);
+                
+                const valEl = document.getElementById('settings-step-goal-val');
+                if (valEl) valEl.textContent = newGoal.toLocaleString();
+                
+                const closeBtn = document.getElementById('close-modal');
+                if (closeBtn) closeBtn.click();
+                
+                if (window.StepFlux) {
+                    StepFlux.showToast(`Daily Goal set to ${newGoal.toLocaleString()} steps! 🎯`);
+                }
+            };
+
+            window.openReminderTimePicker = function() {
+                const enabled = localStorage.getItem('reminder_enabled') !== 'false';
+                tempReminderEnabled = enabled; // Synchronize with actual active state
+                const timeStr = localStorage.getItem('reminder_time') || '09:00 AM';
+                
+                const parts = timeStr.split(' ');
+                const timeParts = parts[0].split(':');
+                let hour = parseInt(timeParts[0]);
+                let min = parseInt(timeParts[1]);
+                let period = parts[1] || 'AM';
+                
+                const contentHTML = `
+                <div class="flex flex-col gap-5 py-2">
+                    <!-- Toggle Switch -->
+                    <div class="flex items-center justify-between p-4 bg-surface-container rounded-xl border border-white/5 select-none">
+                        <div class="flex flex-col items-start text-left">
+                            <span class="text-sm font-bold text-white">Daily Walk Alert</span>
+                            <span class="text-[10px] text-on-surface-variant mt-0.5">Receive a push notification reminder</span>
+                        </div>
+                        <div onclick="toggleReminderAlertSwitch()" class="w-12 h-6 rounded-full p-0.5 cursor-pointer transition-colors duration-300 ${enabled ? 'bg-primary-fixed' : 'bg-surface-container-highest'}" id="reminder-alert-track">
+                            <div class="w-5 h-5 rounded-full bg-white shadow-sm transition-transform duration-300 ${enabled ? 'translate-x-6' : 'translate-x-0'}" id="reminder-alert-thumb"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Time Selection Wheel -->
+                    <div class="flex items-center justify-center gap-4 bg-surface-container p-4 rounded-2xl border border-white/5 ${enabled ? '' : 'opacity-40 pointer-events-none'}" id="time-picker-wheels-container">
+                        <!-- Hour -->
+                        <div class="flex flex-col items-center">
+                            <span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-2">Hour</span>
+                            <select id="reminder-hour-select" class="bg-surface-container-high border border-white/10 text-white rounded-xl px-4 py-2.5 text-lg font-bold font-sans outline-none focus:border-primary-fixed">
+                                ${[1,2,3,4,5,6,7,8,9,10,11,12].map(h => `<option value="${h}" ${h === hour ? 'selected' : ''}>${String(h).padStart(2, '0')}</option>`).join('')}
+                            </select>
+                        </div>
+                        
+                        <span class="text-2xl font-bold text-on-surface-variant mt-6">:</span>
+                        
+                        <!-- Minute -->
+                        <div class="flex flex-col items-center">
+                            <span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-2">Minute</span>
+                            <select id="reminder-min-select" class="bg-surface-container-high border border-white/10 text-white rounded-xl px-4 py-2.5 text-lg font-bold font-sans outline-none focus:border-primary-fixed">
+                                ${[0,5,10,15,20,25,30,35,40,45,50,55].map(m => `<option value="${m}" ${m === min ? 'selected' : ''}>${String(m).padStart(2, '0')}</option>`).join('')}
+                            </select>
+                        </div>
+                        
+                        <!-- AM/PM -->
+                        <div class="flex flex-col items-center">
+                            <span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-2">Period</span>
+                            <select id="reminder-period-select" class="bg-surface-container-high border border-white/10 text-white rounded-xl px-4 py-2.5 text-lg font-bold font-sans outline-none focus:border-primary-fixed">
+                                <option value="AM" ${period === 'AM' ? 'selected' : ''}>AM</option>
+                                <option value="PM" ${period === 'PM' ? 'selected' : ''}>PM</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button onclick="applyReminderTimeSettings()" class="w-full bg-primary-container text-on-primary-container font-label-bold py-3.5 rounded-xl uppercase active:scale-95 transition-all shadow-[0_4px_15px_rgba(202,243,0,0.15)] flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined text-lg">alarm_on</span>
+                        Apply Reminder
+                    </button>
+                </div>`;
+                
+                createModal('Daily Reminder', 'notifications_active', contentHTML);
+            };
+
+
+
+            window.toggleReminderAlertSwitch = function() {
+                tempReminderEnabled = !tempReminderEnabled;
+                
+                const track = document.getElementById('reminder-alert-track');
+                const thumb = document.getElementById('reminder-alert-thumb');
+                const container = document.getElementById('time-picker-wheels-container');
+                
+                if (tempReminderEnabled) {
+                    track.className = "w-12 h-6 rounded-full p-0.5 cursor-pointer transition-colors duration-300 bg-primary-fixed";
+                    thumb.className = "w-5 h-5 rounded-full bg-white shadow-sm transition-transform duration-300 translate-x-6";
+                    container.classList.remove('opacity-40', 'pointer-events-none');
+                } else {
+                    track.className = "w-12 h-6 rounded-full p-0.5 cursor-pointer transition-colors duration-300 bg-surface-container-highest";
+                    thumb.className = "w-5 h-5 rounded-full bg-white shadow-sm transition-transform duration-300 translate-x-0";
+                    container.classList.add('opacity-40', 'pointer-events-none');
+                }
+            };
+
+            window.applyReminderTimeSettings = function() {
+                localStorage.setItem('reminder_enabled', tempReminderEnabled ? 'true' : 'false');
+                
+                if (!tempReminderEnabled) {
+                    if (window.StepFlux) {
+                        StepFlux.cancelDailyReminder();
+                    }
+                    
+                    const valEl = document.getElementById('settings-reminder-val');
+                    if (valEl) valEl.textContent = "Off";
+                } else {
+                    const hSelect = document.getElementById('reminder-hour-select');
+                    const mSelect = document.getElementById('reminder-min-select');
+                    const pSelect = document.getElementById('reminder-period-select');
+                    
+                    const h = parseInt(hSelect.value);
+                    const m = parseInt(mSelect.value);
+                    const p = pSelect.value;
+                    
+                    const formattedTime = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')} ${p}`;
+                    localStorage.setItem('reminder_time', formattedTime);
+                    
+                    // Convert to 24-hour format
+                    let hour24 = h;
+                    if (p === 'PM' && h !== 12) hour24 += 12;
+                    if (p === 'AM' && h === 12) hour24 = 0;
+                    
+                    if (window.StepFlux) {
+                        StepFlux.setDailyReminder(hour24, m);
+                    }
+                    
+                    const valEl = document.getElementById('settings-reminder-val');
+                    if (valEl) valEl.textContent = formattedTime;
+                }
+                
+                const closeBtn = document.getElementById('close-modal');
+                if (closeBtn) closeBtn.click();
+            };
+
+            window.handleShareApp = function() {
+                if (window.StepFlux) {
+                    StepFlux.shareApp();
+                } else {
+                    const inviteText = "Track your daily steps, walk with GPS, and earn exciting rewards! Download StepFlux now: https://play.google.com/store/apps/details?id=com.stepflux.app";
+                    navigator.clipboard.writeText(inviteText).then(() => {
+                        showToast("Invite link copied to clipboard! 📋");
+                    }).catch(() => {
+                        alert(inviteText);
+                    });
+                }
+            };
+
+            function initSettingsUI() {
+                const currentGoal = parseInt(localStorage.getItem('dailyStepGoal') || '10000');
+                const goalValEl = document.getElementById('settings-step-goal-val');
+                if (goalValEl) goalValEl.textContent = currentGoal.toLocaleString();
+                
+                const reminderEnabled = localStorage.getItem('reminder_enabled') !== 'false';
+                const reminderTime = localStorage.getItem('reminder_time') || '09:00 AM';
+                const reminderValEl = document.getElementById('settings-reminder-val');
+                if (reminderValEl) {
+                    reminderValEl.textContent = reminderEnabled ? reminderTime : 'Off';
+                }
+                
+                const syncDesc = document.getElementById('sync-status-desc');
+                const syncIndicator = document.getElementById('sync-status-indicator');
+                const isLoggedIn = window.StepFlux ? StepFlux.isLoggedIn() : (localStorage.getItem('sim_logged_in') === 'true');
+                
+                if (isLoggedIn) {
+                    const email = window.StepFlux ? StepFlux.getUserEmail() : 'alex.flux@gmail.com';
+                    if (syncDesc) syncDesc.textContent = `Connected as ${email}`;
+                    if (syncIndicator) {
+                        syncIndicator.className = "w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center text-white shadow-md";
+                        syncIndicator.firstElementChild.textContent = "check";
+                    }
+                } else {
+                    if (syncDesc) syncDesc.textContent = "Sign in and synchronize your data";
+                    if (syncIndicator) {
+                        syncIndicator.className = "w-8 h-8 rounded-full bg-[#fa4a0c] flex items-center justify-center text-white shadow-md transition-transform group-hover:rotate-180 duration-500";
+                        syncIndicator.firstElementChild.textContent = "sync";
+                    }
+                }
+
+                initPremiumUI();
+            }
+            window.initSettingsUI = initSettingsUI;
+
+            function initPremiumUI() {
+                const isPremium = window.StepFlux ? StepFlux.isPremium() : (localStorage.getItem('sim_premium_user') === 'true');
+                const premiumBtn = document.getElementById('premium-btn');
+                const premiumLabel = document.getElementById('premium-status-label');
+                const premiumIcon = document.getElementById('premium-icon');
+                
+                if (premiumBtn && premiumLabel && premiumIcon) {
+                    if (isPremium) {
+                        premiumLabel.textContent = "Active 👑";
+                        premiumLabel.className = "text-sm font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-full animate-pulse";
+                        premiumIcon.textContent = "workspace_premium";
+                        premiumIcon.className = "material-symbols-outlined text-emerald-400";
+                        premiumBtn.onclick = null;
+                        premiumBtn.style.cursor = "default";
+                    } else {
+                        premiumLabel.textContent = "₹99 Buy Now";
+                        premiumLabel.className = "text-sm font-bold text-primary-fixed bg-primary-container/10 border border-primary-fixed/20 px-3 py-1 rounded-full";
+                        premiumIcon.textContent = "workspace_premium";
+                        premiumIcon.className = "material-symbols-outlined text-primary-fixed group-hover:scale-110 transition-transform";
+                        premiumBtn.onclick = handlePremiumAction;
+                        premiumBtn.style.cursor = "pointer";
+                    }
+                }
+            }
+            window.initPremiumUI = initPremiumUI;
+
+            function handlePremiumAction() {
+                const isLoggedIn = window.StepFlux ? StepFlux.isLoggedIn() : (localStorage.getItem('sim_logged_in') === 'true');
+                if (!isLoggedIn) {
+                    const loginPromptHTML = `
+                    <div class="flex flex-col items-center text-center gap-4 py-4 select-none">
+                        <div class="w-16 h-16 rounded-full bg-primary-container/10 border border-primary-fixed/20 text-primary-fixed flex items-center justify-center">
+                            <span class="material-symbols-outlined text-4xl font-bold">account_circle</span>
+                        </div>
+                        <div>
+                            <h3 class="font-headline-md text-lg font-bold text-white tracking-tight">Sign In Required</h3>
+                            <p class="text-xs text-on-surface-variant mt-1.5 leading-relaxed">
+                                Please sign in first to purchase Premium. This ensures your ad-free status is securely saved to your Google account in the database so you never lose it.
+                            </p>
+                        </div>
+                        <div class="w-full flex flex-col gap-2 mt-4">
+                            <button onclick="location.href='../stepflux_onboarding_login/code.html'" class="w-full bg-primary-container text-on-primary-container font-label-bold py-3.5 rounded-xl uppercase active:scale-95 transition-all">Sign In Now</button>
+                            <button onclick="document.getElementById('close-modal').click()" class="w-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-bold py-3.5 rounded-xl uppercase transition-colors">Cancel</button>
+                        </div>
+                    </div>`;
+                    createModal('Go Premium', 'workspace_premium', loginPromptHTML);
+                    return;
+                }
+                
+                if (window.StepFlux) {
+                    StepFlux.purchasePremium();
+                } else {
+                    if (confirm("Simulate purchasing Premium for ₹99?")) {
+                        localStorage.setItem('sim_premium_user', 'true');
+                        showToast("Premium purchase simulated successfully! 👑");
+                        initPremiumUI();
+                    }
+                }
+            }
+            window.handlePremiumAction = handlePremiumAction;
+
+            // Universal Back/Navigation Ad Interception
+            let pendingNavigationUrl = null;
+            window.proceedWithNavigation = function() {
+                if (pendingNavigationUrl) {
+                    window.location.href = pendingNavigationUrl;
+                }
+            };
+
+            const navLinks = document.querySelectorAll('nav a, a[href*="code.html"]');
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const targetUrl = link.getAttribute('href');
+                    if (window.StepFlux && targetUrl && targetUrl.includes('code.html')) {
+                        const currentScreenDir = window.location.pathname.split('/').slice(-2, -1)[0];
+                        const targetScreenDir = targetUrl.split('/').slice(-2, -1)[0];
+                        if (currentScreenDir && targetScreenDir && currentScreenDir !== targetScreenDir) {
+                            e.preventDefault();
+                            pendingNavigationUrl = targetUrl;
+                            StepFlux.triggerBackNavigationAd();
+                        }
+                    }
+                });
+            });
+
+            loadUserProfile();
+            setupPremiumFeatures();
+            initThemeState();
+        </script>
+</body>
+
+</html>
