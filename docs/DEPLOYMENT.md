@@ -93,8 +93,8 @@ StepFlux/app/build/outputs/bundle/release/app-release.aab
 ## 6. Google Play Console Submission Checklist
 
 ### A. Privacy Policy & Legal Compliance
-- URL: Host `app/src/main/assets/privacy_policy/code.html` on GitHub Pages or Firebase Hosting.
-- Google Play Console requires a live public HTTPS link to your privacy policy.
+- Official Live URL: **`https://biswa823.github.io/stepflux-privacy/`**
+- Google Play Console requires this live public HTTPS link in the App Content section.
 
 ### B. Sensitive Permissions Declarations
 StepFlux declares the following high-privilege Android permissions in `AndroidManifest.xml`:
