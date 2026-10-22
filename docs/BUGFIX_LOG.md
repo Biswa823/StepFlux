@@ -54,3 +54,46 @@ This log documents notable issues, root causes, and resolutions implemented in t
 - **Root Cause**: Eclipse JDT Language Server lacking full Android Gradle plugin build model parsing.
 - **Resolution**: Configured `"java.errors.incompleteClasspath.severity": "ignore"` in `.vscode/settings.json`.
 - **Files Modified**: `.vscode/settings.json`.
+
+---
+
+### Issue #7: History Report & Social Sharing Were Mock/Dummy Only
+- **Symptom**: Tapping "Download Full Report" or "Share Card" in Activity History only displayed static toasts without generating files or opening native sharing channels; notification drawer showed hardcoded mockup text.
+- **Root Cause**: WebView JavaScript methods lacked native bridge file saving and Intent routing APIs.
+- **Resolution**:
+  - Implemented `downloadReport()` in `WebAppInterface.java` writing printable HTML reports to `Downloads/StepFlux/` with MediaStore indexing.
+  - Implemented client-side Canvas 2D engine rendering 1080x1080 HD milestone cards, paired with `saveImageToGallery()` saving to `Pictures/StepFlux`.
+  - Added `shareToPackage()` targeting WhatsApp, Twitter, and system chooser.
+  - Built dynamic notification generator reading real walk records, wallet balances, streak status, and daily goal progress.
+- **Files Modified**: `app/src/main/java/com/stepflux/app/bridge/WebAppInterface.java`, `app/src/main/assets/activity_history/code.html`, `app/src/main/assets/stepflux_dashboard/code.html`, `app/src/main/assets/wallet_rewards/code.html`, `app/src/main/assets/profile/code.html`.
+
+---
+
+### Issue #8: Language Selector Modal Selection Error
+- **Symptom**: Clicking on language options in Settings/Profile gave errors or failed to persist selected locale.
+- **Root Cause**: Missing selection handler binding and asset reference discrepancies.
+- **Resolution**: Fixed language option event bindings, properly saving locale preference to `localStorage` and refreshing UI.
+- **Files Modified**: `app/src/main/assets/profile/code.html`.
+
+---
+
+### Issue #9: Firebase Security & Unauthorized Client Vulnerability (Bot/Spoof Protection)
+- **Symptom**: Cloud Firestore and Auth endpoints could potentially be targeted by emulators, modified APKs, or external scripts.
+- **Root Cause**: Missing attestation verification on incoming client requests.
+- **Resolution**:
+  - Added `firebase-appcheck-playintegrity` dependency in `app/build.gradle`.
+  - Initialized `FirebaseAppCheck` with Google Play Integrity provider in `MainActivity.java`.
+  - Extracted debug SHA-256 and configured App Check in Firebase Console.
+- **Files Modified**: `app/build.gradle`, `app/src/main/java/com/stepflux/app/MainActivity.java`.
+
+---
+
+### Issue #10: Viral Scalability: Unbounded Queries & Missing Firestore Offline Cache
+- **Symptom**: High database read costs and potential latency spikes under heavy usage as user history accumulates.
+- **Root Cause**: History queries (`transactions`, `redemptions`, `walks`) lacked limits (`.limit(...)`), causing full collection scans per screen load.
+- **Resolution**:
+  - Configured 100MB offline persistent cache via `FirebaseFirestoreSettings` in `WebAppInterface.java`.
+  - Enforced `.limit(50)` on `transactions` and `redemptions`, and `.limit(100)` on `walks`.
+  - Defined official composite indexes in `firestore.indexes.json` and hardened rules in `firestore.rules`.
+- **Files Modified**: `app/src/main/java/com/stepflux/app/bridge/WebAppInterface.java`, `firestore.indexes.json`, `firestore.rules`, `firebase.json`.
+

@@ -1,8 +1,8 @@
 # 📊 StepFlux Project Status & Readiness Audit
 
-**Current Version**: `1.0.0` (Build Code: 1)  
-**Overall Readiness**: `95% — Release Candidate (RC-1)`  
-**Build Status**: ✅ `BUILD SUCCESSFUL` (0 errors, 0 warnings)
+**Current Version**: `1.1.0` (Build Code: 2)  
+**Overall Readiness**: `98% — Release Candidate (RC-2)`  
+**Build Status**: ✅ `BUILD SUCCESSFUL` (0 errors)
 
 ---
 
@@ -18,6 +18,9 @@
 | **Anti-Cheat Engine** | 100% | ✅ Tested | Cadence limiter, shaker filter, mock GPS blocker active. |
 | **Wallet & Rewards** | 100% | ✅ Tested | 11 store vouchers with native price enforcement. |
 | **Firestore Cloud Sync** | 100% | ✅ Tested | `users`, `walks`, `transactions`, `redemptions` active. |
+| **Activity Report Downloader** | 100% | ✅ Tested | Printable HTML report saved to `Downloads/StepFlux/`. |
+| **Social Share & HD Card** | 100% | ✅ Tested | 1080x1080 Canvas card saved to Gallery; WhatsApp & system share active. |
+| **Dynamic Notifications** | 100% | ✅ Tested | Contextual alerts for walks, streak, goal progress with clear action. |
 | **AdMob Ads** | 95% | ⚠️ Test Mode | Rewarded & Interstitial ads active on Google Test IDs. |
 | **Google Play Billing** | 90% | ⚠️ Sandbox | VIP product ID mapped; pending Play Console publishing. |
 | **Play Store Packaging** | 90% | 🔄 Ready | Requires Release Keystore generation & signing. |
