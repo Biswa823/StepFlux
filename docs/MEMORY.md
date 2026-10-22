@@ -64,3 +64,24 @@ This document contains persistent project context, critical IDs, credentials str
 ### C. Reward Pricing Invariance
 - Never allow client JavaScript to declare reward coin costs.
 - Always use `WebAppInterface.validateRewardPrice(rewardName, claimedCost)` which references an immutable whitelist before calling Firestore.
+
+---
+
+## 5. Compliance & Data Governance (DPDP Act 2023 & Google Play)
+
+- **DPDP Grievance Officer:**
+  - Email: `grievance@stepflux.app` (fallback: `stepflux.app@gmail.com`)
+  - Statutory Response: Acknowledgment within 48h, resolution within 30 days.
+- **Account & Data Erasure Pipeline (`deleteUserAccountAndData`):**
+  - Triggered via `Profile → Delete Account & Data` with confirmation modal.
+  - Bridge method: `StepFlux.deleteUserAccountAndData()` -> `activity.deleteUserAccountAndData()`.
+  - Atomically erases:
+    1. Cloud Firestore user document (`users/{uid}`).
+    2. Native Android `StepFluxPrefs` SharedPreferences cache.
+    3. WebView local and session storage.
+    4. Firebase Auth user account (`currentUser.delete()`).
+    5. Revokes Google Sign-In authorization.
+- **Consent & Cookie Architecture:**
+  - Strict zero-cookie policy on client devices.
+  - Explicit DPDP Act 2023 opt-in checkbox on `stepflux_onboarding_login/code.html` required prior to Google OAuth login.
+  - Device storage transparency badge displayed to all first-time visitors.

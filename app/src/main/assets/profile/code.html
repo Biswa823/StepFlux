@@ -421,13 +421,19 @@
                 </button>
             </div>
         </section>
-        <!-- Logout Action -->
-        <section class="pt-4">
+        <!-- Account Actions & DPDP Data Compliance -->
+        <section class="pt-4 space-y-3">
             <button onclick="handleLogout()"
-                class="w-full py-4 rounded-xl border border-error-container text-error hover:bg-error-container/20 transition-colors flex items-center justify-center space-x-2">
-                <span class="material-symbols-outlined">logout</span>
-                <span class="font-label-bold text-label-bold">Logout</span>
+                class="w-full py-3.5 rounded-xl border border-white/10 text-on-surface hover:bg-surface-container-high transition-colors flex items-center justify-center space-x-2">
+                <span class="material-symbols-outlined text-on-surface-variant">logout</span>
+                <span class="font-label-bold text-label-bold">Sign Out</span>
             </button>
+            <button onclick="showDeleteAccountModal()"
+                class="w-full py-3 rounded-xl border border-error/30 text-error hover:bg-error/10 transition-colors flex items-center justify-center space-x-2">
+                <span class="material-symbols-outlined text-lg">delete_forever</span>
+                <span class="font-label-bold text-xs uppercase tracking-wider">Delete Account &amp; Data</span>
+            </button>
+            <p class="text-[10px] text-center text-on-surface-variant/70">DPDP Act 2023 &amp; Google Play Data Safety Compliant</p>
         </section>
     </main>
 
@@ -499,6 +505,53 @@
                     StepFlux.signOut();
                 } else {
                     location.href = '../stepflux_onboarding_login/code.html';
+                }
+            }
+
+            function showDeleteAccountModal() {
+                const content = `
+                    <div class="flex flex-col gap-4 text-left">
+                        <div class="p-3 bg-error-container/20 border border-error/30 rounded-xl flex items-start gap-3">
+                            <span class="material-symbols-outlined text-error text-2xl flex-shrink-0 mt-0.5">warning</span>
+                            <p class="text-xs text-error font-medium leading-relaxed">
+                                Permanent Action: Once deleted, your account cannot be recovered.
+                            </p>
+                        </div>
+                        <p class="text-xs text-on-surface-variant leading-relaxed">
+                            In compliance with the <strong class="text-on-surface">DPDP Act 2023</strong> and <strong class="text-on-surface">Google Play User Data Policies</strong>, proceeding will:
+                        </p>
+                        <ul class="text-xs text-on-surface-variant list-disc pl-5 space-y-1">
+                            <li>Permanently delete your profile record from Firebase Firestore.</li>
+                            <li>Wipe all unredeemed SFX coin balances and rewards.</li>
+                            <li>Erase local step counts, walk routes, and offline cache.</li>
+                            <li>Revoke your Google OAuth session completely.</li>
+                        </ul>
+                        <div class="pt-2 flex flex-col gap-2">
+                            <button onclick="executeAccountDeletion()" class="w-full py-3 bg-error text-on-error font-label-bold text-xs uppercase tracking-wider rounded-xl hover:opacity-90 active:scale-95 transition-all flex items-center justify-center gap-2">
+                                <span class="material-symbols-outlined text-sm">delete_forever</span>
+                                Permanently Delete My Data
+                            </button>
+                            <button onclick="document.querySelector('#close-modal')?.click()" class="w-full py-2.5 text-on-surface-variant font-label-bold text-xs uppercase tracking-wider hover:text-white transition-colors">
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+                `;
+                createModal('Delete Account & Data', 'delete_forever', content);
+            }
+
+            function executeAccountDeletion() {
+                showToast('Deleting account and data permanently...');
+                localStorage.clear();
+                sessionStorage.clear();
+                if (window.StepFlux && typeof StepFlux.deleteUserAccountAndData === 'function') {
+                    StepFlux.deleteUserAccountAndData();
+                } else if (window.StepFlux && typeof StepFlux.signOut === 'function') {
+                    StepFlux.signOut();
+                } else {
+                    setTimeout(() => {
+                        location.href = '../stepflux_onboarding_login/code.html';
+                    }, 800);
                 }
             }
 

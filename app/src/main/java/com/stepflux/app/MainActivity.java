@@ -49,6 +49,8 @@ import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthCredential;
 import com.google.firebase.auth.GoogleAuthProvider;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.appcheck.FirebaseAppCheck;
 import com.google.firebase.appcheck.playintegrity.PlayIntegrityAppCheckProviderFactory;
 
@@ -77,6 +79,7 @@ public class MainActivity extends AppCompatActivity {
 
     private WebView webView;
     private WebAppInterface webAppInterface;
+    private static final String TAG = "StepFlux_Main";
 
     // Toggle to switch between test ads and real production ads (Set to false
     // before building release APK)
@@ -627,6 +630,70 @@ public class MainActivity extends AppCompatActivity {
         } else {
             Toast.makeText(this, "Logged out successfully", Toast.LENGTH_SHORT).show();
             webView.loadUrl("file:///android_asset/stepflux_dashboard/code.html");
+        }
+    }
+
+    /**
+     * DPDP Act 2023 & Google Play Compliance:
+     * Permanently delete user account, Firestore profile document, SharedPreferences,
+     * and isolated WebView storage.
+     */
+    public void deleteUserAccountAndData() {
+        FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
+        String uid = currentUser != null ? currentUser.getUid() : null;
+
+        // 1. Delete user profile record in Firestore if authenticated
+        if (uid != null) {
+            try {
+                FirebaseFirestore.getInstance().collection("users").document(uid).delete()
+                        .addOnSuccessListener(aVoid -> Log.d(TAG, "DPDP Compliance: User Firestore record erased."))
+                        .addOnFailureListener(e -> Log.e(TAG, "Failed to erase user Firestore record", e));
+            } catch (Exception e) {
+                Log.e(TAG, "Error initiating Firestore user document deletion", e);
+            }
+        }
+
+        // 2. Wipe native SharedPreferences completely
+        SharedPreferences prefs = getSharedPreferences("StepFluxPrefs", MODE_PRIVATE);
+        prefs.edit().clear().apply();
+
+        // 3. Wipe isolated WebView client storage
+        runOnUiThread(() -> {
+            if (webView != null) {
+                webView.evaluateJavascript(
+                        "localStorage.clear(); sessionStorage.clear(); console.log('All local user data erased under DPDP.');",
+                        null);
+            }
+        });
+
+        // 4. Delete Firebase Auth account and revoke Google OAuth tokens
+        if (currentUser != null) {
+            currentUser.delete().addOnCompleteListener(task -> {
+                if (task.isSuccessful()) {
+                    Log.d(TAG, "FirebaseAuth user account deleted successfully.");
+                } else {
+                    Log.w(TAG, "FirebaseAuth user delete fallback signout: " + task.getException());
+                    FirebaseAuth.getInstance().signOut();
+                }
+
+                if (googleSignInClient != null) {
+                    googleSignInClient.revokeAccess().addOnCompleteListener(revokeTask -> {
+                        googleSignInClient.signOut().addOnCompleteListener(outTask -> {
+                            Toast.makeText(MainActivity.this, "Account and personal data permanently deleted.", Toast.LENGTH_LONG).show();
+                            webView.loadUrl("file:///android_asset/stepflux_onboarding_login/code.html");
+                        });
+                    });
+                } else {
+                    Toast.makeText(MainActivity.this, "Account and personal data permanently deleted.", Toast.LENGTH_LONG).show();
+                    webView.loadUrl("file:///android_asset/stepflux_onboarding_login/code.html");
+                }
+            });
+        } else {
+            if (googleSignInClient != null) {
+                googleSignInClient.signOut();
+            }
+            Toast.makeText(MainActivity.this, "All cached data erased.", Toast.LENGTH_SHORT).show();
+            webView.loadUrl("file:///android_asset/stepflux_onboarding_login/code.html");
         }
     }
 

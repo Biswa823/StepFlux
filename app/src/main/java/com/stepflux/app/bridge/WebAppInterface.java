@@ -682,6 +682,13 @@ public class WebAppInterface implements SensorEventListener {
         });
     }
 
+    @JavascriptInterface
+    public void deleteUserAccountAndData() {
+        activity.runOnUiThread(() -> {
+            activity.deleteUserAccountAndData();
+        });
+    }
+
     public void saveUserProfileToFirestore() {
         FirebaseUser user = firebaseAuth.getCurrentUser();
         if (user == null)
