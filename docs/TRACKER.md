@@ -57,6 +57,15 @@ This document tracks completed versions, feature statuses, and upcoming producti
 - [x] Direct native share routing (WhatsApp, Twitter, Instagram, system chooser)
 - [x] Referral code generation and sharing
 
+### F. Privacy, DPDP 2023 & Play Store Compliance
+- [x] Digital Personal Data Protection (DPDP) Act 2023 statutory privacy policy
+- [x] Purpose specification & explicit consent notice prior to data collection
+- [x] Formally appointed Grievance Redressal Officer with 30-day statutory resolution timeline
+- [x] In-app permanent "Delete Account & Data" (Right to Erasure & Google Play policy)
+- [x] Native bridge data wiping (`users/{uid}` in Firestore, SharedPreferences, and WebView storage)
+- [x] Zero tracking cookie policy with local offline cache transparency disclaimers
+- [x] Updated Terms of Service aligned with Indian jurisdiction
+
 ---
 
 ## 3. Upcoming Milestone Roadmap
