@@ -1,0 +1,66 @@
+# 🧠 Project Memory & Context — StepFlux
+
+This document contains persistent project context, critical IDs, credentials structure, and architectural gotchas to preserve continuity across all development sessions.
+
+---
+
+## 1. Application & Environment Identifiers
+
+| Parameter | Value | Notes |
+| :--- | :--- | :--- |
+| **App Name** | StepFlux | Move-to-Earn GPS Fitness App |
+| **Package Name** | `com.stepflux.app` | Target application ID |
+| **Version Code** | `11` | Current active code in `app/build.gradle` |
+| **Version Name** | `"1.1.1"` | Current semantic version |
+| **Target SDK** | `36` (Android 16 compliant) | Google Play Store requirements |
+| **Min SDK** | `24` (Android 7.0 Nougat) | Covers 98%+ active devices |
+| **Firebase Project** | `stepflux` | Firebase Console project ID |
+
+---
+
+## 2. Admin & Security Credentials
+
+### Admin Identity:
+- **Admin Email:** `admin@example.com`
+- **Admin Firebase UID:** `YOUR_ADMIN_FIREBASE_UID`
+- **Admin Passcode Hash:** `YOUR_ADMIN_PASSCODE_SHA256_HASH` (SHA-256)
+- **Permissions:** Admin has full read/write rights in `firestore.rules` over `redemptions`, `users`, `transactions`, and `walks` for support and refund reconciliation.
+
+### Firebase App Check & Play Integrity:
+- **Provider:** Google Play Integrity API
+- **Console Status:** `✔ Registered`
+- **Debug Keystore SHA-256:**
+  ```text
+  YOUR_DEBUG_KEYSTORE_SHA256_FINGERPRINT
+  ```
+- **Enforce Mode Warning:** Do NOT enable "Enforce" in Firebase Console until production rollout completes.
+
+---
+
+## 3. Database Architecture & Optimization
+
+- **Persistent Offline Cache:** Configured to `100MB` in `WebAppInterface.java` via `FirebaseFirestoreSettings`.
+- **Query Read Boundaries:**
+  - `transactions`: `.whereEqualTo("userId", uid).limit(50)`
+  - `redemptions`: `.whereEqualTo("userId", uid).limit(50)`
+  - `walks`: `.whereEqualTo("userId", uid).limit(100)`
+  - Admin `redemptions`: `.limit(100)`
+- **Composite Indexes Config:** Stored in `StepFlux/firestore.indexes.json`.
+- **Security Rules Config:** Stored in `StepFlux/firestore.rules`.
+
+---
+
+## 4. Key Architectural Patterns & Gotchas
+
+### A. Hybrid Bridge Architecture (`WebAppInterface.java`)
+- The app uses an Android WebView loading local assets (`file:///android_asset/.../code.html`).
+- **Never rename or change `@JavascriptInterface` method signatures** without verifying all asset files (`stepflux_dashboard`, `live_walking_tracker`, `wallet_rewards`, `activity_history`, `profile`).
+- All JavaScript execution from Java must run on UI thread via `activity.runOnUiThread(() -> activity.executeJavaScript(...))`.
+
+### B. Background Step Tracking (`StepCounterService.java`)
+- Doze mode kills standard background threads. Step counting MUST run in the Android Foreground Service with `step_counter_channel` and wake lock.
+- Local daily steps are stored in `SharedPreferences` under `today_accumulated_steps` and isolated by date `yyyy-MM-dd`.
+
+### C. Reward Pricing Invariance
+- Never allow client JavaScript to declare reward coin costs.
+- Always use `WebAppInterface.validateRewardPrice(rewardName, claimedCost)` which references an immutable whitelist before calling Firestore.
