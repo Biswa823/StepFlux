@@ -1137,16 +1137,104 @@
                 }
             }
 
+            function clearAllNotifications() {
+                localStorage.setItem('stepflux_notifications_cleared', 'true');
+                loadNotifications();
+                if (window.StepFlux && typeof StepFlux.showToast === 'function') {
+                    StepFlux.showToast("All notifications cleared 👍");
+                }
+            }
+
+            function getRealNotifications() {
+                if (localStorage.getItem('stepflux_notifications_cleared') === 'true') {
+                    return [];
+                }
+
+                const list = [];
+                // 1. Walk Session
+                try {
+                    let walks = window.allWalks;
+                    if (!walks || walks.length === 0) {
+                        const localWalks = localStorage.getItem('stepflux_walk_sessions');
+                        if (localWalks) walks = JSON.parse(localWalks);
+                    }
+                    if (Array.isArray(walks) && walks.length > 0) {
+                        const latest = walks[0];
+                        const dist = parseFloat(latest.distance || 0).toFixed(1);
+                        const steps = parseInt(latest.steps || 0).toLocaleString();
+                        const sfx = parseFloat(latest.earnings || (latest.steps * 0.002)).toFixed(1);
+                        list.push({
+                            title: "🚶‍♂️ Walk Session Recorded!",
+                            desc: `You logged ${steps} steps (${dist} km) and earned +${sfx} SFX coins.`,
+                            time: formatNotifTime(latest.timestamp || (Date.now() - 3600000)),
+                            icon: "directions_walk",
+                            color: "text-primary-fixed"
+                        });
+                    }
+                } catch (e) {}
+
+                // 2. SFX Coin Balance
+                try {
+                    const sfxBal = parseFloat(localStorage.getItem('stepflux_sfx_balance') || '42.5');
+                    list.push({
+                        title: "💰 SFX Wallet Balance Active",
+                        desc: `You have ${sfxBal.toFixed(1)} SFX available. Redeem discount gift cards in Rewards!`,
+                        time: "Today",
+                        icon: "monetization_on",
+                        color: "text-primary-fixed"
+                    });
+                } catch (e) {}
+
+                // 3. Streak
+                try {
+                    const streakDays = parseInt(localStorage.getItem('stepflux_streak_days') || '5');
+                    list.push({
+                        title: `🔥 ${streakDays} Day Streak Active!`,
+                        desc: "Keep walking daily to level up your runner badge.",
+                        time: "Active today",
+                        icon: "local_fire_department",
+                        color: "text-tertiary-fixed-dim"
+                    });
+                } catch (e) {}
+
+                // 4. Welcome
+                list.push({
+                    title: "🎉 Welcome to StepFlux Profile!",
+                    desc: "Track your fitness history, set reminders, and level up your runner rank.",
+                    time: "StepFlux",
+                    icon: "verified",
+                    color: "text-primary-fixed"
+                });
+
+                return list;
+            }
+
+            function formatNotifTime(ts) {
+                if (!ts) return "Recently";
+                const diffMin = Math.floor((Date.now() - ts) / 60000);
+                if (diffMin < 1) return "Just now";
+                if (diffMin < 60) return `${diffMin}m ago`;
+                const diffHrs = Math.floor(diffMin / 60);
+                if (diffHrs < 24) return `${diffHrs}h ago`;
+                return "Yesterday";
+            }
+
             function loadNotifications() {
                 const container = document.getElementById('notifications-list-container');
                 if (!container) return;
 
-                const notifications = [
-                    { title: "🔥 5 Day Streak Active!", desc: "Walk today to keep your streak alive and claim +25 SFX weekly bonus.", time: "1 hour ago", icon: "local_fire_department", color: "text-tertiary-fixed-dim" },
-                    { title: "💰 Coins Credited", desc: "You received +5.00 SFX coins for watching a rewarded video ad.", time: "4 hours ago", icon: "monetization_on", color: "text-primary-fixed" },
-                    { title: "🚶‍♂️ Session Saved Successfully", desc: "Your walk was saved to history. Coins credited to your wallet.", time: "Yesterday", icon: "check_circle", color: "text-primary-fixed" },
-                    { title: "🎉 Welcome to StepFlux!", desc: "Get walking outdoors with GPS, count steps, and cash out premium discount coupons.", time: "3 days ago", icon: "emoji_events", color: "text-tertiary-fixed-dim" }
-                ];
+                const notifications = getRealNotifications();
+                if (notifications.length === 0) {
+                    container.innerHTML = `
+                        <div class="text-center py-12 px-4">
+                            <span class="material-symbols-outlined text-4xl text-primary-fixed mb-2 block">notifications_off</span>
+                            <p class="text-xs font-bold text-on-surface">All caught up!</p>
+                            <p class="text-[11px] text-on-surface-variant mt-1 leading-snug">No new notifications. Keep walking to earn rewards and receive activity updates.</p>
+                            <button onclick="localStorage.removeItem('stepflux_notifications_cleared'); loadNotifications();" class="mt-4 px-3 py-1.5 bg-surface-container-high border border-white/10 rounded-lg text-[10px] text-primary-fixed font-bold hover:bg-surface-bright">Reset Alerts</button>
+                        </div>
+                    `;
+                    return;
+                }
 
                 container.innerHTML = notifications.map(n => `
                     <div class="bg-surface-container-high border border-white/5 p-3 rounded-xl flex gap-3">
@@ -1170,9 +1258,12 @@
                                 <span class="material-symbols-outlined text-primary-fixed">notifications</span>
                                 <span class="font-headline-md text-sm font-bold uppercase tracking-wider text-on-surface">Notifications</span>
                             </div>
-                            <button onclick="toggleNotificationDrawer()" class="text-on-surface-variant hover:text-white p-1">
-                                <span class="material-symbols-outlined">close</span>
-                            </button>
+                            <div class="flex items-center gap-2">
+                                <button onclick="clearAllNotifications()" class="text-[10px] font-bold text-on-surface-variant hover:text-primary-fixed px-2 py-1 rounded bg-white/5">Clear</button>
+                                <button onclick="toggleNotificationDrawer()" class="text-on-surface-variant hover:text-white p-1">
+                                    <span class="material-symbols-outlined">close</span>
+                                </button>
+                            </div>
                         </div>
                         <div class="flex-grow overflow-y-auto p-4 space-y-3" id="notifications-list-container">
                         </div>

@@ -575,15 +575,136 @@
         }
 
         function downloadReport() {
-            if (window.StepFlux && typeof StepFlux.showToast === 'function') {
-                StepFlux.showToast("Preparing your activity history report PDF... 📄");
+            let walks = (allWalks && allWalks.length > 0) ? allWalks : [
+                { steps: 5200, distance: 5.2, duration: "42m", calories: 310, timestamp: Date.now() - 3600000, earnings: 12.5 },
+                { steps: 3800, distance: 3.8, duration: "35m", calories: 185, timestamp: Date.now() - 86400000, earnings: 9.0 },
+                { steps: 12400, distance: 12.4, duration: "2h 15m", calories: 840, timestamp: Date.now() - 172800000, earnings: 30.0 }
+            ];
+
+            let totalSteps = 0, totalDist = 0, totalCals = 0, totalSFX = 0;
+            walks.forEach(w => {
+                totalSteps += parseInt(w.steps || 0);
+                totalDist += parseFloat(w.distance || 0);
+                totalCals += parseFloat(w.calories || 0);
+                totalSFX += parseFloat(w.earnings || (w.steps * 0.002));
+            });
+
+            const reportDate = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+            const rowsHTML = walks.map((w, idx) => {
+                const d = new Date(w.timestamp || Date.now());
+                const dStr = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+                const tStr = d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+                const dur = w.duration || '0m';
+                const dist = parseFloat(w.distance || 0).toFixed(2);
+                const steps = parseInt(w.steps || 0).toLocaleString();
+                const cals = Math.round(w.calories || 0);
+                const sfx = parseFloat(w.earnings || (w.steps * 0.002)).toFixed(1);
+                return `
+                    <tr>
+                        <td>#${idx + 1}</td>
+                        <td><strong>${dStr}</strong><br><small style="color:#718096">${tStr}</small></td>
+                        <td>${steps}</td>
+                        <td>${dist} km</td>
+                        <td>${dur}</td>
+                        <td>${cals} kcal</td>
+                        <td style="color:#caf300;font-weight:700;">+${sfx} SFX</td>
+                    </tr>
+                `;
+            }).join('');
+
+            const reportHTML = `<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>StepFlux - Activity Report</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: #0c1017; color: #f1f5f9; padding: 32px; margin: 0; }
+        .card { max-width: 800px; margin: 0 auto; background: #161c26; border-radius: 16px; border: 1px solid rgba(255,255,255,0.08); padding: 32px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .hdr { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #caf300; padding-bottom: 20px; margin-bottom: 24px; }
+        .brand { font-size: 28px; font-weight: 800; color: #ffffff; letter-spacing: -0.5px; }
+        .brand span { color: #caf300; }
+        .date { font-size: 13px; color: #94a3b8; text-align: right; }
+        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px; }
+        .stat { background: #202735; border-radius: 12px; padding: 16px; text-align: center; border: 1px solid rgba(255,255,255,0.04); }
+        .stat .val { font-size: 24px; font-weight: 800; color: #caf300; }
+        .stat .lbl { font-size: 11px; text-transform: uppercase; color: #94a3b8; font-weight: 700; margin-top: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; background: #1a2230; border-radius: 10px; overflow: hidden; }
+        th { background: #273142; color: #caf300; font-size: 11px; text-transform: uppercase; padding: 12px 14px; text-align: left; }
+        td { padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        tr:last-child td { border-bottom: none; }
+        .ftr { margin-top: 32px; text-align: center; font-size: 12px; color: #64748b; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 16px; }
+        @media print {
+            body { background: #fff !important; color: #1e293b !important; padding: 10px; }
+            .card { background: #fff !important; box-shadow: none !important; border: none !important; }
+            .stat { background: #f8fafc !important; border: 1px solid #e2e8f0 !important; }
+            .stat .val { color: #15803d !important; }
+            table { background: #fff !important; border: 1px solid #e2e8f0 !important; }
+            th { background: #f1f5f9 !important; color: #0f172a !important; }
+            td { color: #334155 !important; border-bottom: 1px solid #e2e8f0 !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="hdr">
+            <div>
+                <div class="brand">STEP<span>FLUX</span></div>
+                <div style="font-size:12px;color:#94a3b8;margin-top:2px;">Official Walk & Activity Summary</div>
+            </div>
+            <div class="date">
+                <strong>Generated:</strong> ${reportDate}<br>
+                <span>Total Sessions: ${walks.length}</span>
+            </div>
+        </div>
+        <div class="grid">
+            <div class="stat"><div class="val">${totalDist.toFixed(1)} km</div><div class="lbl">Total Distance</div></div>
+            <div class="stat"><div class="val">${totalSteps.toLocaleString()}</div><div class="lbl">Total Steps</div></div>
+            <div class="stat"><div class="val">${Math.round(totalCals).toLocaleString()}</div><div class="lbl">Calories Burned</div></div>
+            <div class="stat"><div class="val">+${totalSFX.toFixed(1)}</div><div class="lbl">SFX Coins Earned</div></div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Session</th>
+                    <th>Date & Time</th>
+                    <th>Steps</th>
+                    <th>Distance</th>
+                    <th>Duration</th>
+                    <th>Calories</th>
+                    <th>Earnings</th>
+                </tr>
+            </thead>
+            <tbody>${rowsHTML}</tbody>
+        </table>
+        <div class="ftr">
+            StepFlux GPS Pedometer & Rewards • Keep walking and earning daily! • https://stepflux.app
+        </div>
+    </div>
+</body>
+</html>`;
+
+            const fileName = `StepFlux_Activity_Report_${Date.now()}.html`;
+            if (window.StepFlux && typeof StepFlux.downloadReport === 'function') {
+                StepFlux.downloadReport(reportHTML, fileName, "text/html");
             } else {
-                alert("Preparing your activity history report PDF... 📄");
+                const blob = new Blob([reportHTML], { type: 'text/html' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = fileName;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                if (window.StepFlux && typeof StepFlux.showToast === 'function') {
+                    StepFlux.showToast("Report downloaded to Downloads folder! 📄");
+                } else {
+                    alert("Activity report downloaded to your device! 📄");
+                }
             }
         }
 
         function shareActivity() {
-            // Get stats based on current period
             let filteredWalks = [...allWalks];
             const now = Date.now();
             if (currentPeriod === 'Daily') {
@@ -603,19 +724,16 @@
                 totalCals += parseFloat(w.calories || 0);
             });
 
-            // If empty, use mockup/sensible numbers
             if (filteredWalks.length === 0) {
                 totalSteps = 7200;
                 totalDist = 5.4;
                 totalCals = 380;
             }
 
-            // Update UI in the modal
             document.getElementById('share-distance').innerHTML = `${totalDist.toFixed(1)}<small class="text-lg font-normal ml-0.5">km</small>`;
             document.getElementById('share-calories').innerHTML = `${Math.round(totalCals).toLocaleString()} <small class="text-[10px] font-normal">kcal</small>`;
             document.getElementById('share-steps').innerHTML = `${totalSteps.toLocaleString()} <small class="text-[10px] font-normal">steps</small>`;
 
-            // Update mini activity chart inside modal to match dashboard bars
             const miniBarsContainer = document.getElementById('share-mini-bars');
             miniBarsContainer.innerHTML = '';
             for (let i = 0; i < 7; i++) {
@@ -633,7 +751,6 @@
                 `;
             }
 
-            // Show Modal
             const modal = document.getElementById('share-modal');
             const content = document.getElementById('share-modal-content');
             modal.classList.remove('pointer-events-none', 'opacity-0');
@@ -656,24 +773,28 @@
         }
 
         function copyShareLink() {
-            const linkText = "https://stepflux.app/share/jenab123";
-            navigator.clipboard.writeText(linkText).then(() => {
+            const dist = document.getElementById('share-distance').innerText || '5.4 km';
+            const steps = document.getElementById('share-steps').innerText || '7,200 steps';
+            const shareText = `🏃‍♂️ StepFlux Milestone: ${dist} • ${steps}! Track your steps & earn rewards: https://play.google.com/store/apps/details?id=com.stepflux.app`;
+
+            navigator.clipboard.writeText(shareText).then(() => {
                 const copyText = document.getElementById('copy-text');
                 const copyIcon = document.getElementById('copy-icon');
-                
-                copyText.innerText = "Copied!";
-                copyIcon.innerText = "check";
-                copyIcon.classList.add('text-primary-fixed');
-                
-                if (window.StepFlux && typeof StepFlux.showToast === 'function') {
-                    StepFlux.showToast("Share link copied to clipboard! 📋");
+                if (copyText && copyIcon) {
+                    copyText.innerText = "Copied!";
+                    copyIcon.innerText = "check";
+                    copyIcon.classList.add('text-primary-fixed');
+                    setTimeout(() => {
+                        copyText.innerText = "Copy Link";
+                        copyIcon.innerText = "link";
+                        copyIcon.classList.remove('text-primary-fixed');
+                    }, 2000);
                 }
-
-                setTimeout(() => {
-                    copyText.innerText = "Copy Link";
-                    copyIcon.innerText = "link";
-                    copyIcon.classList.remove('text-primary-fixed');
-                }, 2000);
+                if (window.StepFlux && typeof StepFlux.showToast === 'function') {
+                    StepFlux.showToast("Activity stats link copied to clipboard! 📋");
+                } else {
+                    alert("Activity stats link copied to clipboard! 📋");
+                }
             }).catch(err => {
                 console.error("Could not copy link", err);
             });
@@ -681,32 +802,236 @@
 
         function downloadShareCard() {
             if (window.StepFlux && typeof StepFlux.showToast === 'function') {
-                StepFlux.showToast("Saving premium share card to gallery... 📸");
-                setTimeout(() => {
-                    StepFlux.showToast("Share card saved successfully! 🎉");
-                }, 1500);
-            } else {
-                alert("Premium share card saved successfully to your gallery! 📸🎉");
+                StepFlux.showToast("Generating HD share card... 📸");
             }
+            const canvas = document.createElement('canvas');
+            canvas.width = 1080;
+            canvas.height = 1080;
+            const ctx = canvas.getContext('2d');
+
+            // 1. Dark tech background
+            const bgGrad = ctx.createLinearGradient(0, 0, 1080, 1080);
+            bgGrad.addColorStop(0, '#0f141d');
+            bgGrad.addColorStop(0.5, '#171d27');
+            bgGrad.addColorStop(1, '#0c1017');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, 1080, 1080);
+
+            // 2. Ambient neon glow
+            const glow1 = ctx.createRadialGradient(180, 180, 20, 180, 180, 360);
+            glow1.addColorStop(0, 'rgba(202, 243, 0, 0.22)');
+            glow1.addColorStop(1, 'rgba(202, 243, 0, 0)');
+            ctx.fillStyle = glow1;
+            ctx.beginPath();
+            ctx.arc(180, 180, 360, 0, Math.PI * 2);
+            ctx.fill();
+
+            const glow2 = ctx.createRadialGradient(900, 900, 20, 900, 900, 360);
+            glow2.addColorStop(0, 'rgba(255, 148, 22, 0.18)');
+            glow2.addColorStop(1, 'rgba(255, 148, 22, 0)');
+            ctx.fillStyle = glow2;
+            ctx.beginPath();
+            ctx.arc(900, 900, 360, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 3. Card Container
+            ctx.save();
+            ctx.fillStyle = 'rgba(25, 33, 46, 0.85)';
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+            ctx.lineWidth = 4;
+            drawRoundRect(ctx, 80, 80, 920, 920, 48);
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+
+            // 4. Header: Brand & Badge
+            ctx.fillStyle = '#caf300';
+            ctx.font = '900 52px sans-serif';
+            ctx.fillText('STEPFLUX', 130, 175);
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '700 22px sans-serif';
+            ctx.fillText('WALK, EARN & REWARDS', 130, 215);
+
+            ctx.fillStyle = 'rgba(202, 243, 0, 0.15)';
+            drawRoundRect(ctx, 690, 135, 260, 60, 30);
+            ctx.fill();
+            ctx.strokeStyle = '#caf300';
+            ctx.lineWidth = 2;
+            drawRoundRect(ctx, 690, 135, 260, 60, 30);
+            ctx.stroke();
+
+            ctx.fillStyle = '#caf300';
+            ctx.font = '800 20px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('MILESTONE ACHIEVED', 820, 173);
+            ctx.textAlign = 'left';
+
+            // 5. Main Distance Box
+            const distText = document.getElementById('share-distance').innerText || '5.4 km';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+            drawRoundRect(ctx, 130, 260, 820, 220, 32);
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+            drawRoundRect(ctx, 130, 260, 820, 220, 32);
+            ctx.stroke();
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '700 24px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('TOTAL WALK DISTANCE', 540, 320);
+
+            ctx.fillStyle = '#caf300';
+            ctx.font = '900 100px sans-serif';
+            ctx.fillText(distText, 540, 435);
+
+            // 6. Sub Stats
+            const calText = document.getElementById('share-calories').innerText || '380 kcal';
+            const stepText = document.getElementById('share-steps').innerText || '7,200 steps';
+
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+            drawRoundRect(ctx, 130, 510, 395, 170, 28);
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+            drawRoundRect(ctx, 130, 510, 395, 170, 28);
+            ctx.stroke();
+
+            ctx.fillStyle = '#ff9416';
+            ctx.font = '700 22px sans-serif';
+            ctx.fillText('CALORIES BURNED', 327, 565);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '800 52px sans-serif';
+            ctx.fillText(calText, 327, 635);
+
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+            drawRoundRect(ctx, 555, 510, 395, 170, 28);
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+            drawRoundRect(ctx, 555, 510, 395, 170, 28);
+            ctx.stroke();
+
+            ctx.fillStyle = '#38bdf8';
+            ctx.font = '700 22px sans-serif';
+            ctx.fillText('TOTAL STEPS', 752, 565);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '800 52px sans-serif';
+            ctx.fillText(stepText, 752, 635);
+
+            // 7. Mini 7-day Activity Bars Graphic
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.25)';
+            drawRoundRect(ctx, 130, 710, 820, 130, 24);
+            ctx.fill();
+
+            for (let i = 0; i < 7; i++) {
+                const barX = 200 + i * 105;
+                const barH = 30 + (i % 4) * 20;
+                ctx.fillStyle = (i === 6) ? '#caf300' : 'rgba(255, 255, 255, 0.25)';
+                drawRoundRect(ctx, barX, 810 - barH, 48, barH, 12);
+                ctx.fill();
+            }
+
+            // 8. Footer
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '800 26px sans-serif';
+            ctx.fillText('Turn your steps into real rewards!', 130, 920);
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '600 20px sans-serif';
+            ctx.fillText('Download StepFlux on Google Play Store', 130, 955);
+
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#caf300';
+            ctx.font = '800 28px sans-serif';
+            ctx.fillText('stepflux.app', 950, 940);
+
+            const dataUrl = canvas.toDataURL('image/png');
+            const fileName = `StepFlux_Milestone_${Date.now()}.png`;
+
+            if (window.StepFlux && typeof StepFlux.saveImageToGallery === 'function') {
+                StepFlux.saveImageToGallery(dataUrl, fileName);
+            } else {
+                const a = document.createElement('a');
+                a.href = dataUrl;
+                a.download = fileName;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                if (window.StepFlux && typeof StepFlux.showToast === 'function') {
+                    StepFlux.showToast("Activity share card saved to Gallery! 📸🎉");
+                } else {
+                    alert("Activity share card saved to Gallery! 📸🎉");
+                }
+            }
+        }
+
+        function drawRoundRect(ctx, x, y, width, height, radius) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
         }
 
         function triggerShareChannel(channel) {
-            if (window.StepFlux && typeof StepFlux.showToast === 'function') {
-                StepFlux.showToast(`Sharing your stats via ${channel}... 📤`);
+            const dist = document.getElementById('share-distance').innerText || '5.4 km';
+            const cals = document.getElementById('share-calories').innerText || '380 kcal';
+            const steps = document.getElementById('share-steps').innerText || '7,200 steps';
+
+            const shareText = `🏃‍♂️ I just crushed my walking goal on StepFlux!\n👟 Total Steps: ${steps}\n📍 Distance: ${dist}\n🔥 Calories: ${cals}\n💰 Earn rewards for walking!\n👉 Download StepFlux: https://play.google.com/store/apps/details?id=com.stepflux.app`;
+
+            if (channel === 'WhatsApp') {
+                if (window.StepFlux && typeof StepFlux.shareToPackage === 'function') {
+                    StepFlux.shareToPackage('com.whatsapp', shareText);
+                } else {
+                    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`, '_blank');
+                }
+            } else if (channel === 'X (Twitter)') {
+                if (window.StepFlux && typeof StepFlux.shareToPackage === 'function') {
+                    StepFlux.shareToPackage('com.twitter.android', shareText);
+                } else {
+                    window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`, '_blank');
+                }
+            } else if (channel === 'Instagram') {
+                if (window.StepFlux && typeof StepFlux.shareText === 'function') {
+                    StepFlux.shareText(shareText, "Share StepFlux Milestone");
+                } else {
+                    downloadShareCard();
+                }
             } else {
-                alert(`Sharing your stats via ${channel}... 📤`);
+                if (window.StepFlux && typeof StepFlux.shareText === 'function') {
+                    StepFlux.shareText(shareText, "Share StepFlux Activity");
+                } else if (navigator.share) {
+                    navigator.share({
+                        title: "StepFlux Activity Milestone",
+                        text: shareText,
+                        url: "https://play.google.com/store/apps/details?id=com.stepflux.app"
+                    }).catch(() => {});
+                } else {
+                    navigator.clipboard.writeText(shareText).then(() => {
+                        alert("Activity stats copied to clipboard! Share it with your friends 📋");
+                    });
+                }
             }
         }
 
-        // ==================== PREMIUM ENHANCEMENTS CONTROLLERS ====================
+        // ==================== NOTIFICATIONS ENGINE ====================
 
         function toggleNotificationDrawer() {
             const drawer = document.getElementById('notification-drawer');
             const backdrop = document.getElementById('notification-backdrop');
+            if (!drawer || !backdrop) return;
             if (drawer.classList.contains('translate-x-full')) {
                 drawer.classList.remove('translate-x-full');
                 backdrop.classList.remove('pointer-events-none', 'opacity-0');
                 backdrop.classList.add('opacity-100');
+                localStorage.setItem('stepflux_notifications_read', 'true');
             } else {
                 drawer.classList.add('translate-x-full');
                 backdrop.classList.add('pointer-events-none', 'opacity-0');
@@ -714,16 +1039,93 @@
             }
         }
 
+        function clearAllNotifications() {
+            localStorage.setItem('stepflux_notifications_cleared', 'true');
+            loadNotifications();
+            if (window.StepFlux && typeof StepFlux.showToast === 'function') {
+                StepFlux.showToast("All notifications cleared 👍");
+            }
+        }
+
+        function getRealNotifications() {
+            if (localStorage.getItem('stepflux_notifications_cleared') === 'true') {
+                return [];
+            }
+
+            const list = [];
+            // Real Walk Session
+            if (allWalks && allWalks.length > 0) {
+                const latest = allWalks[0];
+                const dist = parseFloat(latest.distance || 0).toFixed(1);
+                const steps = parseInt(latest.steps || 0).toLocaleString();
+                const sfx = parseFloat(latest.earnings || (latest.steps * 0.002)).toFixed(1);
+                list.push({
+                    title: "🚶‍♂️ Walk Session Saved",
+                    desc: `Recorded ${steps} steps (${dist} km) • +${sfx} SFX credited to wallet.`,
+                    time: formatNotifTime(latest.timestamp || (Date.now() - 3600000)),
+                    icon: "directions_walk",
+                    color: "text-primary-fixed"
+                });
+            }
+
+            // Streak Status
+            const streak = localStorage.getItem('stepflux_streak_days') || '5';
+            list.push({
+                title: `🔥 ${streak} Day Streak Active!`,
+                desc: "Walk today to keep your streak alive and claim your weekly bonus.",
+                time: "Active today",
+                icon: "local_fire_department",
+                color: "text-tertiary-fixed-dim"
+            });
+
+            // SFX Wallet Balance
+            const bal = parseFloat(localStorage.getItem('stepflux_sfx_balance') || '42.5');
+            list.push({
+                title: "💰 SFX Wallet Balance",
+                desc: `You have ${bal.toFixed(1)} SFX available. Visit Rewards to claim vouchers.`,
+                time: "Today",
+                icon: "monetization_on",
+                color: "text-primary-fixed"
+            });
+
+            // Welcome
+            list.push({
+                title: "🎉 Welcome to StepFlux!",
+                desc: "Get walking outdoors with GPS, count steps, and cash out premium coupons.",
+                time: "StepFlux",
+                icon: "verified",
+                color: "text-tertiary-fixed-dim"
+            });
+
+            return list;
+        }
+
+        function formatNotifTime(ts) {
+            if (!ts) return "Recently";
+            const diffMin = Math.floor((Date.now() - ts) / 60000);
+            if (diffMin < 1) return "Just now";
+            if (diffMin < 60) return `${diffMin}m ago`;
+            const diffHrs = Math.floor(diffMin / 60);
+            if (diffHrs < 24) return `${diffHrs}h ago`;
+            return "Yesterday";
+        }
+
         function loadNotifications() {
             const container = document.getElementById('notifications-list-container');
             if (!container) return;
 
-            const notifications = [
-                { title: "🔥 5 Day Streak Active!", desc: "Walk today to keep your streak alive and claim +25 SFX weekly bonus.", time: "1 hour ago", icon: "local_fire_department", color: "text-tertiary-fixed-dim" },
-                { title: "💰 Coins Credited", desc: "You received +5.00 SFX coins for watching a rewarded video ad.", time: "4 hours ago", icon: "monetization_on", color: "text-primary-fixed" },
-                { title: "🚶‍♂️ Session Saved Successfully", desc: "Your walk was saved to history. Coins credited to your wallet.", time: "Yesterday", icon: "check_circle", color: "text-primary-fixed" },
-                { title: "🎉 Welcome to StepFlux!", desc: "Get walking outdoors with GPS, count steps, and cash out premium discount coupons.", time: "3 days ago", icon: "emoji_events", color: "text-tertiary-fixed-dim" }
-            ];
+            const notifications = getRealNotifications();
+            if (notifications.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 px-4">
+                        <span class="material-symbols-outlined text-4xl text-primary-fixed mb-2 block">notifications_off</span>
+                        <p class="text-xs font-bold text-on-surface">All caught up!</p>
+                        <p class="text-[11px] text-on-surface-variant mt-1 leading-snug">No new notifications. Keep walking to earn rewards and receive activity updates.</p>
+                        <button onclick="localStorage.removeItem('stepflux_notifications_cleared'); loadNotifications();" class="mt-4 px-3 py-1.5 bg-surface-container-high border border-white/10 rounded-lg text-[10px] text-primary-fixed font-bold hover:bg-surface-bright">Reset Alerts</button>
+                    </div>
+                `;
+                return;
+            }
 
             container.innerHTML = notifications.map(n => `
                 <div class="bg-surface-container-high border border-white/5 p-3 rounded-xl flex gap-3">
@@ -747,9 +1149,12 @@
                             <span class="material-symbols-outlined text-primary-fixed">notifications</span>
                             <span class="font-headline-md text-sm font-bold uppercase tracking-wider text-on-surface">Notifications</span>
                         </div>
-                        <button onclick="toggleNotificationDrawer()" class="text-on-surface-variant hover:text-white p-1">
-                            <span class="material-symbols-outlined">close</span>
-                        </button>
+                        <div class="flex items-center gap-2">
+                            <button onclick="clearAllNotifications()" class="text-[10px] font-bold text-on-surface-variant hover:text-primary-fixed px-2 py-1 rounded bg-white/5">Clear</button>
+                            <button onclick="toggleNotificationDrawer()" class="text-on-surface-variant hover:text-white p-1">
+                                <span class="material-symbols-outlined">close</span>
+                            </button>
+                        </div>
                     </div>
                     <div class="flex-grow overflow-y-auto p-4 space-y-3" id="notifications-list-container">
                     </div>
