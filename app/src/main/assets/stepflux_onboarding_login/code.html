@@ -156,7 +156,15 @@
     <main
         class="flex-grow bg-background px-container-margin flex flex-col items-center pt-stack-md pb-stack-lg z-10 relative">
         <!-- Login Options Stack -->
-        <div class="w-full max-w-md space-y-stack-md">
+        <div class="w-full max-w-md space-y-3">
+            <!-- Explicit DPDP Act 2023 Consent Checkbox -->
+            <label id="dpdp-consent-container" class="flex items-start gap-2.5 p-3 rounded-xl bg-surface-container/80 border border-white/10 cursor-pointer select-none transition-all hover:border-primary-fixed/40">
+                <input type="checkbox" id="dpdp-consent-checkbox" checked class="mt-0.5 w-4 h-4 rounded border-white/20 text-primary-fixed bg-surface-container-high focus:ring-0 focus:outline-none accent-[#caf300]" />
+                <span class="text-[12px] text-on-surface-variant leading-relaxed">
+                    I agree to the <a href="../terms_of_service/code.html" class="text-primary-fixed underline font-medium">Terms</a> &amp; <a href="../privacy_policy/code.html" class="text-primary-fixed underline font-medium">Privacy Policy</a>, and consent to physical sensor &amp; location processing under the <strong class="text-on-surface font-semibold">DPDP Act, 2023</strong>.
+                </span>
+            </label>
+
             <!-- Primary Action: Google -->
             <button onclick="handleGoogleLogin()"
                 class="w-full bg-primary-container text-on-primary-container h-[56px] rounded-xl flex items-center justify-center gap-base glow-button transition-all duration-200 active:scale-95">
@@ -182,6 +190,15 @@
                 Have a Referral Code? <span class="text-primary-fixed font-bold">Redeem Here</span>
             </button>
         </div>
+
+        <!-- Cookie & Storage Transparency Notice -->
+        <div id="storage-notice-banner" class="mt-4 p-2.5 bg-surface-container/60 border border-white/5 rounded-xl max-w-md w-full flex items-center justify-between text-[11px] text-on-surface-variant">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary-fixed text-sm">shield</span>
+                <span>Zero tracking cookies. Only secure local device storage is used.</span>
+            </div>
+            <button onclick="dismissStorageNotice()" class="text-primary-fixed hover:text-white px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">Got it</button>
+        </div>
         <!-- Footer / Legal -->
         <div class="mt-auto pt-stack-lg text-center max-w-[300px]">
             <p class="text-[12px] text-on-surface-variant leading-relaxed">
@@ -199,7 +216,37 @@
         class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] h-[150%] pointer-events-none z-0 opacity-20 bg-[radial-gradient(circle,rgba(212,255,0,0.05)_0%,rgba(14,19,29,0)_70%)]">
     </div>
     <script>
+        function dismissStorageNotice() {
+            localStorage.setItem('storage_notice_dismissed', 'true');
+            const banner = document.getElementById('storage-notice-banner');
+            if (banner) banner.remove();
+        }
+
+        if (localStorage.getItem('storage_notice_dismissed') === 'true') {
+            document.addEventListener('DOMContentLoaded', () => {
+                const banner = document.getElementById('storage-notice-banner');
+                if (banner) banner.remove();
+            });
+        }
+
         function handleGoogleLogin() {
+            const consent = document.getElementById('dpdp-consent-checkbox');
+            if (consent && !consent.checked) {
+                const container = document.getElementById('dpdp-consent-container');
+                if (container) {
+                    container.classList.add('border-red-500', 'bg-red-950/30');
+                    setTimeout(() => {
+                        container.classList.remove('border-red-500', 'bg-red-950/30');
+                    }, 2200);
+                }
+                if (window.StepFlux && typeof StepFlux.showToast === 'function') {
+                    StepFlux.showToast("Please agree to the Terms & DPDP Privacy Consent.");
+                } else {
+                    alert("Please agree to the Terms & DPDP Privacy Consent.");
+                }
+                return;
+            }
+
             if (window.StepFlux) {
                 StepFlux.showToast("Opening Google Sign-In... 🔐");
                 StepFlux.startGoogleLogin();

@@ -16,6 +16,16 @@ import android.content.Intent;
 import android.app.PendingIntent;
 
 import java.io.File;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+
+import android.content.ContentValues;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Environment;
+import android.provider.MediaStore;
+import android.media.MediaScannerConnection;
 
 import androidx.annotation.NonNull;
 
@@ -103,6 +113,17 @@ public class WebAppInterface implements SensorEventListener {
         // Initialize Firebase
         firebaseAuth = FirebaseAuth.getInstance();
         firestore = FirebaseFirestore.getInstance();
+        try {
+            com.google.firebase.firestore.FirebaseFirestoreSettings settings =
+                    new com.google.firebase.firestore.FirebaseFirestoreSettings.Builder()
+                            .setPersistenceEnabled(true)
+                            .setCacheSizeBytes(100L * 1024 * 1024) // 100MB persistent cache
+                            .build();
+            firestore.setFirestoreSettings(settings);
+            Log.d(TAG, "Firestore offline persistence enabled (100MB cache).");
+        } catch (Exception e) {
+            Log.d(TAG, "Firestore cache settings initialized.");
+        }
 
         // Load saved wallet balance isolated by UID if user is logged in
         SharedPreferences prefs = activity.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
@@ -661,6 +682,13 @@ public class WebAppInterface implements SensorEventListener {
         });
     }
 
+    @JavascriptInterface
+    public void deleteUserAccountAndData() {
+        activity.runOnUiThread(() -> {
+            activity.deleteUserAccountAndData();
+        });
+    }
+
     public void saveUserProfileToFirestore() {
         FirebaseUser user = firebaseAuth.getCurrentUser();
         if (user == null)
@@ -1031,10 +1059,12 @@ public class WebAppInterface implements SensorEventListener {
 
         firestore.collection("transactions")
                 .whereEqualTo("userId", user.getUid())
+                .limit(50)
                 .get()
                 .addOnSuccessListener(txSnapshots -> {
                     firestore.collection("redemptions")
                             .whereEqualTo("userId", user.getUid())
+                            .limit(50)
                             .get()
                             .addOnSuccessListener(redemptionsSnapshots -> {
                                 List<com.google.firebase.firestore.DocumentSnapshot> allDocs = new ArrayList<>();
@@ -1049,6 +1079,11 @@ public class WebAppInterface implements SensorEventListener {
                                     if (t2 == null) return -1;
                                     return t2.compareTo(t1);
                                 });
+
+                                // Cap to latest 50 items to keep UI snappy and save reads
+                                if (allDocs.size() > 50) {
+                                    allDocs = allDocs.subList(0, 50);
+                                }
 
                                 org.json.JSONArray jsonArray = new org.json.JSONArray();
                                 for (com.google.firebase.firestore.DocumentSnapshot doc : allDocs) {
@@ -1154,6 +1189,7 @@ public class WebAppInterface implements SensorEventListener {
         }
 
         firestore.collection("redemptions")
+                .limit(100)
                 .get()
                 .addOnSuccessListener(queryDocumentSnapshots -> {
                     org.json.JSONArray jsonArray = new org.json.JSONArray();
@@ -1327,6 +1363,7 @@ public class WebAppInterface implements SensorEventListener {
 
         firestore.collection("walks")
                 .whereEqualTo("userId", user.getUid())
+                .limit(100)
                 .get()
                 .addOnSuccessListener(queryDocumentSnapshots -> {
                     org.json.JSONArray jsonArray = new org.json.JSONArray();
@@ -1877,6 +1914,182 @@ public class WebAppInterface implements SensorEventListener {
                 Log.e(TAG, "Failed to share app", e);
             }
         });
+    }
+
+    /**
+     * Triggers the native Android share sheet with custom text and title.
+     */
+    @JavascriptInterface
+    public void shareText(String text, String title) {
+        activity.runOnUiThread(() -> {
+            try {
+                Intent shareIntent = new Intent(Intent.ACTION_SEND);
+                shareIntent.setType("text/plain");
+                shareIntent.putExtra(Intent.EXTRA_SUBJECT, title != null && !title.isEmpty() ? title : "StepFlux Activity");
+                shareIntent.putExtra(Intent.EXTRA_TEXT, text);
+                activity.startActivity(Intent.createChooser(shareIntent, title != null && !title.isEmpty() ? title : "Share Activity via"));
+            } catch (Exception e) {
+                Log.e(TAG, "Failed to share text", e);
+            }
+        });
+    }
+
+    /**
+     * Attempts to share text directly to a specific package (e.g. WhatsApp, Telegram, Twitter),
+     * falling back to the standard share chooser if not installed.
+     */
+    @JavascriptInterface
+    public void shareToPackage(String packageName, String text) {
+        activity.runOnUiThread(() -> {
+            try {
+                Intent shareIntent = new Intent(Intent.ACTION_SEND);
+                shareIntent.setType("text/plain");
+                shareIntent.putExtra(Intent.EXTRA_TEXT, text);
+                if (packageName != null && !packageName.isEmpty()) {
+                    shareIntent.setPackage(packageName);
+                }
+                activity.startActivity(shareIntent);
+            } catch (Exception e) {
+                Log.w(TAG, "Target package not installed: " + packageName + ", falling back to chooser");
+                shareText(text, "Share StepFlux Milestone");
+            }
+        });
+    }
+
+    /**
+     * Downloads and saves an activity report file (HTML/CSV) to the public Downloads folder.
+     */
+    @JavascriptInterface
+    public void downloadReport(String content, String fileName, String mimeType) {
+        activity.runOnUiThread(() -> {
+            try {
+                final String fName = (fileName != null && !fileName.isEmpty()) ? fileName : ("StepFlux_Activity_Report_" + System.currentTimeMillis() + ".html");
+                final String mType = (mimeType != null && !mimeType.isEmpty()) ? mimeType : "text/html";
+                boolean saved = false;
+
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    ContentValues values = new ContentValues();
+                    values.put(MediaStore.Downloads.DISPLAY_NAME, fName);
+                    values.put(MediaStore.Downloads.MIME_TYPE, mType);
+                    values.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/StepFlux");
+
+                    Uri uri = activity.getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
+                    if (uri != null) {
+                        try (OutputStream os = activity.getContentResolver().openOutputStream(uri)) {
+                            if (os != null) {
+                                os.write(content.getBytes(StandardCharsets.UTF_8));
+                                os.flush();
+                                saved = true;
+                            }
+                        }
+                    }
+                } else {
+                    File downloadDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
+                    File appDir = new File(downloadDir, "StepFlux");
+                    if (!appDir.exists()) {
+                        appDir.mkdirs();
+                    }
+                    File file = new File(appDir, fName);
+                    try (FileOutputStream fos = new FileOutputStream(file)) {
+                        fos.write(content.getBytes(StandardCharsets.UTF_8));
+                        fos.flush();
+                        saved = true;
+                        MediaScannerConnection.scanFile(activity, new String[]{file.getAbsolutePath()}, new String[]{mType}, null);
+                    }
+                }
+
+                if (saved) {
+                    Toast.makeText(activity, "Activity report saved to Downloads/StepFlux! 📄", Toast.LENGTH_LONG).show();
+                } else {
+                    Toast.makeText(activity, "Failed to save activity report.", Toast.LENGTH_SHORT).show();
+                }
+            } catch (Exception e) {
+                Log.e(TAG, "Error saving report file", e);
+                Toast.makeText(activity, "Error saving report: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    /**
+     * Saves a base64 encoded PNG image (e.g. share card) directly into Android Gallery / Pictures.
+     */
+    @JavascriptInterface
+    public void saveImageToGallery(String base64Data, String fileName) {
+        activity.runOnUiThread(() -> {
+            try {
+                if (base64Data == null || base64Data.isEmpty()) {
+                    Toast.makeText(activity, "Invalid image data", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                String cleanBase64 = base64Data;
+                if (cleanBase64.contains(",")) {
+                    cleanBase64 = cleanBase64.substring(cleanBase64.indexOf(",") + 1);
+                }
+                byte[] decodedBytes = android.util.Base64.decode(cleanBase64, android.util.Base64.DEFAULT);
+
+                final String fName = (fileName != null && !fileName.isEmpty()) ? fileName : ("StepFlux_Milestone_" + System.currentTimeMillis() + ".png");
+                boolean saved = false;
+
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    ContentValues values = new ContentValues();
+                    values.put(MediaStore.Images.Media.DISPLAY_NAME, fName);
+                    values.put(MediaStore.Images.Media.MIME_TYPE, "image/png");
+                    values.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/StepFlux");
+
+                    Uri uri = activity.getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values);
+                    if (uri != null) {
+                        try (OutputStream os = activity.getContentResolver().openOutputStream(uri)) {
+                            if (os != null) {
+                                os.write(decodedBytes);
+                                os.flush();
+                                saved = true;
+                            }
+                        }
+                    }
+                } else {
+                    File picsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES);
+                    File appDir = new File(picsDir, "StepFlux");
+                    if (!appDir.exists()) {
+                        appDir.mkdirs();
+                    }
+                    File file = new File(appDir, fName);
+                    try (FileOutputStream fos = new FileOutputStream(file)) {
+                        fos.write(decodedBytes);
+                        fos.flush();
+                        saved = true;
+                        MediaScannerConnection.scanFile(activity, new String[]{file.getAbsolutePath()}, new String[]{"image/png"}, null);
+                    }
+                }
+
+                if (saved) {
+                    Toast.makeText(activity, "Activity Card saved to Gallery! 📸🎉", Toast.LENGTH_LONG).show();
+                } else {
+                    Toast.makeText(activity, "Failed to save image.", Toast.LENGTH_SHORT).show();
+                }
+            } catch (Exception e) {
+                Log.e(TAG, "Error saving image to gallery", e);
+                Toast.makeText(activity, "Error saving image: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    /**
+     * Persists real notifications in local SharedPreferences.
+     */
+    @JavascriptInterface
+    public void saveNotifications(String jsonStr) {
+        SharedPreferences prefs = activity.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        prefs.edit().putString("persisted_notifications_json", jsonStr).apply();
+    }
+
+    /**
+     * Retrieves persisted real notifications.
+     */
+    @JavascriptInterface
+    public String getSavedNotifications() {
+        SharedPreferences prefs = activity.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        return prefs.getString("persisted_notifications_json", "[]");
     }
 
     /**

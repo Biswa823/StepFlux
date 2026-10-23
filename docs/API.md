@@ -76,6 +76,21 @@ All web assets (`app/src/main/assets/*/code.html`) communicate with native Andro
 | `isDeviceSecure()` | None | `boolean` | Returns `true` if device is free of root/tampering. |
 | `saveThemeMode(mode)` | `String` | `void` | Persists user theme preference (`"dark"` / `"light"`). |
 | `getThemeMode()` | None | `String` | Retrieves saved theme mode. |
+| `setDailyReminder(hour, minute)` | `int, int` | `void` | Schedules exact AlarmManager daily reminder. |
+| `cancelDailyReminder()` | None | `void` | Cancels scheduled daily reminder alarm. |
+
+---
+
+### G. Reports, File Downloads & Social Sharing
+| Method | Arguments | Return Type | Description |
+| :--- | :--- | :--- | :--- |
+| `downloadReport(content, fileName, mimeType)` | `String, String, String` | `void` | Saves printable HTML/CSV activity report to `Downloads/StepFlux/` and scans into MediaStore. |
+| `saveImageToGallery(base64Data, fileName)` | `String, String` | `void` | Decodes Base64 PNG share card and saves directly into device Gallery (`Pictures/StepFlux`). |
+| `shareText(text, title)` | `String, String` | `void` | Opens native Android `Intent.ACTION_SEND` chooser for stats text. |
+| `shareToPackage(packageName, text)` | `String, String` | `void` | Shares stats directly to specified app package (`com.whatsapp`, `org.telegram.messenger`, etc.) with fallback chooser. |
+| `shareApp()` | None | `void` | Opens system share sheet with app invite text and Play Store link. |
+| `saveNotifications(jsonStr)` | `String` | `void` | Persists dynamic notification alerts in SharedPreferences. |
+| `getSavedNotifications()` | None | `String` (JSON) | Retrieves persisted notification alerts JSON array. |
 
 ---
 
