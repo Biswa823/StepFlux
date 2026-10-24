@@ -19,6 +19,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.security.SecureRandom;
 
 import android.content.ContentValues;
 import android.net.Uri;
@@ -1005,8 +1006,9 @@ public class WebAppInterface implements SensorEventListener {
         String resultVal = "";
         if ("coupon".equals(claimType)) {
             String nativeVoucherCode = getVoucherCodeInternal(rewardName);
-            String generatedPin = String.format("%06d", (int)(Math.random() * 1000000));
-            String generatedCardNo = "60012" + (10000000000L + (long)(Math.random() * 90000000000L));
+            SecureRandom secureRandom = new SecureRandom();
+            String generatedPin = String.format("%06d", secureRandom.nextInt(1000000));
+            String generatedCardNo = "60012" + (10000000000L + (Math.abs(secureRandom.nextLong()) % 90000000000L));
             
             claimData.put("status", "completed");
             claimData.put("giftCode", nativeVoucherCode);
@@ -1770,14 +1772,20 @@ public class WebAppInterface implements SensorEventListener {
             return true;
         }
 
-        // Check 4: Execute "su" command to see if root execution is active
-        try {
-            Process process = Runtime.getRuntime().exec("su");
-            process.destroy();
-            Log.w(TAG, "su command executed successfully. Device is rooted.");
-            return true;
-        } catch (Exception e) {
-            // Execution failed, likely not rooted
+        // Check 4: Execute "su" command using absolute paths to avoid PATH variable manipulation
+        String[] suLocations = {"/system/bin/su", "/system/xbin/su", "/sbin/su", "/system/sd/xbin/su"};
+        for (String suLoc : suLocations) {
+            File suFile = new File(suLoc);
+            if (suFile.exists()) {
+                try {
+                    Process process = Runtime.getRuntime().exec(new String[]{suLoc, "-c", "id"});
+                    process.destroy();
+                    Log.w(TAG, "su command executed successfully. Device is rooted: " + suLoc);
+                    return true;
+                } catch (Exception e) {
+                    // Execution failed, continue checking
+                }
+            }
         }
 
         return false;

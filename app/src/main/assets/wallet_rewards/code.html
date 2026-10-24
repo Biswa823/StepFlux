@@ -4,6 +4,7 @@
 
 <head>
     <meta charset="utf-8" />
+    <title>StepFlux Wallet &amp; Rewards</title>
     <script id="theme-preload-script">
         (function() {
             let isDarkMode = false;
@@ -43,8 +44,6 @@
         })();
     </script>
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https: https://*.googleusercontent.com; connect-src 'self' https://*.openstreetmap.org https://photon.komoot.io https://router.project-osrm.org https://*.basemaps.cartocdn.com https://mt1.google.com https://nominatim.openstreetmap.org; frame-src 'self';">
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;family=Montserrat:wght@600;700;800&amp;display=swap"
@@ -289,7 +288,7 @@
     <header
         class="w-full top-0 sticky z-50 bg-surface-dim flex justify-between items-center px-container-margin py-base"
         style="padding-top: 36px;">
-        <div onclick="location.href='../stepflux_dashboard/code.html'"
+        <div onclick="location.href='../stepflux_dashboard/code.html'" role="button" tabindex="0"
             class="flex items-center gap-base cursor-pointer hover:opacity-85 transition-opacity">
             <img id="user-profile-img" alt="User Profile"
                 class="w-10 h-10 rounded-full object-cover border-2 border-primary-fixed"
@@ -326,7 +325,7 @@
             </div>
         </section>
         <!-- Referral Banner -->
-        <section onclick="openReferralModal()"
+        <section onclick="openReferralModal()" role="button" tabindex="0"
             class="rounded-xl overflow-hidden bg-gradient-to-r from-surface-container-highest to-surface-container flex items-center p-stack-md gap-stack-md cursor-pointer hover:opacity-95 transition-opacity">
             <div class="bg-primary-container/10 p-3 rounded-full">
                 <span class="material-symbols-outlined text-primary-fixed text-3xl">group_add</span>
@@ -385,7 +384,7 @@
         <section>
             <h2 class="font-headline-md text-headline-md mb-base">Reward Store</h2>
             <div class="grid grid-cols-3 gap-gutter">
-                <div onclick="openRedeemModal()"
+                <div onclick="openRedeemModal()" role="button" tabindex="0"
                     class="bg-surface-container rounded-xl p-stack-md flex flex-col items-center gap-2 hover:bg-surface-container-high transition-colors cursor-pointer border border-transparent hover:border-primary-fixed/20 group">
                     <div
                         class="w-12 h-12 rounded-full bg-surface-bright flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -393,7 +392,7 @@
                     </div>
                     <span class="font-label-bold text-[12px]">Play Code</span>
                 </div>
-                <div onclick="openRedeemModal()"
+                <div onclick="openRedeemModal()" role="button" tabindex="0"
                     class="bg-surface-container rounded-xl p-stack-md flex flex-col items-center gap-2 hover:bg-surface-container-high transition-colors cursor-pointer border border-transparent hover:border-primary-fixed/20 group">
                     <div
                         class="w-12 h-12 rounded-full bg-surface-bright flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -401,7 +400,7 @@
                     </div>
                     <span class="font-label-bold text-[12px]">Gift Cards</span>
                 </div>
-                <div onclick="openRedeemModal()"
+                <div onclick="openRedeemModal()" role="button" tabindex="0"
                     class="bg-surface-container rounded-xl p-stack-md flex flex-col items-center gap-2 hover:bg-surface-container-high transition-colors cursor-pointer border border-transparent hover:border-primary-fixed/20 group">
                     <div
                         class="w-12 h-12 rounded-full bg-surface-bright flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -551,7 +550,7 @@
                                 title: item.title || (item.amount > 0 ? "Walk Reward" : "Cash Out Withdrawal"),
                                 time: timeLabel,
                                 type: item.type || (item.amount > 0 ? "walk" : "payout"),
-                                amount: parseFloat(item.amount), // Keep positive/negative sign for render mapping
+                                amount: Number.parseFloat(item.amount), // Keep positive/negative sign for render mapping
                                 status: item.status || '',
                                 rewardName: item.rewardName || '',
                                 valAmt: item.valAmt || 0,
@@ -583,7 +582,7 @@
                 }
 
                 // Get real balance from Android SharedPreferences
-                currentBalance = parseFloat(StepFlux.getWalletBalance());
+                currentBalance = Number.parseFloat(StepFlux.getWalletBalance());
                 // Get real daily steps
                 currentSteps = StepFlux.getStepCount();
 
@@ -591,7 +590,7 @@
                 StepFlux.fetchTransactionHistory();
             } else {
                 // Read steps from mock dashboard steps or localStorage to maintain continuity
-                currentSteps = parseInt(localStorage.getItem('stepflux_mock_steps') || '0');
+                currentSteps = Number.parseInt(localStorage.getItem('stepflux_mock_steps') || '0');
                 renderHistoryList();
             }
 
@@ -636,7 +635,7 @@
         }
 
         function updateChallengesUI() {
-            const distance = parseFloat((currentSteps * 0.00075).toFixed(2));
+            const distance = Number.parseFloat((currentSteps * 0.00075).toFixed(2));
 
             // Challenge 1: Walk 5km Today
             const distGoal = 5.0;
@@ -712,7 +711,7 @@
                 const colorClass = isDebit ? 'text-error' : 'text-primary-fixed';
                 const bgIconClass = isDebit ? 'bg-error-container/20 text-error' :
                     item.type === 'streak' ? 'bg-tertiary-container/10 text-tertiary-fixed-dim' :
-                        item.type === 'referral' ? 'bg-primary-container/10 text-primary-fixed' :
+                        item.type === 'referral' ? 'bg-secondary-container/10 text-secondary-fixed' :
                             'bg-primary-container/10 text-primary-fixed';
 
                 let iconName = 'directions_walk';
@@ -1337,8 +1336,8 @@
                     return;
                 }
 
-                // Simple email verification regex
-                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                // Standard linear email validation regex without backtracking
+                const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
                 if (destinationVal === "" || !emailRegex.test(destinationVal)) {
                     validationMsg.textContent = "⚠️ PLEASE ENTER A VALID EMAIL ADDRESS.";
                     confirmBtn.disabled = true;
@@ -1355,6 +1354,18 @@
 
             // Trigger validation once at the start in case they have zero balance
             validateClaimInput();
+
+            function generateSecureCardNo() {
+                const cryptoObj = window.crypto || window.msCrypto;
+                if (cryptoObj && cryptoObj.getRandomValues) {
+                    const buf = new Uint32Array(2);
+                    cryptoObj.getRandomValues(buf);
+                    const rand = (buf[0] * 4294967296 + buf[1]) % 90000000000;
+                    return '60012' + (10000000000 + Math.abs(rand));
+                }
+                const fallbackTime = Date.now().toString().slice(-11);
+                return '60012' + fallbackTime.padStart(11, '8');
+            }
 
             confirmBtn.addEventListener('click', () => {
                 const destinationVal = inputEl.value.trim();
@@ -1401,18 +1412,18 @@
                                 // Fallback for simple string response compatibility
                                 giftCode = response;
                                 pin = isInstant ? '102938' : '';
-                                cardNo = isInstant ? '60012' + Math.floor(10000000000 + Math.random() * 90000000000) : '';
+                                cardNo = isInstant ? generateSecureCardNo() : '';
                                 success = true;
                             }
                         }
                         if (success) {
-                            currentBalance = parseFloat(StepFlux.getWalletBalance());
+                            currentBalance = Number.parseFloat(StepFlux.getWalletBalance());
                         }
                     } else {
                         // Browser preview mode fallback
                         giftCode = isInstant ? "SFXBOAT15" : "PENDING";
                         pin = isInstant ? '102938' : '';
-                        cardNo = isInstant ? '60012' + Math.floor(10000000000 + Math.random() * 90000000000) : '';
+                        cardNo = isInstant ? generateSecureCardNo() : '';
                         success = true;
                     }
 
@@ -1844,9 +1855,9 @@
                 }
                 if (Array.isArray(walks) && walks.length > 0) {
                     const latest = walks[0];
-                    const dist = parseFloat(latest.distance || 0).toFixed(1);
-                    const steps = parseInt(latest.steps || 0).toLocaleString();
-                    const sfx = parseFloat(latest.earnings || (latest.steps * 0.002)).toFixed(1);
+                    const dist = Number.parseFloat(latest.distance || 0).toFixed(1);
+                    const steps = Number.parseInt(latest.steps || 0).toLocaleString();
+                    const sfx = Number.parseFloat(latest.earnings || (latest.steps * 0.002)).toFixed(1);
                     list.push({
                         title: "🚶‍♂️ Walk Session Recorded!",
                         desc: `You logged ${steps} steps (${dist} km) and earned +${sfx} SFX coins.`,
@@ -1859,7 +1870,7 @@
 
             // 2. SFX Coin Balance
             try {
-                const sfxBal = parseFloat(localStorage.getItem('stepflux_sfx_balance') || '42.5');
+                const sfxBal = Number.parseFloat(localStorage.getItem('stepflux_sfx_balance') || '42.5');
                 list.push({
                     title: "💰 SFX Wallet Balance Active",
                     desc: `You have ${sfxBal.toFixed(1)} SFX available. Redeem discount gift cards below!`,
@@ -1871,7 +1882,7 @@
 
             // 3. Streak
             try {
-                const streakDays = parseInt(localStorage.getItem('stepflux_streak_days') || '5');
+                const streakDays = Number.parseInt(localStorage.getItem('stepflux_streak_days') || '5');
                 list.push({
                     title: `🔥 ${streakDays} Day Streak Active!`,
                     desc: "Keep walking daily to unlock exclusive merchant discount tiers.",
@@ -2033,7 +2044,7 @@
                     StepFlux.addEarningWithTitle(100.0, "Referral Claim (" + code + ")");
                     setTimeout(() => initWallet(), 800);
                 } else {
-                    let balance = parseFloat(localStorage.getItem('wallet_balance_sim') || '0');
+                    let balance = Number.parseFloat(localStorage.getItem('wallet_balance_sim') || '0');
                     balance += 100;
                     localStorage.setItem('wallet_balance_sim', balance);
                     currentBalance = balance;

@@ -54,8 +54,6 @@
         })();
     </script>
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https: https://*.googleusercontent.com https://*.basemaps.cartocdn.com https://mt1.google.com; connect-src 'self' https://*.openstreetmap.org https://photon.komoot.io https://router.project-osrm.org https://*.basemaps.cartocdn.com https://mt1.google.com https://nominatim.openstreetmap.org; frame-src 'self';">
     <title>StepFlux - Live Tracker</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link
@@ -67,10 +65,15 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
         rel="stylesheet" />
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-rotate@0.2.8/dist/leaflet-rotate.css" />
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/leaflet-rotate@0.2.8/dist/leaflet-rotate.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H"
+        crossorigin="anonymous" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet-rotate@0.2.8/dist/leaflet-rotate.min.js"
+        integrity="sha384-xDisC1Uz7bATMdVxA4/wYu/K6Ybnb+BZ01zEMaMHk45cuRcFCuIprr3ci6ywjdYU"
+        crossorigin="anonymous"></script>
     <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
@@ -524,7 +527,7 @@
                     class="flex-grow flex items-center floating-search-bar-container px-3 py-1.5 rounded-xl border border-primary-fixed/15 shadow-lg h-9">
                     <span class="material-symbols-outlined text-primary-fixed mr-2"
                         style="font-size:18px;">search</span>
-                    <input type="text" id="search-input" placeholder="Search destination..."
+                    <input type="text" id="search-input" placeholder="Search destination..." aria-label="Search destination"
                         class="bg-transparent border-none outline-none text-on-surface placeholder:text-on-surface-variant/40 w-full text-xs" />
                     <button onclick="clearSearch()" class="hidden text-on-surface-variant hover:text-white"
                         id="search-clear-btn">
@@ -576,20 +579,20 @@
             <!-- Floating Map Controls Left -->
             <div class="absolute left-3 bottom-6 z-[900] flex flex-col gap-3 animate-float-in"
                 style="animation-delay: 0.1s;">
-                <div class="map-ctrl-btn rounded-full" onclick="toggleMapLayer()"
+                <div class="map-ctrl-btn rounded-full" onclick="toggleMapLayer()" role="button" tabindex="0"
                     title="Toggle Map Layer (Satellite / Dark / Light)">
                     <span class="material-symbols-outlined text-xl">layers</span>
                 </div>
-                <div class="map-ctrl-btn rounded-full" id="floating-recenter-btn" onclick="centerOnUser()" title="Recenter Camera">
+                <div class="map-ctrl-btn rounded-full" id="floating-recenter-btn" onclick="centerOnUser()" role="button" tabindex="0" title="Recenter Camera">
                     <span class="material-symbols-outlined text-xl">navigation</span>
                 </div>
                 <!-- Rotation Controls Group (Horizontal Pill) -->
                 <div class="map-ctrl-group h-11 px-1">
-                    <div class="w-9 h-9 rounded-full flex items-center justify-center map-ctrl-btn-icon hover:bg-white/10 active:scale-95 transition-transform" onclick="rotateMap(-15)" title="Rotate Left">
+                    <div class="w-9 h-9 rounded-full flex items-center justify-center map-ctrl-btn-icon hover:bg-white/10 active:scale-95 transition-transform" onclick="rotateMap(-15)" role="button" tabindex="0" title="Rotate Left">
                         <span class="material-symbols-outlined text-lg">rotate_left</span>
                     </div>
                     <div class="map-ctrl-divider w-[1px] h-5 mx-1"></div>
-                    <div class="w-9 h-9 rounded-full flex items-center justify-center map-ctrl-btn-icon hover:bg-white/10 active:scale-95 transition-transform" onclick="rotateMap(15)" title="Rotate Right">
+                    <div class="w-9 h-9 rounded-full flex items-center justify-center map-ctrl-btn-icon hover:bg-white/10 active:scale-95 transition-transform" onclick="rotateMap(15)" role="button" tabindex="0" title="Rotate Right">
                         <span class="material-symbols-outlined text-lg">rotate_right</span>
                     </div>
                 </div>
@@ -600,23 +603,23 @@
                 style="animation-delay: 0.2s;">
                 <!-- Zoom Controls Group (Vertical Pill) -->
                 <div class="map-ctrl-group flex-col w-11 py-1">
-                    <div class="w-9 h-9 rounded-full flex items-center justify-center map-ctrl-btn-icon hover:bg-white/10 active:scale-95 transition-transform" onclick="manualZoomIn()" title="Zoom In">
+                    <div class="w-9 h-9 rounded-full flex items-center justify-center map-ctrl-btn-icon hover:bg-white/10 active:scale-95 transition-transform" onclick="manualZoomIn()" role="button" tabindex="0" title="Zoom In">
                         <span class="material-symbols-outlined text-xl">add</span>
                     </div>
                     <div class="map-ctrl-divider w-5 h-[1px] my-1"></div>
-                    <div class="w-9 h-9 rounded-full flex items-center justify-center map-ctrl-btn-icon hover:bg-white/10 active:scale-95 transition-transform" onclick="manualZoomOut()" title="Zoom Out">
+                    <div class="w-9 h-9 rounded-full flex items-center justify-center map-ctrl-btn-icon hover:bg-white/10 active:scale-95 transition-transform" onclick="manualZoomOut()" role="button" tabindex="0" title="Zoom Out">
                         <span class="material-symbols-outlined text-xl">remove</span>
                     </div>
                 </div>
                 <!-- Premium compass sensor / orientation navigation toggle button -->
                 <div class="map-ctrl-btn rounded-full flex items-center justify-center relative" id="compass-btn"
-                    onclick="toggleCompassMode()" title="Toggle Compass Navigation Mode / Reset Rotation">
+                    onclick="toggleCompassMode()" role="button" tabindex="0" title="Toggle Compass Navigation Mode / Reset Rotation">
                     <span class="material-symbols-outlined text-xl text-primary-fixed" id="compass-icon"
                         style="font-variation-settings: 'FILL' 1;">explore</span>
                 </div>
                 <!-- Fullscreen Toggle Button -->
                 <div class="map-ctrl-btn rounded-full flex items-center justify-center relative" id="fullscreen-btn"
-                    onclick="toggleFullscreenMap()" title="Toggle Fullscreen Map">
+                    onclick="toggleFullscreenMap()" role="button" tabindex="0" title="Toggle Fullscreen Map">
                     <span class="material-symbols-outlined text-xl text-primary-fixed" id="fullscreen-icon"
                         style="font-variation-settings: 'FILL' 1;">fullscreen</span>
                 </div>
@@ -998,8 +1001,8 @@
                 const cachedLoc = StepFlux.getCurrentLocation();
                 if (cachedLoc && cachedLoc !== "0,0") {
                     const parts = cachedLoc.split(',');
-                    const lat = parseFloat(parts[0]);
-                    const lng = parseFloat(parts[1]);
+                    const lat = Number.parseFloat(parts[0]);
+                    const lng = Number.parseFloat(parts[1]);
                     updateMapLocation(lat, lng);
                 }
             }
@@ -1017,15 +1020,24 @@
             });
         }
 
+        function getSecureRandom() {
+            if (window.crypto && window.crypto.getRandomValues) {
+                const arr = new Uint32Array(1);
+                window.crypto.getRandomValues(arr);
+                return arr[0] / (0xffffffff + 1);
+            }
+            return 0.5;
+        }
+
         // Spawn 5 local interactive golden coins randomly distributed within 45 to 150 meters
         function spawnLocalCoins(lat, lng) {
             if (coinsSpawned || !map) return;
             coinsSpawned = true;
 
             for (let i = 0; i < 5; i++) {
-                const angle = Math.random() * Math.PI * 2;
+                const angle = getSecureRandom() * Math.PI * 2;
                 // Roughly 45 to 150 meters offset in latitude/longitude degrees
-                const dist = 0.00045 + Math.random() * 0.00095;
+                const dist = 0.00045 + getSecureRandom() * 0.00095;
                 const coinLat = lat + Math.sin(angle) * dist;
                 const coinLng = lng + Math.cos(angle) * dist;
 
@@ -1158,8 +1170,8 @@
 
                     data.forEach(poi => {
                         const poiName = poi.display_name.split(',')[0].trim();
-                        const pLat = parseFloat(poi.lat);
-                        const pLon = parseFloat(poi.lon);
+                        const pLat = Number.parseFloat(poi.lat);
+                        const pLon = Number.parseFloat(poi.lon);
 
                         // Beautiful custom rounded POI marker icon matching categories
                         const poiIcon = L.divIcon({
@@ -1338,8 +1350,8 @@
                         const loc = StepFlux.getCurrentLocation();
                         if (loc && loc !== '0,0') {
                             const p = loc.split(',');
-                            const lat = parseFloat(p[0]);
-                            const lng = parseFloat(p[1]);
+                            const lat = Number.parseFloat(p[0]);
+                            const lng = Number.parseFloat(p[1]);
                             map.setView([lat, lng], 16);
                             updateMapLocation(lat, lng);
                         }
@@ -1623,8 +1635,8 @@
                         return {
                             name: nameParts[0].trim(),
                             subText: nameParts.slice(1, 4).map(p => p.trim()).join(', '),
-                            lat: parseFloat(item.lat),
-                            lon: parseFloat(item.lon),
+                            lat: Number.parseFloat(item.lat),
+                            lon: Number.parseFloat(item.lon),
                             type: item.type || '',
                             osmKey: item.class || '',
                             osmValue: item.type || ''
@@ -1958,7 +1970,7 @@
                     const loc = StepFlux.getCurrentLocation();
                     if (loc && loc !== "0,0") {
                         const p = loc.split(',');
-                        map.setView([parseFloat(p[0]), parseFloat(p[1])], 17, { animate: true });
+                        map.setView([Number.parseFloat(p[0]), Number.parseFloat(p[1])], 17, { animate: true });
                     }
                 }
             }

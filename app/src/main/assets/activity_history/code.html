@@ -2,6 +2,7 @@
 
 <html class="light" lang="en"><head>
 <meta charset="utf-8"/>
+<title>StepFlux - Activity History</title>
     <script id="theme-preload-script">
         (function() {
             let isDarkMode = false;
@@ -170,7 +171,7 @@
 <body class="min-h-screen pb-32">
 <!-- Top App Bar -->
 <header class="w-full top-0 sticky bg-surface-dim z-40 flex justify-between items-center px-container-margin py-base" style="padding-top: 36px;">
-<div onclick="location.href='../stepflux_dashboard/code.html'" class="flex items-center gap-3 cursor-pointer hover:opacity-85 transition-opacity">
+<div onclick="location.href='../stepflux_dashboard/code.html'" role="button" tabindex="0" class="flex items-center gap-3 cursor-pointer hover:opacity-85 transition-opacity">
 <div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-highest border border-outline-variant">
 <img alt="Profile" data-alt="A professional close-up portrait of a fit individual with a determined expression, set against a dark urban gym background. The lighting is dramatic and cinematic, with cool blue and sharp lime-green highlights reflecting the StepFlux brand colors. The high-contrast aesthetic emphasizes health, reliability, and modern athletic performance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANvJV9t1_MovVckHWuggWTdvtSN8I-vwPUqDra5jmm10vPOA9YS8zbMknrZuIgl6G-R2RjfUYWb9jJpxPNrLceG626keRY7Y55oD2bLs1YTEpUkmOiARRQ-_8pxBRVNL_F1WD38R66-5awHTA_ojUOB-JdPg8YAZx7sBiCq1lJNGTd89enKGe1IGKmFZi4nwW2SJ5PFpmP3FQlRSCAbQBbpCD8URxU-KiQItzJQXlQw9B5PBYkm-jbiKeFFdKdxffDxNcokB6xT8E"/>
 </div>
@@ -421,8 +422,8 @@
             let totalDist = 0;
             let totalCals = 0;
             filteredWalks.forEach(w => {
-                totalDist += parseFloat(w.distance || 0);
-                totalCals += parseFloat(w.calories || 0);
+                totalDist += Number.parseFloat(w.distance || 0);
+                totalCals += Number.parseFloat(w.calories || 0);
             });
 
             document.getElementById('total-distance').innerHTML = `${totalDist.toFixed(1)}<small class="text-body-md font-normal ml-1">km</small>`;
@@ -457,7 +458,7 @@
                 allWalks.forEach(w => {
                     const wDate = new Date(w.timestamp);
                     if (wDate.toDateString() === checkDate.toDateString()) {
-                        daySteps += parseInt(w.steps || 0);
+                        daySteps += Number.parseInt(w.steps || 0);
                     }
                 });
 
@@ -512,7 +513,7 @@
                                     <p class="font-label-bold text-on-surface leading-none">${title}</p>
                                     <p class="text-[12px] text-on-surface-variant">${formattedDate} • ${formattedTime}</p>
                                 </div>
-                                <span class="font-stat-value text-body-md text-primary-fixed">${parseFloat(w.distance || 0).toFixed(1)} km</span>
+                                <span class="font-stat-value text-body-md text-primary-fixed">${Number.parseFloat(w.distance || 0).toFixed(1)} km</span>
                             </div>
                             <div class="flex items-center gap-4">
                                 <div class="flex items-center gap-1 text-on-surface-variant">
@@ -583,10 +584,10 @@
 
             let totalSteps = 0, totalDist = 0, totalCals = 0, totalSFX = 0;
             walks.forEach(w => {
-                totalSteps += parseInt(w.steps || 0);
-                totalDist += parseFloat(w.distance || 0);
-                totalCals += parseFloat(w.calories || 0);
-                totalSFX += parseFloat(w.earnings || (w.steps * 0.002));
+                totalSteps += Number.parseInt(w.steps || 0);
+                totalDist += Number.parseFloat(w.distance || 0);
+                totalCals += Number.parseFloat(w.calories || 0);
+                totalSFX += Number.parseFloat(w.earnings || (w.steps * 0.002));
             });
 
             const reportDate = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
@@ -595,10 +596,10 @@
                 const dStr = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
                 const tStr = d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
                 const dur = w.duration || '0m';
-                const dist = parseFloat(w.distance || 0).toFixed(2);
-                const steps = parseInt(w.steps || 0).toLocaleString();
+                const dist = Number.parseFloat(w.distance || 0).toFixed(2);
+                const steps = Number.parseInt(w.steps || 0).toLocaleString();
                 const cals = Math.round(w.calories || 0);
-                const sfx = parseFloat(w.earnings || (w.steps * 0.002)).toFixed(1);
+                const sfx = Number.parseFloat(w.earnings || (w.steps * 0.002)).toFixed(1);
                 return `
                     <tr>
                         <td>#${idx + 1}</td>
@@ -719,9 +720,9 @@
             let totalDist = 0;
             let totalCals = 0;
             filteredWalks.forEach(w => {
-                totalSteps += parseInt(w.steps || 0);
-                totalDist += parseFloat(w.distance || 0);
-                totalCals += parseFloat(w.calories || 0);
+                totalSteps += Number.parseInt(w.steps || 0);
+                totalDist += Number.parseFloat(w.distance || 0);
+                totalCals += Number.parseFloat(w.calories || 0);
             });
 
             if (filteredWalks.length === 0) {
@@ -1056,9 +1057,9 @@
             // Real Walk Session
             if (allWalks && allWalks.length > 0) {
                 const latest = allWalks[0];
-                const dist = parseFloat(latest.distance || 0).toFixed(1);
-                const steps = parseInt(latest.steps || 0).toLocaleString();
-                const sfx = parseFloat(latest.earnings || (latest.steps * 0.002)).toFixed(1);
+                const dist = Number.parseFloat(latest.distance || 0).toFixed(1);
+                const steps = Number.parseInt(latest.steps || 0).toLocaleString();
+                const sfx = Number.parseFloat(latest.earnings || (latest.steps * 0.002)).toFixed(1);
                 list.push({
                     title: "🚶‍♂️ Walk Session Saved",
                     desc: `Recorded ${steps} steps (${dist} km) • +${sfx} SFX credited to wallet.`,
@@ -1079,7 +1080,7 @@
             });
 
             // SFX Wallet Balance
-            const bal = parseFloat(localStorage.getItem('stepflux_sfx_balance') || '42.5');
+            const bal = Number.parseFloat(localStorage.getItem('stepflux_sfx_balance') || '42.5');
             list.push({
                 title: "💰 SFX Wallet Balance",
                 desc: `You have ${bal.toFixed(1)} SFX available. Visit Rewards to claim vouchers.`,

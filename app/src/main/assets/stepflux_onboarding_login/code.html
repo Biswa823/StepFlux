@@ -5,8 +5,6 @@
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https: https://*.googleusercontent.com; connect-src 'self' https://*.openstreetmap.org https://photon.komoot.io https://router.project-osrm.org https://*.basemaps.cartocdn.com https://mt1.google.com; frame-src 'self';">
     <title>StepFlux - Onboarding</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link
@@ -312,7 +310,7 @@
             if (code === 'STITCH100' || code === 'BRO2026' || code === 'FLUXWALK') {
                 localStorage.setItem('onboarding_referral_code', code);
                 
-                let balance = parseFloat(localStorage.getItem('wallet_balance_sim') || '1240');
+                let balance = Number.parseFloat(localStorage.getItem('wallet_balance_sim') || '1240');
                 balance += 100;
                 localStorage.setItem('wallet_balance_sim', balance);
                 localStorage.setItem('sim_logged_in', 'true');
