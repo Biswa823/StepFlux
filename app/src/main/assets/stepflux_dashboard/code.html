@@ -122,13 +122,9 @@
         .sf-hero-stage { position: relative; height: 48cqw; margin-top: -1.3cqw; z-index: 2; }
         .sf-hero-scene {
             position: absolute; z-index: 1; right: 0; top: -9.35cqw; width: 35.25cqw; height: 57cqw;
-            object-fit: cover; object-position: center; pointer-events: auto; user-select: none; cursor: pointer;
+            object-fit: cover; object-position: center; pointer-events: none; user-select: none;
             -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.9) 5%, #000 13%);
             mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.9) 5%, #000 13%);
-            transition: filter .35s ease;
-        }
-        .sf-hero-scene.is-walking {
-            filter: drop-shadow(0 .8cqw 2cqw rgba(72,201,11,.32));
         }
         .sf-progress-ring { position: absolute; z-index: 3; left: 21.3cqw; top: .15cqw; width: 44.2cqw; height: 44.2cqw; filter: drop-shadow(0 1.2cqw 1.5cqw rgba(95,203,25,.10)); }
         .sf-ring-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -353,7 +349,7 @@
 
         <!-- HERO: PROGRESS RING + CHARACTER -->
         <section class="sf-hero-stage" aria-label="Step count">
-            <img class="sf-hero-scene" id="heroCharacter" src="hero-scene.png" alt="A walker in a green hoodie walking in a park" draggable="false" onclick="setWalkingState(true)">
+            <img class="sf-hero-scene" src="hero-scene.png" alt="A walker in a green hoodie walking in a park" draggable="false">
             <div class="sf-progress-ring" role="img" aria-label="Step progress ring">
                 <svg class="sf-ring-svg" viewBox="0 0 400 400" aria-hidden="true">
                     <defs>
@@ -571,35 +567,9 @@
             { steps: 10000, title: '10K Steps!', emoji: '🏆', reward: '+100 SFX Bonus' }
         ];
 
-        // ==================== CHARACTER WALKING ANIMATION ====================
-        let walkMotionTimeout = null;
-        const walkAssetPreload = new Image();
-        walkAssetPreload.src = 'hero-walk.webp';
-
-        function setWalkingState(walking) {
-            const charImg = document.getElementById('heroCharacter');
-            if (!charImg) return;
-            if (walking) {
-                if (!charImg.src.includes('hero-walk.webp')) {
-                    charImg.src = 'hero-walk.webp';
-                    charImg.classList.add('is-walking');
-                }
-                clearTimeout(walkMotionTimeout);
-                walkMotionTimeout = setTimeout(() => {
-                    setWalkingState(false);
-                }, 4500);
-            } else {
-                if (!charImg.src.includes('hero-scene.png')) {
-                    charImg.src = 'hero-scene.png';
-                    charImg.classList.remove('is-walking');
-                }
-            }
-        }
-
         // ==================== AD TRIGGERS FOR DASHBOARD ACTIONS ====================
 
         function startTrackingWithAd() {
-            setWalkingState(true);
             if (window.StepFlux) {
                 window._pendingNavAfterAd = '../live_walking_tracker/code.html';
                 try {
@@ -632,9 +602,6 @@
         function updateStepUI(steps) {
             const previousSteps = currentSteps;
             currentSteps = steps;
-            if (previousSteps > 0 && currentSteps > previousSteps) {
-                setWalkingState(true);
-            }
             if (stepDisplay) {
                 stepDisplay.textContent = currentSteps.toLocaleString();
             }
