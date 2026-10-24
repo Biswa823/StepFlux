@@ -996,23 +996,23 @@
                 return [];
             }
 
-            const list = [];
-            // 1. Walk Session
+            const dashboardFeed = [];
+            // 1. Dashboard: Walk session summary card
             try {
-                let walks = window.allWalks;
-                if (!walks || walks.length === 0) {
-                    const localWalks = localStorage.getItem('stepflux_walk_sessions');
-                    if (localWalks) walks = JSON.parse(localWalks);
+                let sessionWalks = window.allWalks;
+                if (!sessionWalks || sessionWalks.length === 0) {
+                    const storedWalks = localStorage.getItem('stepflux_walk_sessions');
+                    if (storedWalks) sessionWalks = JSON.parse(storedWalks);
                 }
-                if (Array.isArray(walks) && walks.length > 0) {
-                    const latest = walks[0];
-                    const dist = Number.parseFloat(latest.distance || 0).toFixed(1);
-                    const steps = Number.parseInt(latest.steps || 0).toLocaleString();
-                    const sfx = Number.parseFloat(latest.earnings || (latest.steps * 0.002)).toFixed(1);
-                    list.push({
+                if (Array.isArray(sessionWalks) && sessionWalks.length > 0) {
+                    const latestSession = sessionWalks[0];
+                    const kmString = Number.parseFloat(latestSession.distance || 0).toFixed(1);
+                    const stepCountString = Number.parseInt(latestSession.steps || 0).toLocaleString();
+                    const sfxEarnedString = Number.parseFloat(latestSession.earnings || (latestSession.steps * 0.002)).toFixed(1);
+                    dashboardFeed.push({
                         title: "🚶‍♂️ Walk Session Recorded!",
-                        desc: `You logged ${steps} steps (${dist} km) and earned +${sfx} SFX coins.`,
-                        time: formatNotifTime(latest.timestamp || (Date.now() - 3600000)),
+                        desc: `You logged ${stepCountString} steps (${kmString} km) and earned +${sfxEarnedString} SFX coins.`,
+                        time: formatNotifTime(latestSession.timestamp || (Date.now() - 3600000)),
                         icon: "directions_walk",
                         color: "#caf300"
                     });
@@ -1024,7 +1024,7 @@
                 const todaySteps = Number.parseInt(localStorage.getItem('today_accumulated_steps') || '3420');
                 const dailyGoal = Number.parseInt(localStorage.getItem('stepflux_daily_goal') || '6000');
                 const pct = Math.min(100, Math.round((todaySteps / dailyGoal) * 100));
-                list.push({
+                dashboardFeed.push({
                     title: `🎯 Daily Goal: ${pct}% Reached`,
                     desc: `${todaySteps.toLocaleString()} of ${dailyGoal.toLocaleString()} steps tracked today. Keep moving!`,
                     time: "Updated today",
@@ -1035,9 +1035,9 @@
 
             // 3. Streak
             try {
-                const streakDays = Number.parseInt(localStorage.getItem('stepflux_streak_days') || '5');
-                list.push({
-                    title: `🔥 ${streakDays} Day Streak Active!`,
+                const currentStreak = Number.parseInt(localStorage.getItem('stepflux_streak_days') || '5');
+                dashboardFeed.push({
+                    title: `🔥 ${currentStreak} Day Streak Active!`,
                     desc: "Walk today to keep your streak alive and unlock bonus rewards.",
                     time: "Active today",
                     icon: "local_fire_department",
@@ -1047,10 +1047,10 @@
 
             // 4. SFX Balance
             try {
-                const sfxBal = Number.parseFloat(localStorage.getItem('stepflux_sfx_balance') || '42.5');
-                list.push({
+                const availableSFX = Number.parseFloat(localStorage.getItem('stepflux_sfx_balance') || '42.5');
+                dashboardFeed.push({
                     title: "💰 SFX Coin Balance",
-                    desc: `You have ${sfxBal.toFixed(1)} SFX available. Redeem discount gift cards in Rewards!`,
+                    desc: `You have ${availableSFX.toFixed(1)} SFX available. Redeem discount gift cards in Rewards!`,
                     time: "Today",
                     icon: "monetization_on",
                     color: "#caf300"
@@ -1058,7 +1058,7 @@
             } catch (e) {}
 
             // 5. Welcome
-            list.push({
+            dashboardFeed.push({
                 title: "🎉 Welcome to StepFlux!",
                 desc: "Walk outdoors with GPS, count steps, and cash out premium coupons & vouchers.",
                 time: "StepFlux",
@@ -1066,7 +1066,7 @@
                 color: "#f5bf00"
             });
 
-            return list;
+            return dashboardFeed;
         }
 
         function formatNotifTime(ts) {

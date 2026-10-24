@@ -1845,46 +1845,42 @@
                 return [];
             }
 
-            const list = [];
-            // 1. Walk Session
+            const rewardAlerts = [];
+            // 1. Wallet: Activity session earnings notification
             try {
-                let walks = window.allWalks;
-                if (!walks || walks.length === 0) {
-                    const localWalks = localStorage.getItem('stepflux_walk_sessions');
-                    if (localWalks) walks = JSON.parse(localWalks);
-                }
-                if (Array.isArray(walks) && walks.length > 0) {
-                    const latest = walks[0];
-                    const dist = Number.parseFloat(latest.distance || 0).toFixed(1);
-                    const steps = Number.parseInt(latest.steps || 0).toLocaleString();
-                    const sfx = Number.parseFloat(latest.earnings || (latest.steps * 0.002)).toFixed(1);
-                    list.push({
+                const sessionLogs = window.allWalks || JSON.parse(localStorage.getItem('stepflux_walk_sessions') || '[]');
+                if (sessionLogs && sessionLogs.length > 0) {
+                    const mostRecent = sessionLogs[0];
+                    const walkStepStr = Number.parseInt(mostRecent.steps || 0).toLocaleString();
+                    const walkKmStr = Number.parseFloat(mostRecent.distance || 0).toFixed(1);
+                    const walkSfxStr = Number.parseFloat(mostRecent.earnings || (mostRecent.steps * 0.002)).toFixed(1);
+                    rewardAlerts.push({
                         title: "🚶‍♂️ Walk Session Recorded!",
-                        desc: `You logged ${steps} steps (${dist} km) and earned +${sfx} SFX coins.`,
-                        time: formatNotifTime(latest.timestamp || (Date.now() - 3600000)),
+                        desc: `You logged ${walkStepStr} steps (${walkKmStr} km) and earned +${walkSfxStr} SFX coins.`,
+                        time: formatNotifTime(mostRecent.timestamp || (Date.now() - 3600000)),
                         icon: "directions_walk",
                         color: "text-primary-fixed"
                     });
                 }
             } catch (e) {}
 
-            // 2. SFX Coin Balance
+            // 2. Wallet: Available SFX balance notice
             try {
-                const sfxBal = Number.parseFloat(localStorage.getItem('stepflux_sfx_balance') || '42.5');
-                list.push({
+                const walletSfxAmt = Number.parseFloat(localStorage.getItem('stepflux_sfx_balance') || '42.5');
+                rewardAlerts.push({
                     title: "💰 SFX Wallet Balance Active",
-                    desc: `You have ${sfxBal.toFixed(1)} SFX available. Redeem discount gift cards below!`,
+                    desc: `You have ${walletSfxAmt.toFixed(1)} SFX available. Redeem discount gift cards below!`,
                     time: "Today",
                     icon: "monetization_on",
                     color: "text-primary-fixed"
                 });
             } catch (e) {}
 
-            // 3. Streak
+            // 3. Wallet: Discount tier streak status
             try {
-                const streakDays = Number.parseInt(localStorage.getItem('stepflux_streak_days') || '5');
-                list.push({
-                    title: `🔥 ${streakDays} Day Streak Active!`,
+                const streakDaysCount = Number.parseInt(localStorage.getItem('stepflux_streak_days') || '5');
+                rewardAlerts.push({
+                    title: `🔥 ${streakDaysCount} Day Streak Active!`,
                     desc: "Keep walking daily to unlock exclusive merchant discount tiers.",
                     time: "Active today",
                     icon: "local_fire_department",
@@ -1892,8 +1888,8 @@
                 });
             } catch (e) {}
 
-            // 4. Welcome
-            list.push({
+            // 4. Wallet: Welcome
+            rewardAlerts.push({
                 title: "🎉 Welcome to StepFlux Rewards!",
                 desc: "Every step gets you closer to Amazon, Flipkart, and Play Store gift cards.",
                 time: "StepFlux",
@@ -1901,7 +1897,7 @@
                 color: "text-primary-fixed"
             });
 
-            return list;
+            return rewardAlerts;
         }
 
         function formatNotifTime(ts) {

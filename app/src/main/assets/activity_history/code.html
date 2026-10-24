@@ -1053,26 +1053,26 @@
                 return [];
             }
 
-            const list = [];
+            const historyAlerts = [];
             // Real Walk Session
             if (allWalks && allWalks.length > 0) {
-                const latest = allWalks[0];
-                const dist = Number.parseFloat(latest.distance || 0).toFixed(1);
-                const steps = Number.parseInt(latest.steps || 0).toLocaleString();
-                const sfx = Number.parseFloat(latest.earnings || (latest.steps * 0.002)).toFixed(1);
-                list.push({
+                const latestWalk = allWalks[0];
+                const histDistance = Number.parseFloat(latestWalk.distance || 0).toFixed(1);
+                const histSteps = Number.parseInt(latestWalk.steps || 0).toLocaleString();
+                const histCoins = Number.parseFloat(latestWalk.earnings || (latestWalk.steps * 0.002)).toFixed(1);
+                historyAlerts.push({
                     title: "🚶‍♂️ Walk Session Saved",
-                    desc: `Recorded ${steps} steps (${dist} km) • +${sfx} SFX credited to wallet.`,
-                    time: formatNotifTime(latest.timestamp || (Date.now() - 3600000)),
+                    desc: `Recorded ${histSteps} steps (${histDistance} km) • +${histCoins} SFX credited to wallet.`,
+                    time: formatNotifTime(latestWalk.timestamp || (Date.now() - 3600000)),
                     icon: "directions_walk",
                     color: "text-primary-fixed"
                 });
             }
 
             // Streak Status
-            const streak = localStorage.getItem('stepflux_streak_days') || '5';
-            list.push({
-                title: `🔥 ${streak} Day Streak Active!`,
+            const activeStreakDays = localStorage.getItem('stepflux_streak_days') || '5';
+            historyAlerts.push({
+                title: `🔥 ${activeStreakDays} Day Streak Active!`,
                 desc: "Walk today to keep your streak alive and claim your weekly bonus.",
                 time: "Active today",
                 icon: "local_fire_department",
@@ -1080,17 +1080,17 @@
             });
 
             // SFX Wallet Balance
-            const bal = Number.parseFloat(localStorage.getItem('stepflux_sfx_balance') || '42.5');
-            list.push({
+            const currentBalance = Number.parseFloat(localStorage.getItem('stepflux_sfx_balance') || '42.5');
+            historyAlerts.push({
                 title: "💰 SFX Wallet Balance",
-                desc: `You have ${bal.toFixed(1)} SFX available. Visit Rewards to claim vouchers.`,
+                desc: `You have ${currentBalance.toFixed(1)} SFX available. Visit Rewards to claim vouchers.`,
                 time: "Today",
                 icon: "monetization_on",
                 color: "text-primary-fixed"
             });
 
             // Welcome
-            list.push({
+            historyAlerts.push({
                 title: "🎉 Welcome to StepFlux!",
                 desc: "Get walking outdoors with GPS, count steps, and cash out premium coupons.",
                 time: "StepFlux",
@@ -1098,7 +1098,7 @@
                 color: "text-tertiary-fixed-dim"
             });
 
-            return list;
+            return historyAlerts;
         }
 
         function formatNotifTime(ts) {
