@@ -66,6 +66,7 @@ public class WebAppInterface implements SensorEventListener {
 
     private static final String TAG = "StepFlux_Bridge";
     private static final String PREFS_NAME = "StepFluxPrefs";
+    private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 
     private final MainActivity activity;
     private final SensorManager sensorManager;
@@ -1006,9 +1007,8 @@ public class WebAppInterface implements SensorEventListener {
         String resultVal = "";
         if ("coupon".equals(claimType)) {
             String nativeVoucherCode = getVoucherCodeInternal(rewardName);
-            SecureRandom secureRandom = new SecureRandom();
-            String generatedPin = String.format("%06d", secureRandom.nextInt(1000000));
-            String generatedCardNo = "60012" + (10000000000L + (Math.abs(secureRandom.nextLong()) % 90000000000L));
+            String generatedPin = String.format("%06d", SECURE_RANDOM.nextInt(1000000));
+            String generatedCardNo = "60012" + (10000000000L + (Math.abs(SECURE_RANDOM.nextLong()) % 90000000000L));
             
             claimData.put("status", "completed");
             claimData.put("giftCode", nativeVoucherCode);
