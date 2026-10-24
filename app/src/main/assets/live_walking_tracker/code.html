@@ -1020,24 +1020,17 @@
             });
         }
 
-        function getSecureRandom() {
-            if (window.crypto && window.crypto.getRandomValues) {
-                const arr = new Uint32Array(1);
-                window.crypto.getRandomValues(arr);
-                return arr[0] / (0xffffffff + 1);
-            }
-            return 0.5;
-        }
-
         // Spawn 5 local interactive golden coins randomly distributed within 45 to 150 meters
         function spawnLocalCoins(lat, lng) {
             if (coinsSpawned || !map) return;
             coinsSpawned = true;
 
+            const entropy = new Uint32Array(10);
+            (window.crypto || window.msCrypto).getRandomValues(entropy);
             for (let i = 0; i < 5; i++) {
-                const angle = getSecureRandom() * Math.PI * 2;
+                const angle = (entropy[i * 2] / 4294967296) * Math.PI * 2;
                 // Roughly 45 to 150 meters offset in latitude/longitude degrees
-                const dist = 0.00045 + getSecureRandom() * 0.00095;
+                const dist = 0.00045 + (entropy[i * 2 + 1] / 4294967296) * 0.00095;
                 const coinLat = lat + Math.sin(angle) * dist;
                 const coinLng = lng + Math.cos(angle) * dist;
 

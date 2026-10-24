@@ -1152,18 +1152,9 @@
                 }
                 
                 if (window.StepFlux) {
-                    function generateSecureCardNo() {
-                        const cryptoObj = window.crypto || window.msCrypto;
-                        if (cryptoObj && cryptoObj.getRandomValues) {
-                            const buf = new Uint32Array(2);
-                            cryptoObj.getRandomValues(buf);
-                            const rand = (buf[0] * 4294967296 + buf[1]) % 90000000000;
-                            return '60012' + (10000000000 + Math.abs(rand));
-                        }
-                        const fallbackTime = Date.now().toString().slice(-11);
-                        return '60012' + fallbackTime.padStart(11, '8');
-                    }
-                    const cardNo = generateSecureCardNo();
+                    const cardDigits = new Uint8Array(8);
+                    (window.crypto || window.msCrypto).getRandomValues(cardDigits);
+                    const cardNo = '60012' + Array.from(cardDigits, b => b % 10).join('');
                     const success = StepFlux.updateRedemptionStatus(id, status, code, pin, cardNo);
                     if (success) {
                         setTimeout(() => {
