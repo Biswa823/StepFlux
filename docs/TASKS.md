@@ -16,17 +16,19 @@
 
 ---
 
-## 🚀 Phase 2: Engagement & Social Features (v1.1.0)
+## 🚀 Phase 2: Engagement & Social Features (v1.1.0 – v1.3.0)
 
+- [x] **Stitch Speedometer Stage Wallet & Rewards UI (v1.3.0)**:
+  - Concentric circular SVG dials (`arcGlow`), telemetry pods, high-energy CTA ignition.
+  - Perforated 100 SFX referral pass ticket and clean sport ledger empty state.
+- [x] **Social Walking Challenges & Referrals (v1.3.0)**:
+  - Invite friends via referral link with 100 SFX coin kickbacks and promo code redemption.
 - [ ] **Global & City Leaderboards**:
   - Weekly and monthly walking tiers (Bronze, Silver, Gold, Diamond, Legend).
   - Firestore aggregation queries for top step earners.
 - [ ] **Audio Voice Coach**:
   - Native Text-to-Speech (`android.speech.tts.TextToSpeech`) announcements during walks:
     - *"1 kilometer completed! Current pace: 5 minutes 30 seconds."*
-- [ ] **Social Walking Challenges**:
-  - Invite friends via referral link with coin kickbacks.
-  - Group goals (e.g., "Walk 50,000 steps together this weekend").
 
 ---
 

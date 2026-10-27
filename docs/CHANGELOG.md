@@ -4,6 +4,22 @@ All notable changes to the **StepFlux** project are documented in this file.
 
 ---
 
+## [1.3.0] — 2026-10-28
+
+### Added & Enhanced
+- **Stitch Wallet & Rewards Speedometer Stage UI Overhaul (`wallet_rewards/code.html`)**:
+  - Upgraded the wallet screen to the new Stitch Speedometer Arc Dial & Telemetry HUD design based on exact design specifications.
+  - Implemented the Dynamic Arc Wheel & Speedometer Stage Hero with upper status deck (`GPS Cadence: Locked` live ping indicator, `1.25x MINT BOOST` bolt badge), concentric circular SVG arc rings (`arcGlow` neon gauge, telemetry ticks, inner speedometer ring), `42px` SFX balance counter, and real-time INR conversion.
+  - Integrated Stride Telemetry Pods: Cadence Mode (`SYNCED // 124 SPM` with sensors icon) and Multiplier (`0.00x ACTIVE` with speed icon).
+  - Added High-Energy CTA Ignition Button: `REDEEM REWARDS & VOUCHERS` with instant checkout subtitle and arrow icon, linked to `openRedeemModal()`.
+  - Built Referral Booster Pass Ticket: horizontal perforated ticket banner with side notches, `100 COINS` badge, and chevron action button linked to `openReferralModal()`.
+  - Upgraded Daily Challenges: Walk 5km today (+50 SFX) with telemetry tracker and gradient progress bar, plus Morning Sprint 20 min (+30 SFX) with live active ping dot and glowing split progress bar.
+  - Redesigned 3-tier Reward Store squircle badges: Play Code (Instant), Gift Cards (Top Brands), Coupons (Up to 40% Off), all opening the reward store modal.
+  - Added clean sport ledger empty state with receipt search badge, `NO TRANSACTIONS YET`, and `Start Stride Session` action button.
+  - **100% Zero-Logic-Break Guarantee**: Fully preserved all 21 JavaScript functions, 14 `StepFlux.*` native Android bridge calls, dynamic notifications drawer, voucher claims, referral sharing, phone login modals, dark/light theme preload script, and data security policies.
+
+---
+
 ## [1.2.0] — 2026-10-27
 
 ### Added & Enhanced

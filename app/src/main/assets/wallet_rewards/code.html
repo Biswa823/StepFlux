@@ -43,14 +43,12 @@
             }
         })();
     </script>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport" />
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;family=Montserrat:wght@600;700;800&amp;display=swap"
-        rel="stylesheet" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet" />
+    <!-- Stitch Wallet Fonts: Space Grotesk, DM Sans, Space Mono -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=DM+Sans:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;family=Inter:wght@400;700&amp;family=Montserrat:wght@600;700;800&amp;display=swap" rel="stylesheet" />
     <link
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
         rel="stylesheet" />
@@ -59,92 +57,78 @@
             darkMode: "class",
             theme: {
                 extend: {
-                    "colors": {
-                        "surface-bright": "#343944",
-                        "on-primary-container": "#596c00",
-                        "surface-dim": "#0e131d",
-                        "surface-container-highest": "#30353f",
-                        "on-tertiary-fixed-variant": "#594400",
-                        "inverse-primary": "#536600",
-                        "tertiary-container": "#ffdf94",
-                        "tertiary-fixed-dim": "#f5bf00",
-                        "on-secondary": "#2d3137",
-                        "on-background": "#dee2f0",
-                        "on-error-container": "#ffdad6",
-                        "surface-variant": "#30353f",
-                        "on-error": "#690005",
-                        "inverse-surface": "#dee2f0",
-                        "primary-fixed": "#caf300",
-                        "on-primary-fixed": "#171e00",
-                        "on-primary": "#2a3400",
-                        "on-secondary-fixed-variant": "#43474e",
-                        "secondary-fixed-dim": "#c3c6cf",
-                        "outline-variant": "#444932",
-                        "primary-fixed-dim": "#b0d500",
-                        "surface-container-low": "#171c25",
-                        "secondary-fixed": "#dfe2eb",
-                        "outline": "#8f9378",
-                        "secondary-container": "#454950",
-                        "secondary": "#c3c6cf",
-                        "surface-container-lowest": "#090e18",
-                        "inverse-on-surface": "#2b303b",
-                        "on-secondary-container": "#b5b8c1",
-                        "primary-container": "#caf300",
-                        "surface-container": "#1b202a",
-                        "on-secondary-fixed": "#181c22",
-                        "background": "#0e131d",
-                        "surface-tint": "#b0d500",
-                        "on-tertiary-fixed": "#251a00",
-                        "tertiary-fixed": "#ffdf94",
-                        "on-surface": "#dee2f0",
-                        "on-tertiary-container": "#7d6000",
-                        "tertiary": "#ffffff",
-                        "error": "#ffb4ab",
-                        "error-container": "#93000a",
-                        "primary": "#ffffff",
-                        "on-tertiary": "#3e2e00",
-                        "surface-container-high": "#252a34",
-                        "on-primary-fixed-variant": "#3e4c00",
-                        "on-surface-variant": "#c5c9ac",
-                        "surface": "#0e131d"
+                    colors: {
+                        "background": "#f8f9ff",
+                        "secondary-container": "#dae2fd",
+                        "surface-container-high": "#dce9ff",
+                        "on-primary-fixed": "#102000",
+                        "outline-variant": "#c1cab0",
+                        "primary-container": "#84cc16",
+                        "on-primary-fixed-variant": "#304f00",
+                        "on-background": "#0b1c30",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#5c647a",
+                        "on-primary-container": "#315200",
+                        "surface-container-highest": "#d3e4fe",
+                        "outline": "#727a64",
+                        "surface-bright": "#f8f9ff",
+                        "surface-container-low": "#eff4ff",
+                        "on-surface": "#0b1c30",
+                        "surface": "#f8f9ff",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "primary-fixed-dim": "#91db2a",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-tertiary-container": "#005438",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#acf847",
+                        "primary": "#416900",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#416900",
+                        "inverse-surface": "#121e2d",
+                        "on-surface-variant": "#424936",
+                        "on-tertiary-fixed": "#002113",
+                        "tertiary": "#006c49",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "tertiary-fixed": "#6ffbbe",
+                        "secondary-fixed": "#dae2fd",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#d3e4fe",
+                        "inverse-primary": "#91db2a",
+                        "surface-container": "#e5eeff",
+                        "tertiary-container": "#3cd096",
+                        "surface-dim": "#cbdbf5",
+                        "secondary": "#565e74"
                     },
-                    "borderRadius": {
+                    borderRadius: {
                         "DEFAULT": "0.25rem",
                         "lg": "0.5rem",
-                        "xl": "0.75rem",
+                        "xl": "1rem",
+                        "2xl": "1.5rem",
                         "full": "9999px"
                     },
-                    "spacing": {
-                        "stack-lg": "32px",
-                        "gutter": "12px",
-                        "stack-md": "16px",
-                        "stack-sm": "4px",
-                        "container-margin": "20px",
-                        "base": "8px"
-                    },
-                    "fontFamily": {
-                        "body-lg": ["Inter"],
-                        "stat-value": ["Montserrat"],
-                        "headline-md": ["Montserrat"],
-                        "display-lg": ["Montserrat"],
-                        "label-bold": ["Inter"],
-                        "body-md": ["Inter"],
-                        "headline-lg-mobile": ["Montserrat"],
-                        "headline-lg": ["Montserrat"]
-                    },
-                    "fontSize": {
-                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
-                        "stat-value": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
-                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
-                        "display-lg": ["48px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
-                        "label-bold": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700" }],
-                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
-                        "headline-lg-mobile": ["28px", { "lineHeight": "34px", "fontWeight": "700" }],
-                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }]
+                    fontFamily: {
+                        "headline-sm": ["Space Grotesk", "sans-serif"],
+                        "body-sm": ["DM Sans", "sans-serif"],
+                        "telemetry-metric": ["Space Mono", "monospace"],
+                        "display-hero-mobile": ["Space Grotesk", "sans-serif"],
+                        "label-mono": ["Space Mono", "monospace"],
+                        "headline-md": ["Space Grotesk", "sans-serif"],
+                        "label-caps": ["Space Mono", "monospace"],
+                        "headline-lg": ["Space Grotesk", "sans-serif"],
+                        "body-lg": ["DM Sans", "sans-serif"],
+                        "body-md": ["DM Sans", "sans-serif"],
+                        "stat-value": ["Space Grotesk", "sans-serif"],
+                        "label-bold": ["DM Sans", "sans-serif"]
                     }
-                },
-            },
-        }
+                }
+            }
+        };
     </script>
     <style>
         .material-symbols-outlined {
@@ -163,6 +147,229 @@
 
         ::-webkit-scrollbar {
             width: 0;
+        }
+
+        /* ================= STITCH WALLET ARC WHEEL HERO ================= */
+        .wallet-arc-hero {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 20px 22px;
+            background: linear-gradient(160deg, #141a24 0%, #0d1117 60%, #0a0e14 100%);
+            border-radius: 24px;
+            border: 1px solid rgba(202, 243, 0, 0.12);
+            overflow: hidden;
+        }
+
+        .wallet-arc-hero::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 280px;
+            height: 280px;
+            background: radial-gradient(circle, rgba(202, 243, 0, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .arc-wheel-container {
+            position: relative;
+            width: 200px;
+            height: 110px;
+            margin-bottom: 8px;
+        }
+
+        .arc-wheel-svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .arc-track {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.06);
+            stroke-width: 12;
+            stroke-linecap: round;
+        }
+
+        .arc-fill {
+            fill: none;
+            stroke: url(#arcGradient);
+            stroke-width: 12;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: drop-shadow(0 0 8px rgba(202, 243, 0, 0.35));
+        }
+
+        .arc-value-display {
+            position: absolute;
+            top: 55%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        /* Speedometer stage indicator dots */
+        .stage-dots {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            margin-top: 6px;
+        }
+
+        .stage-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            transition: all 0.3s ease;
+        }
+
+        .stage-dot.active {
+            background: #caf300;
+            box-shadow: 0 0 8px rgba(202, 243, 0, 0.5);
+        }
+
+        /* Invite friends ticket banner */
+        .invite-ticket {
+            position: relative;
+            background: linear-gradient(135deg, rgba(202, 243, 0, 0.08) 0%, rgba(202, 243, 0, 0.02) 100%);
+            border: 1px dashed rgba(202, 243, 0, 0.3);
+            border-radius: 16px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            overflow: hidden;
+        }
+
+        .invite-ticket:active {
+            transform: scale(0.98);
+        }
+
+        .invite-ticket::after {
+            content: '';
+            position: absolute;
+            right: -8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #0e131d;
+        }
+
+        .invite-ticket::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #0e131d;
+        }
+
+        /* Challenge progress card */
+        .challenge-card {
+            background: linear-gradient(145deg, rgba(27, 32, 42, 0.9) 0%, rgba(14, 19, 29, 0.95) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 18px;
+            padding: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .challenge-card:hover {
+            border-color: rgba(202, 243, 0, 0.15);
+        }
+
+        .challenge-progress-ring {
+            width: 44px;
+            height: 44px;
+            position: relative;
+        }
+
+        .challenge-progress-ring svg {
+            transform: rotate(-90deg);
+        }
+
+        .challenge-ring-track {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.06);
+            stroke-width: 3;
+        }
+
+        .challenge-ring-fill {
+            fill: none;
+            stroke: #caf300;
+            stroke-width: 3;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 1s ease;
+        }
+
+        /* Reward store 3-tier quick access */
+        .reward-tier {
+            background: linear-gradient(150deg, rgba(25, 31, 42, 0.85) 0%, rgba(13, 17, 25, 0.95) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 16px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .reward-tier:active {
+            transform: scale(0.96);
+        }
+
+        .reward-tier:hover {
+            border-color: rgba(202, 243, 0, 0.25);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .reward-tier-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease;
+        }
+
+        .reward-tier:hover .reward-tier-icon {
+            transform: scale(1.1);
+        }
+
+        /* Sport ledger empty state */
+        .ledger-empty {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 16px;
+            text-align: center;
+            gap: 8px;
+        }
+
+        .ledger-empty-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(202, 243, 0, 0.05);
+            border: 1px solid rgba(202, 243, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 4px;
         }
 
         /* ================= PREMIUM STITCH REWARD STORE STYLES ================= */
@@ -349,6 +556,16 @@
             bottom: 20px;
             animation: floatUp 4.5s linear infinite 0.7s;
         }
+
+        /* Arc wheel animation */
+        @keyframes arcFillIn {
+            from { stroke-dashoffset: 220; }
+        }
+
+        @keyframes pulseValue {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
     </style>
     <style>
         body {
@@ -357,184 +574,324 @@
     </style>
 </head>
 
-<body class="bg-surface-dim text-on-surface font-body-md overflow-x-hidden pb-24">
-    <!-- Top App Bar -->
-    <header
-        class="w-full top-0 sticky z-50 bg-surface-dim flex justify-between items-center px-container-margin py-base"
-        style="padding-top: 36px;">
-        <div onclick="location.href='../stepflux_dashboard/code.html'" role="button" tabindex="0"
-            class="flex items-center gap-base cursor-pointer hover:opacity-85 transition-opacity">
-            <img id="user-profile-img" alt="User Profile"
-                class="w-10 h-10 rounded-full object-cover border-2 border-primary-fixed"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLbCtXBqrecKl-T5wuCa3OGX0jnSv08XiQbFr2YeJZxe0tsauDs1Vn7wPpDWhcJvF-YO4HBCP-z7bURDmM_mMHqFm-QLRBaW1f0Uat85QkxaYmHzvlIOtzA1u4Q917dJ1UndsRGaSoHiMu-_wtf9xJOqedaquTBt6xVtJSHD8ObVSQQn_03W-hFvckHaNW0JuetRR0f-yoXAe_GyTTIlnpcKqxH-GeIBGoVmYP-B1GWbzTTKq59dpXjTDqGCCqyE07-eVIRLsPpSE" />
-            <span class="font-display-lg text-headline-md font-extrabold text-primary-fixed uppercase">STEPFLUX</span>
-        </div>
-        <button onclick="toggleNotificationDrawer()" class="hover:opacity-80 transition-opacity active:scale-95 duration-200">
-            <span class="material-symbols-outlined text-primary-fixed text-2xl">notifications</span>
-        </button>
-    </header>
-    <main class="px-container-margin mt-stack-md space-y-stack-lg">
-        <!-- Total Balance Section -->
-        <section
-            class="relative overflow-hidden rounded-xl bg-surface-container-high p-stack-md ambient-glow-primary border-t border-white/5">
-            <div class="relative z-10">
-                <p class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-widest">Available
-                    Balance</p>
-                <div class="flex items-baseline gap-2 mt-base">
-                    <span class="font-stat-value text-[40px] text-primary-fixed"
-                        id="wallet-balance-text">0.00</span>
-                    <span class="font-label-bold text-label-bold text-primary-fixed opacity-80">SFX</span>
+<body class="bg-background text-on-surface font-body-md min-h-screen overflow-x-hidden pb-24">
+    <!-- Header: Back button, Title 'STEPFLUX WALLET', Notification bell, and user avatar -->
+    <header class="fixed top-0 w-full z-50 pt-safe bg-background/90 backdrop-blur-xl border-b border-surface-container">
+        <div class="h-16 px-4 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <button aria-label="Go Back" class="w-10 h-10 flex items-center justify-center rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface transition-colors" onclick="if(window.StepFlux && StepFlux.goBack){StepFlux.goBack();}else if(window.history.length > 1){history.back();}else{location.href='../stepflux_dashboard/code.html';}" type="button">
+                    <span class="material-symbols-outlined text-[22px]">arrow_back</span>
+                </button>
+                <span class="font-headline-sm text-[18px] font-bold tracking-tight uppercase text-on-surface">STEPFLUX WALLET</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button aria-label="Notifications" onclick="toggleNotificationDrawer()" class="w-10 h-10 flex items-center justify-center rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface relative transition-colors" type="button">
+                    <span class="material-symbols-outlined text-[20px]">notifications</span>
+                    <span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-primary-container ring-2 ring-background animate-pulse"></span>
+                </button>
+                <div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center shadow-sm cursor-pointer" onclick="location.href='../profile/code.html'">
+                    <img id="user-profile-img" alt="User Profile" class="w-full h-full rounded-xl object-cover hidden" src="" onerror="this.classList.add('hidden')" onload="this.classList.remove('hidden')" />
+                    <span class="material-symbols-outlined text-on-primary text-[19px]">person</span>
                 </div>
-                <p class="font-body-md text-on-surface-variant mt-1" id="inr-balance-text">≈ ₹0.00 INR</p>
-                <div class="mt-stack-md">
-                    <button onclick="openRedeemModal()"
-                        class="w-full bg-primary-container text-on-primary-container font-label-bold text-label-bold py-3.5 rounded-lg flex items-center justify-center gap-2 active:scale-95 transition-transform duration-150 uppercase tracking-wide">
-                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">redeem</span>
-                        Redeem Rewards & Vouchers
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Scrollable Area -->
+    <main class="flex flex-col relative w-full pt-20 pb-safe px-4">
+        <div class="flex flex-col w-full gap-5 pb-8 max-w-md mx-auto">
+            <!-- Dynamic Arc Wheel & Speedometer Stage Hero -->
+            <section class="relative w-full rounded-2xl bg-gradient-to-b from-inverse-surface via-[#162536] to-[#0d1622] text-inverse-on-surface p-5 shadow-2xl overflow-hidden border border-white/5">
+                <!-- Ambient Radial Flares -->
+                <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-64 h-64 bg-primary-container/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute bottom-0 right-0 w-36 h-36 bg-tertiary-container/15 rounded-full blur-2xl pointer-events-none"></div>
+
+                <!-- Upper Status Deck -->
+                <div class="flex items-center justify-between relative z-10">
+                    <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/10">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-container opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-primary-container"></span>
+                        </span>
+                        <span class="font-label-caps text-[10px] uppercase tracking-wider text-primary-fixed">GPS Cadence: Locked</span>
+                    </div>
+                    <div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-tertiary-container/20 border border-tertiary-container/30">
+                        <span class="material-symbols-outlined text-[13px] text-tertiary-fixed">bolt</span>
+                        <span class="font-label-mono text-[10px] text-tertiary-fixed font-bold tracking-tight">1.25x MINT BOOST</span>
+                    </div>
+                </div>
+
+                <!-- Speedometer Arc Dial Visual Stage -->
+                <div class="relative flex flex-col items-center justify-center my-3 z-10">
+                    <div class="relative w-56 h-48 flex items-center justify-center">
+                        <!-- Concentric Circular SVG Arc Rings -->
+                        <svg class="w-full h-full -rotate-90 transform" viewBox="0 0 200 200">
+                            <!-- Outer Track Ring -->
+                            <circle cx="100" cy="100" fill="none" r="82" stroke="rgba(255,255,255,0.08)" stroke-dasharray="386" stroke-dashoffset="100" stroke-linecap="round" stroke-width="10"></circle>
+                            <!-- Telemetry Ticks Layer -->
+                            <circle cx="100" cy="100" fill="none" r="94" stroke="rgba(132,204,22,0.25)" stroke-dasharray="3, 10" stroke-width="2"></circle>
+                            <!-- Kinetic Active Neon Arc Gauge -->
+                            <circle cx="100" cy="100" fill="none" r="82" stroke="url(#arcGlow)" stroke-dasharray="386" stroke-dashoffset="260" stroke-linecap="round" stroke-width="10"></circle>
+                            <!-- Inner Speedometer Ring -->
+                            <circle cx="100" cy="100" fill="none" r="66" stroke="rgba(60,208,150,0.2)" stroke-dasharray="310" stroke-dashoffset="130" stroke-linecap="round" stroke-width="4"></circle>
+                            <defs>
+                                <linearGradient id="arcGlow" x1="0%" x2="100%" y1="0%" x2="100%">
+                                    <stop offset="0%" stop-color="#acf847"></stop>
+                                    <stop offset="50%" stop-color="#84cc16"></stop>
+                                    <stop offset="100%" stop-color="#3cd096"></stop>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+
+                        <!-- Center Balance Display -->
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-center pt-2">
+                            <span class="font-label-caps text-[10px] text-secondary-fixed-dim uppercase tracking-widest">Available SFX</span>
+                            <div class="flex items-baseline gap-1 my-0.5">
+                                <span class="font-display-hero-mobile text-[42px] leading-none font-extrabold text-inverse-on-surface tracking-tight" id="wallet-balance-text">0.00</span>
+                                <span class="font-headline-sm text-primary-container font-black text-lg">SFX</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white/5 border border-white/10 mt-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-tertiary-container animate-pulse"></span>
+                                <span class="font-label-mono text-[11px] text-secondary-fixed-dim" id="inr-balance-text">≈ ₹0.00 INR</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stride Telemetry Pods -->
+                    <div class="grid grid-cols-2 gap-2.5 w-full mt-1">
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.04] border border-white/5">
+                            <div class="flex flex-col">
+                                <span class="font-label-caps text-[9px] uppercase text-secondary-fixed-dim">Cadence Mode</span>
+                                <span class="font-label-mono text-xs font-bold text-inverse-on-surface">SYNCED // 124 SPM</span>
+                            </div>
+                            <div class="w-7 h-7 rounded-lg bg-primary-container/15 flex items-center justify-center text-primary-container">
+                                <span class="material-symbols-outlined text-[16px]">sensors</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.04] border border-white/5">
+                            <div class="flex flex-col">
+                                <span class="font-label-caps text-[9px] uppercase text-secondary-fixed-dim">Multiplier</span>
+                                <span class="font-telemetry-metric text-xs font-bold text-tertiary-container">0.00x ACTIVE</span>
+                            </div>
+                            <div class="w-7 h-7 rounded-lg bg-tertiary-container/15 flex items-center justify-center text-tertiary-container">
+                                <span class="material-symbols-outlined text-[16px]">speed</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Integrated High-Energy CTA Ignition Button -->
+                <div class="pt-2 relative z-10">
+                    <button onclick="openRedeemModal()" class="w-full bg-gradient-to-r from-primary-container to-lime-400 hover:from-primary-fixed hover:to-lime-300 active:scale-[0.98] transition-all duration-200 text-on-primary-fixed py-3.5 px-4 rounded-xl shadow-[0_6px_25px_-4px_rgba(132,204,22,0.5)] flex items-center justify-between group font-bold" id="redeemActionBtn">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-lg bg-black/15 flex items-center justify-center text-on-primary-fixed">
+                                <span class="material-symbols-outlined text-[20px]">redeem</span>
+                            </div>
+                            <div class="flex flex-col text-left">
+                                <span class="font-headline-sm text-xs font-black uppercase tracking-wider">REDEEM REWARDS &amp; VOUCHERS</span>
+                                <span class="font-label-mono text-[9px] text-on-primary-fixed-variant">Instant checkout with SFX tokens</span>
+                            </div>
+                        </div>
+                        <div class="w-7 h-7 rounded-full bg-black/10 flex items-center justify-center group-hover:translate-x-1 transition-transform">
+                            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                        </div>
                     </button>
                 </div>
-            </div>
-            <!-- Decorative background element -->
-            <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-primary-fixed opacity-5 blur-[80px] rounded-full">
-            </div>
-        </section>
-        <!-- Referral Banner -->
-        <section onclick="openReferralModal()" role="button" tabindex="0"
-            class="rounded-xl overflow-hidden bg-gradient-to-r from-surface-container-highest to-surface-container flex items-center p-stack-md gap-stack-md cursor-pointer hover:opacity-95 transition-opacity">
-            <div class="bg-primary-container/10 p-3 rounded-full">
-                <span class="material-symbols-outlined text-primary-fixed text-3xl">group_add</span>
-            </div>
-            <div class="flex-grow">
-                <h4 class="font-label-bold text-label-bold text-primary-fixed">Invite friends, earn 100 coins each.</h4>
-                <p class="text-[12px] text-on-surface-variant">Limitless rewards for your crew.</p>
-            </div>
-            <button onclick="openReferralModal(); event.stopPropagation();"
-                class="bg-white/5 p-2 rounded-lg hover:bg-white/10">
-                <span class="material-symbols-outlined text-on-surface">chevron_right</span>
-            </button>
-        </section>
-        <!-- Daily Challenges -->
-        <section>
-            <div class="flex justify-between items-end mb-base">
-                <h2 class="font-headline-md text-headline-md">Daily Challenges</h2>
-                <span class="text-primary-fixed font-label-bold text-label-bold" id="challenges-done-count">0/2
-                    Done</span>
-            </div>
-            <div class="space-y-gutter">
-                <!-- Challenge 1 -->
-                <div class="bg-surface-container rounded-xl p-stack-md border-l-4 border-primary-fixed">
-                    <div class="flex justify-between mb-base">
-                        <span class="font-label-bold text-label-bold">Walk 5km today</span>
-                        <span class="text-primary-fixed font-stat-value text-sm">+50 SFX</span>
-                    </div>
-                    <div class="h-2 w-full bg-white/10 rounded-full overflow-hidden">
-                        <div class="h-full bg-gradient-to-r from-primary-fixed-dim to-primary-fixed"
-                            id="challenge-5km-bar" style="width: 0%"></div>
-                    </div>
-                    <div class="flex justify-between mt-2 text-[12px] text-on-surface-variant font-label-bold">
-                        <span id="challenge-5km-label">0 km / 5.0 km</span>
-                        <span id="challenge-5km-pct">0%</span>
-                    </div>
-                </div>
-                <!-- Challenge 2 -->
-                <div class="bg-surface-container rounded-xl p-stack-md border-l-4 border-on-surface-variant/30">
-                    <div class="flex justify-between mb-base">
-                        <span class="font-label-bold text-label-bold">Morning Sprint (20 min)</span>
-                        <span class="text-primary-fixed font-stat-value text-sm">+30 SFX</span>
-                    </div>
-                    <div class="h-2 w-full bg-white/10 rounded-full overflow-hidden">
-                        <div class="h-full bg-gradient-to-r from-primary-fixed-dim to-primary-fixed"
-                            id="challenge-20min-bar" style="width: 0%"></div>
-                    </div>
-                    <div class="flex justify-between mt-2 text-[12px] text-primary-fixed font-label-bold">
-                        <span class="flex items-center gap-1" id="challenge-20min-status"><span
-                                class="material-symbols-outlined text-sm">hourglass_empty</span> In Progress</span>
-                        <span id="challenge-20min-pct">0%</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- Reward Store Quick Access -->
-        <section>
-            <h2 class="font-headline-md text-headline-md mb-base">Reward Store</h2>
-            <div class="grid grid-cols-3 gap-gutter">
-                <div onclick="openRedeemModal()" role="button" tabindex="0"
-                    class="bg-surface-container rounded-xl p-stack-md flex flex-col items-center gap-2 hover:bg-surface-container-high transition-colors cursor-pointer border border-transparent hover:border-primary-fixed/20 group">
-                    <div
-                        class="w-12 h-12 rounded-full bg-surface-bright flex items-center justify-center group-hover:scale-110 transition-transform">
-                        <span class="material-symbols-outlined text-primary-fixed">sports_esports</span>
-                    </div>
-                    <span class="font-label-bold text-[12px]">Play Code</span>
-                </div>
-                <div onclick="openRedeemModal()" role="button" tabindex="0"
-                    class="bg-surface-container rounded-xl p-stack-md flex flex-col items-center gap-2 hover:bg-surface-container-high transition-colors cursor-pointer border border-transparent hover:border-primary-fixed/20 group">
-                    <div
-                        class="w-12 h-12 rounded-full bg-surface-bright flex items-center justify-center group-hover:scale-110 transition-transform">
-                        <span class="material-symbols-outlined text-tertiary-fixed-dim">shopping_bag</span>
-                    </div>
-                    <span class="font-label-bold text-[12px]">Gift Cards</span>
-                </div>
-                <div onclick="openRedeemModal()" role="button" tabindex="0"
-                    class="bg-surface-container rounded-xl p-stack-md flex flex-col items-center gap-2 hover:bg-surface-container-high transition-colors cursor-pointer border border-transparent hover:border-primary-fixed/20 group">
-                    <div
-                        class="w-12 h-12 rounded-full bg-surface-bright flex items-center justify-center group-hover:scale-110 transition-transform">
-                        <span class="material-symbols-outlined text-error">sell</span>
-                    </div>
-                    <span class="font-label-bold text-[12px]">Coupons</span>
-                </div>
-            </div>
-        </section>
-        <!-- Earning History -->
-        <section>
-            <div class="flex justify-between items-center mb-base">
-                <h2 class="font-headline-md text-headline-md">Earning History</h2>
-                <button
-                    onclick="window.StepFlux ? StepFlux.showToast('Showing all history... 📜') : alert('View all history')"
-                    class="text-primary-fixed font-label-bold text-label-bold">View All</button>
-            </div>
-            <div class="space-y-base" id="earning-history-list">
-                <!-- List Item 1 -->
-                <div class="flex items-center justify-between p-stack-md bg-surface-container-low rounded-xl">
-                    <div class="flex items-center gap-stack-md">
-                        <div class="w-10 h-10 rounded-lg bg-primary-container/10 flex items-center justify-center">
-                            <span class="material-symbols-outlined text-primary-fixed">directions_walk</span>
+            </section>
+
+            <!-- Invite Friends Banner - Horizontal Stride Pass Ticket -->
+            <section onclick="openReferralModal()" class="relative w-full rounded-2xl bg-surface-container-lowest border border-surface-container shadow-sm overflow-hidden flex items-stretch cursor-pointer hover:opacity-95 transition-all">
+                <!-- Ticket Notch Left -->
+                <div class="absolute -left-2 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-background border-r border-surface-container z-20"></div>
+                <!-- Ticket Notch Right -->
+                <div class="absolute -right-2 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-background border-l border-surface-container z-20"></div>
+                <!-- Ticket Body -->
+                <div class="flex-1 p-3.5 pl-5 pr-3 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="relative shrink-0 w-11 h-11 rounded-xl bg-primary-container/15 flex items-center justify-center text-primary">
+                            <span class="material-symbols-outlined text-[24px]">group_add</span>
+                            <span class="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary-container text-[9px] font-bold text-on-primary-fixed">+</span>
                         </div>
-                        <div>
-                            <p class="font-label-bold text-label-bold">Daily Walk Reward</p>
-                            <p class="text-[12px] text-on-surface-variant">Today, 08:45 AM</p>
+                        <div class="flex flex-col min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <span class="font-headline-sm text-sm font-bold text-on-surface">Referral Booster</span>
+                                <span class="px-1.5 py-0.2 rounded bg-primary-container text-on-primary-fixed font-label-caps text-[9px] font-bold uppercase tracking-wider">100 COINS</span>
+                            </div>
+                            <p class="font-body-sm text-[12px] text-secondary leading-tight line-clamp-2 mt-0.5">
+                                Invite friends, earn 100 coins each. Limitless rewards for your crew.
+                            </p>
                         </div>
                     </div>
-                    <span class="font-stat-value text-primary-fixed">+12.50</span>
+                    <!-- Perforated Line Separator -->
+                    <div class="h-10 border-r border-dashed border-outline-variant shrink-0"></div>
+                    <!-- Forward Action Button -->
+                    <button aria-label="Invite friends" onclick="openReferralModal(); event.stopPropagation();" class="shrink-0 w-10 h-10 rounded-xl bg-surface-container-high hover:bg-primary-container hover:text-on-primary-fixed text-on-surface flex items-center justify-center transition-all duration-200 active:scale-95" id="inviteActionBtn">
+                        <span class="material-symbols-outlined text-[20px]">chevron_right</span>
+                    </button>
                 </div>
-                <!-- List Item 2 -->
-                <div class="flex items-center justify-between p-stack-md bg-surface-container-low rounded-xl">
-                    <div class="flex items-center gap-stack-md">
-                        <div class="w-10 h-10 rounded-lg bg-tertiary-container/10 flex items-center justify-center">
-                            <span class="material-symbols-outlined text-tertiary-fixed-dim">military_tech</span>
+            </section>
+
+            <!-- Daily Challenges: Interactive Progress Cards / Metric Dials -->
+            <section class="flex flex-col gap-2.5 w-full">
+                <div class="flex items-center justify-between px-1">
+                    <div class="flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-primary text-[20px]">sprint</span>
+                        <h2 class="font-headline-sm text-base font-bold text-on-surface uppercase tracking-tight">Daily Challenges</h2>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-surface-container-high font-label-mono text-[11px] font-bold text-on-secondary-container" id="challenges-done-count">0/2 DONE</span>
+                </div>
+
+                <div class="grid grid-cols-1 gap-2.5 w-full">
+                    <!-- Challenge 1: Walk 5km today -->
+                    <div class="p-3.5 rounded-2xl bg-surface-container-lowest border border-surface-container shadow-sm flex flex-col gap-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-xl bg-surface-container flex items-center justify-center text-primary">
+                                    <span class="material-symbols-outlined text-[20px]">directions_walk</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-headline-sm text-sm font-bold text-on-surface">Walk 5km today</h3>
+                                    <div class="flex items-center gap-1.5 text-secondary font-label-mono text-[11px]">
+                                        <span id="challenge-5km-label">0 / 5 km</span>
+                                        <span>•</span>
+                                        <span id="challenge-5km-pct">0%</span> <span>Telemetry</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex flex-col items-end">
+                                <span class="px-2 py-0.5 rounded-lg bg-surface-container font-label-mono text-[11px] font-bold text-primary">+50 SFX</span>
+                                <span class="font-label-caps text-[9px] uppercase tracking-wider text-secondary mt-1">Pending</span>
+                            </div>
                         </div>
-                        <div>
-                            <p class="font-label-bold text-label-bold">7-Day Streak Bonus</p>
-                            <p class="text-[12px] text-on-surface-variant">Yesterday, 10:15 PM</p>
+
+                        <!-- Segmented Pill / Progress Bar -->
+                        <div class="flex flex-col gap-1">
+                            <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden flex">
+                                <div class="h-full rounded-full bg-gradient-to-r from-primary to-primary-container transition-all duration-500" id="challenge-5km-bar" style="width: 0%;"></div>
+                            </div>
+                            <div class="flex justify-between items-center text-[10px] font-label-mono text-secondary px-0.5">
+                                <span>0.0 KM</span>
+                                <span>TARGET 5.0 KM</span>
+                            </div>
                         </div>
                     </div>
-                    <span class="font-stat-value text-primary-fixed">+50.00</span>
-                </div>
-                <!-- List Item 3 -->
-                <div class="flex items-center justify-between p-stack-md bg-surface-container-low rounded-xl">
-                    <div class="flex items-center gap-stack-md">
-                        <div class="w-10 h-10 rounded-lg bg-primary-container/10 flex items-center justify-center">
-                            <span class="material-symbols-outlined text-primary-fixed">share</span>
+
+                    <!-- Challenge 2: Morning Sprint (20 min) -->
+                    <div class="p-3.5 rounded-2xl bg-surface-container-lowest border border-primary-container/20 shadow-sm flex flex-col gap-3 relative overflow-hidden">
+                        <div class="absolute -right-10 -bottom-10 w-24 h-24 rounded-full bg-primary-container/10 blur-xl pointer-events-none"></div>
+                        <div class="flex items-center justify-between relative z-10">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary-container">
+                                    <span class="material-symbols-outlined text-[20px]">timer</span>
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-1.5">
+                                        <h3 class="font-headline-sm text-sm font-bold text-on-surface">Morning Sprint (20 min)</h3>
+                                        <span class="w-2 h-2 rounded-full bg-primary-container animate-ping"></span>
+                                    </div>
+                                    <div class="flex items-center gap-1.5 text-tertiary font-label-mono text-[11px] font-bold">
+                                        <span id="challenge-20min-status">In Progress</span>
+                                        <span>•</span>
+                                        <span id="challenge-20min-pct">60%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex flex-col items-end">
+                                <span class="px-2 py-0.5 rounded-lg bg-primary-container/20 font-label-mono text-[11px] font-bold text-on-primary-container">+30 SFX</span>
+                                <span class="font-label-caps text-[9px] uppercase tracking-wider text-tertiary font-bold mt-1">Active</span>
+                            </div>
                         </div>
-                        <div>
-                            <p class="font-label-bold text-label-bold">Referral Credit (Rohan)</p>
-                            <p class="text-[12px] text-on-surface-variant">24 Oct, 2023</p>
+
+                        <!-- Glowing Split-Pill Progress Bar -->
+                        <div class="flex flex-col gap-1 relative z-10">
+                            <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden flex">
+                                <div class="h-full rounded-full bg-gradient-to-r from-primary-container to-tertiary-container shadow-[0_0_12px_rgba(132,204,22,0.8)] transition-all duration-500" id="challenge-20min-bar" style="width: 60%;"></div>
+                            </div>
+                            <div class="flex justify-between items-center text-[10px] font-label-mono text-secondary px-0.5">
+                                <span class="text-tertiary font-bold">12 MIN LOGGED</span>
+                                <span>8 MIN REMAINING</span>
+                            </div>
                         </div>
                     </div>
-                    <span class="font-stat-value text-primary-fixed">+100.00</span>
                 </div>
-            </div>
-        </section>
+            </section>
+
+            <!-- Reward Store: Floating Hexagonal / Squircle 3D Badges (3 items only) -->
+            <section class="flex flex-col gap-2.5 w-full">
+                <div class="flex items-center justify-between px-1">
+                    <div class="flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-primary text-[20px]">storefront</span>
+                        <h2 class="font-headline-sm text-base font-bold text-on-surface uppercase tracking-tight">Reward Store</h2>
+                    </div>
+                    <span class="font-label-caps text-[10px] uppercase text-secondary">3 TIERS UNLOCKED</span>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2.5 w-full">
+                    <!-- Item 1: Play Code -->
+                    <button onclick="openRedeemModal()" class="relative flex flex-col items-center text-center p-3 rounded-2xl bg-surface-container-lowest border border-surface-container shadow-sm hover:border-primary-container hover:shadow-md transition-all duration-200 active:scale-95 group">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-surface-container to-surface-container-high flex items-center justify-center text-primary group-hover:scale-105 group-hover:bg-primary-container group-hover:text-on-primary-fixed transition-all mb-2 shadow-inner">
+                            <span class="material-symbols-outlined text-[24px]">sports_esports</span>
+                        </div>
+                        <span class="font-headline-sm text-xs font-bold text-on-surface leading-tight">Play Code</span>
+                        <span class="mt-1 px-1.5 py-0.5 rounded-full bg-surface-container-high text-[9px] font-label-mono font-bold text-on-secondary-container">Instant</span>
+                    </button>
+
+                    <!-- Item 2: Gift Cards -->
+                    <button onclick="openRedeemModal()" class="relative flex flex-col items-center text-center p-3 rounded-2xl bg-surface-container-lowest border border-surface-container shadow-sm hover:border-tertiary-container hover:shadow-md transition-all duration-200 active:scale-95 group">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-surface-container to-secondary-container flex items-center justify-center text-tertiary group-hover:scale-105 group-hover:bg-tertiary-container group-hover:text-on-tertiary-container transition-all mb-2 shadow-inner">
+                            <span class="material-symbols-outlined text-[24px]">card_giftcard</span>
+                        </div>
+                        <span class="font-headline-sm text-xs font-bold text-on-surface leading-tight">Gift Cards</span>
+                        <span class="mt-1 px-1.5 py-0.5 rounded-full bg-secondary-container text-[9px] font-label-mono font-bold text-on-secondary-container">Top Brands</span>
+                    </button>
+
+                    <!-- Item 3: Coupons -->
+                    <button onclick="openRedeemModal()" class="relative flex flex-col items-center text-center p-3 rounded-2xl bg-surface-container-lowest border border-surface-container shadow-sm hover:border-outline hover:shadow-md transition-all duration-200 active:scale-95 group">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-surface-container to-surface-container-high flex items-center justify-center text-on-surface-variant group-hover:scale-105 group-hover:bg-inverse-surface group-hover:text-inverse-on-surface transition-all mb-2 shadow-inner">
+                            <span class="material-symbols-outlined text-[24px]">confirmation_number</span>
+                        </div>
+                        <span class="font-headline-sm text-xs font-bold text-on-surface leading-tight">Coupons</span>
+                        <span class="mt-1 px-1.5 py-0.5 rounded-full bg-surface-container-high text-[9px] font-label-mono font-bold text-on-secondary-container">Up to 40% Off</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Earning History: Clean Sport Ledger Empty State -->
+            <section class="flex flex-col gap-2.5 w-full">
+                <div class="flex items-center justify-between px-1">
+                    <div class="flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-secondary text-[18px]">history</span>
+                        <h2 class="font-headline-sm text-base font-bold text-on-surface uppercase tracking-tight">Earning History</h2>
+                    </div>
+                    <button onclick="window.StepFlux ? StepFlux.showToast('Showing all history... 📜') : alert('View all history')" class="flex items-center gap-0.5 text-primary hover:text-on-primary-container transition-colors font-label-mono text-xs font-bold">
+                        <span>View All</span>
+                        <span class="material-symbols-outlined text-[15px]">chevron_right</span>
+                    </button>
+                </div>
+
+                <!-- Clean Dashed Ledger Empty Card & List Container -->
+                <div class="space-y-2.5" id="earning-history-list">
+                    <div class="w-full p-5 rounded-2xl bg-surface-container-lowest border border-dashed border-outline-variant shadow-sm flex flex-col items-center justify-center text-center">
+                        <div class="relative w-14 h-14 rounded-2xl bg-surface-container-low flex items-center justify-center text-outline mb-3">
+                            <span class="material-symbols-outlined text-[28px]">receipt_long</span>
+                            <div class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-surface-container-high flex items-center justify-center text-secondary shadow-sm">
+                                <span class="material-symbols-outlined text-[12px]">search</span>
+                            </div>
+                        </div>
+                        <h3 class="font-headline-sm text-sm font-bold text-on-surface tracking-tight uppercase">NO TRANSACTIONS YET</h3>
+                        <p class="font-body-md text-xs text-secondary max-w-xs mt-1 leading-relaxed">
+                            Complete walks or refer friends to secure your first reward!
+                        </p>
+                        <button onclick="if(window.StepFlux && StepFlux.startWalk){StepFlux.startWalk();}else{location.href='../live_walking_tracker/code.html';}" class="mt-4 px-4 py-2 rounded-xl bg-surface-container hover:bg-surface-container-high active:scale-95 text-on-surface font-label-mono text-xs font-bold transition-all flex items-center gap-1.5" id="startStrideSessionBtn">
+                            <span class="material-symbols-outlined text-[16px] text-primary">play_arrow</span>
+                            <span>Start Stride Session</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
     </main>
+
     <!-- Bottom Navigation Bar -->
     <nav
         class="fixed bottom-0 left-0 w-full flex justify-around items-center px-base py-stack-md bg-surface-container z-50 rounded-t-xl shadow-lg">
@@ -766,10 +1123,21 @@
 
             if (history.length === 0) {
                 listContainer.innerHTML = `
-                    <div class="flex flex-col items-center justify-center p-8 text-center text-on-surface-variant gap-2 select-none">
-                        <span class="material-symbols-outlined text-4xl text-on-surface-variant/40">receipt_long</span>
-                        <p class="font-label-bold text-xs uppercase tracking-wider text-on-surface-variant/60">No Transactions Yet</p>
-                        <p class="text-[11px] max-w-[200px] text-on-surface-variant/40">Complete walks or refer friends to secure your first reward!</p>
+                    <div class="w-full p-5 rounded-2xl bg-surface-container-lowest border border-dashed border-outline-variant shadow-sm flex flex-col items-center justify-center text-center">
+                        <div class="relative w-14 h-14 rounded-2xl bg-surface-container-low flex items-center justify-center text-outline mb-3">
+                            <span class="material-symbols-outlined text-[28px]">receipt_long</span>
+                            <div class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-surface-container-high flex items-center justify-center text-secondary shadow-sm">
+                                <span class="material-symbols-outlined text-[12px]">search</span>
+                            </div>
+                        </div>
+                        <h3 class="font-headline-sm text-sm font-bold text-on-surface tracking-tight uppercase">NO TRANSACTIONS YET</h3>
+                        <p class="font-body-md text-xs text-secondary max-w-xs mt-1 leading-relaxed">
+                            Complete walks or refer friends to secure your first reward!
+                        </p>
+                        <button onclick="if(window.StepFlux && StepFlux.startWalk){StepFlux.startWalk();}else{location.href='../live_walking_tracker/code.html';}" class="mt-4 px-4 py-2 rounded-xl bg-surface-container hover:bg-surface-container-high active:scale-95 text-on-surface font-label-mono text-xs font-bold transition-all flex items-center gap-1.5" id="startStrideSessionBtn">
+                            <span class="material-symbols-outlined text-[16px] text-primary">play_arrow</span>
+                            <span>Start Stride Session</span>
+                        </button>
                     </div>
                 `;
                 return;
@@ -2204,6 +2572,7 @@
             }
         }
     </script>
+
 </body>
 
 </html>

@@ -8,9 +8,10 @@
 
 ## 1. Color Palette & Tokens (Stitch Design System)
 
-StepFlux features two harmonized visual themes:
+StepFlux features three harmonized visual themes:
 1. **Stitch Scandinavian Theme** (Dashboard): Clean pastel mint backgrounds (`#EEF8F2`), deep forest obsidian (`#0B1914`), vibrant electric lime (`#22C55E`), and emerald mint (`#10B981`).
 2. **Stitch Cockpit HUD Theme** (Live Map): High-contrast frosted glass capsules, glowing emerald route lines, ambient ping indicators, and gold coin pickup tokens (`#F59E0B`).
+3. **Stitch Speedometer Stage Theme** (Wallet & Rewards): Space Grotesk + DM Sans + Space Mono typography, Concentric SVG Arc Rings (`#84CC16`, `#3CD096`), Stride Telemetry Pods, perforated pass tickets, and clean sport ledger empty state.
 
 ```
 [#22C55E] Stitch Electric Lime (Primary Active / Pace Glow)
