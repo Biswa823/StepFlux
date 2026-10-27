@@ -1,21 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Rounded Badge Background -->
+  <rect width="64" height="64" rx="14" fill="#FFFFFF" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+  <!-- Myntra Iconic 'M' -->
   <defs>
-    <linearGradient id="left" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FF3E6C" />
-      <stop offset="100%" stop-color="#FF8E3C" />
+    <linearGradient id="myntraLeft" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF3E6C"/>
+      <stop offset="100%" stop-color="#FF8E3C"/>
     </linearGradient>
-    <linearGradient id="right" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FF3E6C" />
-      <stop offset="100%" stop-color="#793E92" />
+    <linearGradient id="myntraRight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF3E6C"/>
+      <stop offset="100%" stop-color="#793E92"/>
     </linearGradient>
   </defs>
-  <!-- Main Myntra geometric M structure -->
-  <g transform="translate(10, 15)">
-    <!-- Left column -->
-    <path d="M 0 70 L 0 35 L 18 10 L 36 35 L 36 70 Z" fill="url(#left)" />
-    <!-- Overlapping middle/right sections -->
-    <path d="M 44 70 L 44 35 L 26 10 L 44 35 L 62 10 L 80 35 L 80 70 Z" fill="url(#right)" opacity="0.95" />
-    <!-- Center overlap bridge -->
-    <path d="M 36 70 L 36 35 L 44 35 L 44 70 Z" fill="#FF3E6C" />
+  <g transform="translate(10, 14)">
+    <path d="M0 32L0 16L9 4L18 16L18 32Z" fill="url(#myntraLeft)"/>
+    <path d="M26 32L26 16L17 4L26 16L35 4L44 16L44 32Z" fill="url(#myntraRight)" opacity="0.95"/>
+    <path d="M18 32L18 16L26 16L26 32Z" fill="#FF3E6C"/>
   </g>
 </svg>

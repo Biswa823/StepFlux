@@ -1,478 +1,92 @@
 <!DOCTYPE html>
-
-<html class="light" lang="en">
-
+<html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <script id="theme-preload-script">
-        (function() {
-            let isDarkMode = false;
-            if (window.StepFlux && typeof window.StepFlux.getThemeMode === 'function') {
-                isDarkMode = window.StepFlux.getThemeMode() === 'dark';
-            } else {
-                isDarkMode = localStorage.getItem('theme_mode') === 'dark';
-            }
-            if (isDarkMode) {
-                document.documentElement.classList.remove('light');
-                document.documentElement.classList.add('dark');
-            } else {
-                document.documentElement.classList.remove('dark');
-                document.documentElement.classList.add('light');
-                const styleTag = document.createElement('style');
-                styleTag.id = 'light-mode-styles';
-                styleTag.innerHTML = `
-                    body { background-color: #f4f6f9 !important; color: #1e293b !important; }
-                    header { background-color: transparent !important; }
-                    header div, header button { background-color: rgba(255, 255, 255, 0.9) !important; border-color: rgba(0,0,0,0.05) !important; color: #1e293b !important; }
-                    .bg-surface-dim { background-color: #f4f6f9 !important; }
-                    .stat-card { background-color: #ffffff !important; border: 1px solid rgba(0, 0, 0, 0.05) !important; box-shadow: 0 2px 8px rgba(0,0,0,0.02) !important; border-radius: 28px !important; }
-                    .stat-card span, .stat-card div { color: #1e293b !important; }
-                    .stat-card span.text-primary-fixed { color: #84cc16 !important; }
-                    .bg-surface-container { background-color: #ffffff !important; border: 1px solid rgba(0, 0, 0, 0.05) !important; }
-                    .bg-surface-container-low { background-color: #f8fafc !important; border: 1px solid rgba(0, 0, 0, 0.05) !important; }
-                    .bg-surface-container-high { background-color: #ffffff !important; border: 1px solid rgba(0, 0, 0, 0.05) !important; }
-                    .bg-surface-container-highest { background-color: #e2e8f0 !important; }
-                    .text-on-surface { color: #1e293b !important; }
-                    .text-on-surface-variant { color: #64748b !important; }
-                    .text-white { color: #0f172a !important; }
-                    #search-input { color: #1e293b !important; }
-                    .floating-search-bar-container { background-color: rgba(255, 255, 255, 0.95) !important; border-color: rgba(0,0,0,0.05) !important; }
-                    .map-ctrl-btn { background-color: rgba(255, 255, 255, 0.95) !important; border-color: rgba(0,0,0,0.06) !important; color: #1e293b !important; box-shadow: 0 2px 10px rgba(0,0,0,0.08) !important; }
-                    .map-ctrl-btn span { color: #1e293b !important; }
-                    .map-ctrl-group { background-color: rgba(255, 255, 255, 0.95) !important; border-color: rgba(0,0,0,0.06) !important; box-shadow: 0 2px 10px rgba(0,0,0,0.08) !important; }
-                    .map-ctrl-btn-icon { color: #1e293b !important; }
-                    .map-ctrl-divider { background-color: rgba(0, 0, 0, 0.08) !important; }
-                    .map-ctrl-btn.bg-primary-container { background-color: #65a30d !important; border-color: #65a30d !important; }
-                    .map-ctrl-btn.bg-primary-container span { color: #ffffff !important; }
-                    .poi-btn { background-color: rgba(255, 255, 255, 0.9) !important; border-color: rgba(0, 0, 0, 0.05) !important; color: #1e293b !important; }
-                    .map-gradient-overlay { background: linear-gradient(180deg, rgba(244, 246, 249, 0) 80%, rgba(244, 246, 249, 0.7) 100%) !important; }
-                    #step-count { color: #1e293b !important; }
-                    #step-count-label { color: #64748b !important; }
-                `;
-                document.head.appendChild(styleTag);
-            }
-        })();
-    </script>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>StepFlux - Live Tracker</title>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+    <title>StepFlux - Live Map Cockpit HUD</title>
+    
+    <!-- Tailwind CSS v3 with Plugins -->
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;family=Montserrat:wght@600;700;800&amp;display=swap"
-        rel="stylesheet" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet" />
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-        integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H"
-        crossorigin="anonymous" />
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-        integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"
-        crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/leaflet-rotate@0.2.8/dist/leaflet-rotate.min.js"
-        integrity="sha384-xDisC1Uz7bATMdVxA4/wYu/K6Ybnb+BZ01zEMaMHk45cuRcFCuIprr3ci6ywjdYU"
-        crossorigin="anonymous"></script>
-    <script id="tailwind-config">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    
+    <!-- Material Symbols Outlined -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+    
+    <!-- Leaflet CSS & JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous"/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet-rotate@0.2.8/dist/leaflet-rotate.min.js" integrity="sha384-xDisC1Uz7bATMdVxA4/wYu/K6Ybnb+BZ01zEMaMHk45cuRcFCuIprr3ci6ywjdYU" crossorigin="anonymous"></script>
+    
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
         tailwind.config = {
             darkMode: "class",
             theme: {
                 extend: {
-                    "colors": {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            lime: '#22C55E',
+                            mint: '#10B981',
+                            emerald: '#059669',
+                            dark: '#0B1914',
+                        },
+                        coin: {
+                            gold: '#F59E0B',
+                            amber: '#D97706',
+                            light: '#FEF3C7',
+                        },
+                        // Backward compatibility tokens
                         "surface-bright": "#343944",
-                        "on-primary-container": "#596c00",
-                        "surface-dim": "#0e131d",
-                        "surface-container-highest": "#30353f",
-                        "on-tertiary-fixed-variant": "#594400",
-                        "inverse-primary": "#536600",
-                        "tertiary-container": "#ffdf94",
-                        "tertiary-fixed-dim": "#f5bf00",
-                        "on-secondary": "#2d3137",
-                        "on-background": "#dee2f0",
-                        "on-error-container": "#ffdad6",
-                        "surface-variant": "#30353f",
-                        "on-error": "#690005",
-                        "inverse-surface": "#dee2f0",
-                        "primary-fixed": "#caf300",
-                        "on-primary-fixed": "#171e00",
-                        "on-primary": "#2a3400",
-                        "on-secondary-fixed-variant": "#43474e",
-                        "secondary-fixed-dim": "#c3c6cf",
-                        "outline-variant": "#444932",
-                        "primary-fixed-dim": "#b0d500",
-                        "surface-container-low": "#171c25",
-                        "secondary-fixed": "#dfe2eb",
-                        "outline": "#8f9378",
-                        "secondary-container": "#454950",
-                        "secondary": "#c3c6cf",
-                        "surface-container-lowest": "#090e18",
-                        "inverse-on-surface": "#2b303b",
-                        "on-secondary-container": "#b5b8c1",
-                        "primary-container": "#caf300",
-                        "surface-container": "#1b202a",
-                        "on-secondary-fixed": "#181c22",
-                        "background": "#0e131d",
-                        "surface-tint": "#b0d500",
-                        "on-tertiary-fixed": "#251a00",
-                        "tertiary-fixed": "#ffdf94",
-                        "on-surface": "#dee2f0",
-                        "on-tertiary-container": "#7d6000",
-                        "tertiary": "#ffffff",
-                        "error": "#ffb4ab",
-                        "error-container": "#93000a",
-                        "primary": "#ffffff",
-                        "on-tertiary": "#3e2e00",
-                        "surface-container-high": "#252a34",
-                        "on-primary-fixed-variant": "#3e4c00",
-                        "on-surface-variant": "#c5c9ac",
-                        "surface": "#0e131d"
+                        "on-primary-container": "#0B1914",
+                        "surface-dim": "#eef8f2",
+                        "surface-container-highest": "#e2e8f0",
+                        "primary-fixed": "#22C55E",
+                        "on-primary-fixed": "#0B1914",
+                        "primary-container": "#22C55E"
                     },
-                    "borderRadius": {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
-                    },
-                    "spacing": {
-                        "stack-lg": "32px",
-                        "gutter": "12px",
-                        "stack-md": "16px",
-                        "stack-sm": "4px",
-                        "container-margin": "20px",
-                        "base": "8px"
-                    },
-                    "fontFamily": {
-                        "body-lg": ["Inter"],
-                        "stat-value": ["Montserrat"],
-                        "headline-md": ["Montserrat"],
-                        "display-lg": ["Montserrat"],
-                        "label-bold": ["Inter"],
-                        "body-md": ["Inter"],
-                        "headline-lg-mobile": ["Montserrat"],
-                        "headline-lg": ["Montserrat"]
-                    },
-                    "fontSize": {
-                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
-                        "stat-value": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
-                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
-                        "display-lg": ["48px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
-                        "label-bold": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "700" }],
-                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
-                        "headline-lg-mobile": ["28px", { "lineHeight": "34px", "fontWeight": "700" }],
-                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }]
+                    boxShadow: {
+                        'glow-lime': '0 0 25px -4px rgba(34, 197, 94, 0.45)',
+                        'glow-cockpit': '0 12px 40px -10px rgba(16, 185, 129, 0.16), 0 4px 18px -2px rgba(15, 23, 42, 0.08)',
+                        'glass-float': '0 8px 30px rgba(0, 0, 0, 0.06)',
+                        'gold-glow': '0 4px 14px 0 rgba(245, 158, 11, 0.35)',
                     }
-                },
-            },
+                }
+            }
         }
     </script>
     <style>
-        .map-gradient-overlay {
-            background: linear-gradient(180deg, rgba(14, 19, 29, 0) 80%, rgba(14, 19, 29, 0.7) 100%);
+        @keyframes pulse-ring {
+            0% { transform: scale(0.9); opacity: 0.85; }
+            80%, 100% { transform: scale(2.3); opacity: 0; }
         }
-
-        .leaflet-tile-container {
-            /* This will be dynamic based on light/dark mode */
-            transition: filter 0.5s ease;
+        @keyframes dash-flow {
+            to { stroke-dashoffset: -48; }
         }
-
-        @keyframes pulse {
-            0% {
-                transform: scale(0.95);
-                box-shadow: 0 0 0 0 rgba(202, 243, 0, 0.7);
-            }
-
-            70% {
-                transform: scale(1);
-                box-shadow: 0 0 0 10px rgba(202, 243, 0, 0);
-            }
-
-            100% {
-                transform: scale(0.95);
-                box-shadow: 0 0 0 0 rgba(202, 243, 0, 0);
-            }
+        @keyframes bounce-x {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(5px); }
         }
-
-        @keyframes glow-pulse {
-
-            0%,
-            100% {
-                box-shadow: 0 0 20px 4px rgba(202, 243, 0, 0.35);
-            }
-
-            50% {
-                box-shadow: 0 0 40px 8px rgba(202, 243, 0, 0.55);
-            }
+        .pulse-ring-glow {
+            animation: pulse-ring 2.2s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
         }
-
-        .stat-card {
-            background: rgba(27, 32, 42, 0.92);
-            border: 1px solid rgba(202, 243, 0, 0.18);
-            backdrop-filter: blur(12px);
-            border-radius: 28px;
-            padding: 8px 4px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 1px;
-            transition: all 0.3s ease;
-            min-width: 0;
+        .route-flow-line {
+            stroke-dasharray: 8 6;
+            animation: dash-flow 1.5s linear infinite;
         }
-
-        .stat-card:hover {
-            transform: translateY(-2px);
-            border-color: rgba(202, 243, 0, 0.5);
-            box-shadow: 0 4px 15px rgba(202, 243, 0, 0.15);
+        .animate-bounce-x {
+            animation: bounce-x 1.2s ease-in-out infinite;
         }
-
-        .stat-card .stat-icon {
-            width: 26px;
-            height: 26px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(202, 243, 0, 0.12);
-        }
-
-        .progress-ring {
-            transform: rotate(-90deg);
-        }
-
-        /* Floating premium map controls */
-        .map-ctrl-btn {
-            width: 44px;
-            height: 44px;
-            border-radius: 50% !important;
-            background: rgba(27, 32, 42, 0.9);
-            backdrop-filter: blur(12px);
-            border: 1.5px solid rgba(202, 243, 0, 0.2);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #caf300;
-            cursor: pointer;
-            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .map-ctrl-btn:hover {
-            transform: translateY(-2px) scale(1.08);
-            border-color: rgba(202, 243, 0, 0.7);
-            box-shadow: 0 0 16px rgba(202, 243, 0, 0.4);
-            color: #ffffff;
-        }
-
-        .map-ctrl-btn:active {
-            transform: translateY(0) scale(0.95);
-        }
-
-        .map-ctrl-btn.bg-primary-container {
-            background-color: #caf300 !important;
-            border-color: #caf300 !important;
-        }
-
-        .map-ctrl-btn.bg-primary-container span {
-            color: #171e00 !important;
-        }
-
-        /* Unified Map Control Group Pills */
-        .map-ctrl-group {
-            background: rgba(27, 32, 42, 0.9);
-            backdrop-filter: blur(12px);
-            border: 1.5px solid rgba(202, 243, 0, 0.2);
-            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 9999px;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .map-ctrl-btn-icon {
-            color: #caf300;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .map-ctrl-btn-icon:hover {
-            transform: scale(1.1);
-            color: #ffffff;
-        }
-
-        .map-ctrl-btn-icon:active {
-            transform: scale(0.9);
-        }
-
-        .map-ctrl-divider {
-            background-color: rgba(255, 255, 255, 0.15);
-        }
-
-        /* Floating glassmorphism search bar */
-        .floating-search-bar-container {
-            background: rgba(27, 32, 42, 0.9);
-            backdrop-filter: blur(12px);
-            border: 1.5px solid rgba(202, 243, 0, 0.15);
-            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .floating-search-bar-container:focus-within {
-            border-color: #caf300;
-            box-shadow: 0 0 25px rgba(202, 243, 0, 0.45);
-            transform: scale(1.02);
-        }
-
-        /* Floating Entry Animation */
-        @keyframes float-in {
-            0% {
-                transform: translateY(15px);
-                opacity: 0;
-            }
-
-            100% {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
-
-        .animate-float-in {
-            animation: float-in 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-        }
-
-        /* ⚡ Google Maps Style Flowing Route Glow Animation */
-        @keyframes route-flow {
-            0% {
-                stroke-dashoffset: 0;
-            }
-
-            100% {
-                stroke-dashoffset: -30;
-            }
-        }
-
-        @keyframes route-glow-pulse {
-
-            0%,
-            100% {
-                opacity: 0.7;
-                filter: drop-shadow(0 0 4px rgba(0, 124, 255, 0.6));
-            }
-
-            50% {
-                opacity: 1;
-                filter: drop-shadow(0 0 10px rgba(0, 180, 255, 0.9)) drop-shadow(0 0 20px rgba(0, 124, 255, 0.4));
-            }
-        }
-
-        .flowing-route-line {
-            stroke-dasharray: 12, 8;
-            animation: route-flow 0.8s linear infinite;
-        }
-
-        .route-glow-layer {
-            stroke-dasharray: 12, 8;
-            animation: route-flow 0.8s linear infinite, route-glow-pulse 2.5s ease-in-out infinite;
-            filter: drop-shadow(0 0 6px rgba(0, 160, 255, 0.8));
-        }
-
-        /* Walked path glow for the trail behind user */
-        .walked-path-glow {
-            filter: drop-shadow(0 0 5px rgba(202, 243, 0, 0.6));
-        }
-
-        /* Micro step bounce animation */
-        @keyframes step-bounce {
-
-            0%,
-            100% {
-                transform: scale(1);
-            }
-
-            50% {
-                transform: scale(1.15) rotate(6deg);
-            }
-        }
-
-        .step-active {
-            animation: step-bounce 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            color: #caf300 !important;
-            text-shadow: 0 0 10px rgba(202, 243, 0, 0.4);
-        }
-
-        /* Destination Pin Breathing Neon Glow */
-        @keyframes dest-pulse {
-
-            0%,
-            100% {
-                transform: scale(1);
-                filter: drop-shadow(0 0 4px rgba(202, 243, 0, 0.6));
-            }
-
-            50% {
-                transform: scale(1.08);
-                filter: drop-shadow(0 0 16px rgba(202, 243, 0, 0.95));
-            }
-        }
-
-        .custom-dest-icon span {
-            animation: dest-pulse 2s infinite ease-in-out;
-            transform-origin: bottom center;
-            display: inline-block;
-        }
-
-        /* Golden Coin Spinning & Ripple Animations */
-        @keyframes coin-spin {
-            0% {
-                transform: rotateY(0deg);
-            }
-
-            100% {
-                transform: rotateY(360deg);
-            }
-        }
-
-        @keyframes coin-ripple {
-            0% {
-                transform: scale(0.7);
-                opacity: 0.9;
-            }
-
-            100% {
-                transform: scale(1.6);
-                opacity: 0;
-            }
-        }
-
-        .glowing-coin-marker span {
-            animation: coin-spin 2.5s infinite linear;
-            display: inline-block;
-        }
-
-        /* POI Button styling & hide scrollbars */
-        .poi-btn.active-poi {
-            background-color: #caf300 !important;
-            color: #000000 !important;
-            border-color: #caf300 !important;
-            box-shadow: 0 0 12px rgba(202, 243, 0, 0.45);
-        }
-
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-    </style>
-    <style>
-        body {
-            min-height: max(884px, 100dvh);
-        }
-
-        /* Hide Leaflet default divIcon backgrounds */
         .custom-user-icon,
         .custom-dest-icon,
         .glowing-coin-marker,
@@ -480,254 +94,329 @@
             background: none !important;
             border: none !important;
         }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .poi-btn.active-poi {
+            background-color: #22C55E !important;
+            color: #ffffff !important;
+            border-color: #10B981 !important;
+            box-shadow: 0 0 14px rgba(34, 197, 94, 0.45) !important;
+        }
+        .leaflet-container {
+            background: #eef8f2 !important;
+            font-family: inherit;
+        }
     </style>
 </head>
+<body class="bg-[#e7f4eb] text-slate-900 font-sans antialiased select-none flex justify-center items-center min-h-screen p-0 sm:p-4">
 
-<body
-    class="bg-surface-dim text-on-surface font-body-md overflow-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- BEGIN: MobileDeviceFrame -->
+<div class="relative w-full max-w-[430px] h-[100dvh] max-h-[884px] bg-[#eef8f2] sm:rounded-[48px] shadow-2xl overflow-hidden flex flex-col justify-between border-0 sm:border-[8px] sm:border-slate-800" data-purpose="mobile-viewport">
 
-    <!-- ===== TOP BAR ===== -->
-    <header class="fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-4 pb-1"
-        style="padding-top: 16px;">
-        <div
-            class="flex items-center gap-2 bg-surface-container/85 backdrop-blur-md px-4 py-2 rounded-full border border-primary-fixed/20">
-            <span class="material-symbols-outlined text-primary-fixed text-xl"
-                style="font-variation-settings:'FILL' 1;">gps_fixed</span>
-            <div class="flex flex-col leading-none">
-                <span class="font-label-bold text-[13px] text-on-surface">GPS: <b
-                        class="text-primary-fixed">STRONG</b></span>
-                <span class="text-[10px] text-on-surface-variant" id="gps-accuracy">Accuracy: 5m</span>
+    <!-- ======================================================== -->
+    <!-- 1. FULLSCREEN LEAFLET LIVE GPS MAP                       -->
+    <!-- ======================================================== -->
+    <div class="absolute inset-0 w-full h-full overflow-hidden z-0" id="map-section" data-purpose="fullscreen-vector-map">
+        <div id="map" class="absolute inset-0 w-full h-full z-0" style="width:100%;height:100%;"></div>
+        <!-- Soft top/bottom aesthetic gradient vignettes -->
+        <div class="absolute inset-0 pointer-events-none z-10 bg-gradient-to-b from-[#eef8f2]/30 via-transparent to-[#eef8f2]/20"></div>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- 2. TOP FLOATING ISLAND HUD & NAVIGATION SEARCH           -->
+    <!-- ======================================================== -->
+    <header class="relative z-30 pt-2 px-3 pb-1 flex flex-col gap-2 pointer-events-none flex-shrink-0">
+        <!-- iOS Status Bar -->
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-800 px-2 pt-0.5">
+            <span class="font-bold">9:41</span>
+            <div class="flex items-center space-x-1.5">
+                <svg class="w-3.5 h-3.5 text-slate-800" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.28 19.58 10.59 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"></path></svg>
+                <span class="text-[11px] font-bold">5G</span>
+                <div class="w-5 h-2.5 border border-slate-700 rounded-sm p-0.5 flex items-center">
+                    <div class="w-full h-full bg-slate-800 rounded-2xs"></div>
+                </div>
             </div>
         </div>
-        <button
-            class="flex items-center gap-2 bg-surface-container/85 backdrop-blur-md pl-1 pr-3 py-1 rounded-full border border-primary-fixed/20"
-            onclick="location.href='../stepflux_dashboard/code.html'">
-            <div
-                class="w-9 h-9 rounded-full bg-surface-container-highest border border-white/10 flex items-center justify-center overflow-hidden">
-                <span class="material-symbols-outlined text-on-surface-variant text-xl"
-                    style="font-variation-settings:'FILL' 1;">person</span>
-            </div>
-            <div class="flex flex-col leading-none mr-1">
-                <span class="text-[10px] text-on-surface-variant">Level</span>
-                <span class="font-label-bold text-[13px] text-primary-fixed">12</span>
-            </div>
-            <span class="material-symbols-outlined text-on-surface-variant text-base">chevron_right</span>
-        </button>
-    </header>
 
-    <main class="relative h-screen w-full flex flex-col">
-
-        <!-- ===== MAP SECTION ===== -->
-        <section class="relative flex-[1.3] w-full overflow-hidden bg-surface-container-low" id="map-section">
-            <div class="absolute inset-0 z-0" id="map" style="width:100%;height:100%;"></div>
-
-            <!-- Search Bar with Premium Floating & Entrance Styles -->
-            <div class="absolute top-[70px] left-6 right-6 z-[1000] flex gap-2 items-center animate-float-in">
-                <div
-                    class="flex-grow flex items-center floating-search-bar-container px-3 py-1.5 rounded-xl border border-primary-fixed/15 shadow-lg h-9">
-                    <span class="material-symbols-outlined text-primary-fixed mr-2"
-                        style="font-size:18px;">search</span>
-                    <input type="text" id="search-input" placeholder="Search destination..." aria-label="Search destination"
-                        class="bg-transparent border-none outline-none text-on-surface placeholder:text-on-surface-variant/40 w-full text-xs" />
-                    <button onclick="clearSearch()" class="hidden text-on-surface-variant hover:text-white"
-                        id="search-clear-btn">
-                        <span class="material-symbols-outlined" style="font-size:16px;">close</span>
-                    </button>
+        <!-- Top Floating Island HUD Capsule -->
+        <div class="pointer-events-auto flex items-center justify-between bg-white/90 backdrop-blur-xl px-3.5 py-2 rounded-full border border-white/80 shadow-glass-float" data-purpose="top-island-hud">
+            <!-- Live GPS Pulse -->
+            <div class="flex items-center gap-2">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                </span>
+                <div class="flex flex-col">
+                    <span class="text-[9.5px] font-black uppercase tracking-wider text-slate-700 leading-tight">GPS <span class="text-brand-lime font-black">LIVE</span></span>
+                    <span class="text-[8.5px] font-medium text-slate-400 leading-none" id="gps-accuracy">3m Acc.</span>
                 </div>
-                <button onclick="centerOnUser()" id="search-recenter-btn"
-                    class="w-9 h-9 rounded-full bg-surface-container/90 backdrop-blur-md border border-primary-fixed/20 flex items-center justify-center shadow-lg active:scale-95 transition-transform hover:shadow-primary-fixed/20 hover:shadow-lg flex-shrink-0"
-                    title="My Location">
-                    <span class="material-symbols-outlined text-primary-fixed text-lg"
-                        style="font-variation-settings:'FILL' 1;">my_location</span>
+            </div>
+
+            <!-- Session Timer Center Badge -->
+            <div class="flex items-center gap-1.5 px-3 py-1 bg-emerald-500/10 rounded-full border border-emerald-500/20">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span class="font-mono text-xs font-extrabold text-brand-dark tracking-tight" id="time-val">00:00</span>
+            </div>
+
+            <!-- FLUX Coin Counter Badge -->
+            <div class="flex items-center gap-1.5 bg-gradient-to-r from-amber-50 to-yellow-100 text-amber-900 px-2.5 py-1 rounded-full border border-amber-200 shadow-xs cursor-pointer active:scale-95 transition" onclick="location.href='../wallet_rewards/code.html'">
+                <div class="w-4 h-4 rounded-full bg-gradient-to-tr from-amber-400 to-yellow-300 flex items-center justify-center text-[9px] font-black text-amber-950 shadow-gold-glow">⚡</div>
+                <span class="text-xs font-black tracking-tight text-amber-900 leading-none"><span id="earn-val">0.00</span> FLUX</span>
+                <span class="text-[9px] font-bold text-amber-700" id="earn-usd">($0.00)</span>
+            </div>
+        </div>
+
+        <!-- Floating Direction / Navigation Search & POI Categories -->
+        <div class="flex flex-col gap-2 pointer-events-auto relative" data-purpose="search-and-categories">
+            <!-- Search Input Bar -->
+            <div class="flex items-center gap-2.5 bg-white/95 backdrop-blur-xl px-3.5 py-2.5 rounded-2xl shadow-glass-float border border-emerald-100/80 transition-all">
+                <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                <input id="search-input" class="w-full bg-transparent text-xs font-semibold text-slate-800 placeholder-slate-400 focus:outline-none border-0 p-0" placeholder="Search destination, cafe, park..." type="text" autocomplete="off"/>
+                <button id="search-clear-btn" class="text-slate-400 hover:text-slate-600 hidden">
+                    <span class="material-symbols-outlined text-sm">close</span>
+                </button>
+                <button id="search-recenter-btn" onclick="centerOnUser()" aria-label="My Location" class="text-slate-400 hover:text-brand-lime transition shrink-0" title="My Location">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M12 2v3m0 14v3M2 12h3m14 0h3" stroke-linecap="round"></path>
+                    </svg>
                 </button>
             </div>
 
-            <!-- POI Quick Filters Scrollbar (Google Maps style) -->
-            <div id="poi-filters"
-                class="absolute top-[124px] left-4 right-4 z-[990] flex gap-2 overflow-x-auto no-scrollbar py-1 animate-float-in select-none">
-                <button onclick="togglePOI('cafe', '☕', '#ffd27f')"
-                    class="poi-btn flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container/90 backdrop-blur-md border border-white/10 shadow-sm text-xs font-bold text-on-surface whitespace-nowrap active:scale-95 transition-transform">
-                    <span>☕</span> <span>Cafes</span>
+            <!-- POI Category Filter Pills -->
+            <div id="poi-filters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 select-none">
+                <button onclick="togglePOI('cafe', '☕', '#ffd27f')" class="poi-btn flex items-center gap-1 bg-white/90 backdrop-blur-xl hover:bg-emerald-50 text-slate-700 px-3 py-1.5 rounded-full border border-emerald-100/80 shadow-xs shrink-0 transition active:scale-95 text-[11px] font-bold">
+                    <span class="text-xs">☕</span><span>Cafes</span>
                 </button>
-                <button onclick="togglePOI('hospital', '🏥', '#ff6b6b')"
-                    class="poi-btn flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container/90 backdrop-blur-md border border-white/10 shadow-sm text-xs font-bold text-on-surface whitespace-nowrap active:scale-95 transition-transform">
-                    <span>🏥</span> <span>Hospitals</span>
+                <button onclick="togglePOI('hospital', '🏥', '#ff6b6b')" class="poi-btn flex items-center gap-1 bg-white/90 backdrop-blur-xl hover:bg-emerald-50 text-slate-700 px-3 py-1.5 rounded-full border border-emerald-100/80 shadow-xs shrink-0 transition active:scale-95 text-[11px] font-bold">
+                    <span class="text-xs">🏥</span><span>Hospitals</span>
                 </button>
-                <button onclick="togglePOI('atm', '🏧', '#4dabf7')"
-                    class="poi-btn flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container/90 backdrop-blur-md border border-white/10 shadow-sm text-xs font-bold text-on-surface whitespace-nowrap active:scale-95 transition-transform">
-                    <span>🏧</span> <span>ATMs</span>
+                <button onclick="togglePOI('atm', '🏧', '#4dabf7')" class="poi-btn flex items-center gap-1 bg-white/90 backdrop-blur-xl hover:bg-emerald-50 text-slate-700 px-3 py-1.5 rounded-full border border-emerald-100/80 shadow-xs shrink-0 transition active:scale-95 text-[11px] font-bold">
+                    <span class="text-xs">🏧</span><span>ATMs</span>
                 </button>
-                <button onclick="togglePOI('supermarket', '🛒', '#51cf66')"
-                    class="poi-btn flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container/90 backdrop-blur-md border border-white/10 shadow-sm text-xs font-bold text-on-surface whitespace-nowrap active:scale-95 transition-transform">
-                    <span>🛒</span> <span>Stores</span>
+                <button onclick="togglePOI('supermarket', '🛒', '#51cf66')" class="poi-btn flex items-center gap-1 bg-white/90 backdrop-blur-xl hover:bg-emerald-50 text-slate-700 px-3 py-1.5 rounded-full border border-emerald-100/80 shadow-xs shrink-0 transition active:scale-95 text-[11px] font-bold">
+                    <span class="text-xs">🛒</span><span>Stores</span>
+                </button>
+                <button onclick="togglePOI('park', '🌳', '#10B981')" class="poi-btn flex items-center gap-1 bg-white/90 backdrop-blur-xl hover:bg-emerald-50 text-slate-700 px-3 py-1.5 rounded-full border border-emerald-100/80 shadow-xs shrink-0 transition active:scale-95 text-[11px] font-bold">
+                    <span class="text-xs">🌳</span><span>Parks</span>
                 </button>
             </div>
 
-            <!-- Route Progress Indicator Badge (Initially Hidden - Shifted down for POI bar) -->
-            <div id="route-progress-badge"
-                class="absolute top-[144px] left-1/2 -translate-x-1/2 z-[1000] bg-surface-container/90 backdrop-blur-md px-4 py-2 rounded-full border border-primary-fixed/20 shadow-lg text-[11px] font-label-bold text-primary-fixed flex items-center gap-1.5 hidden animate-float-in">
-                <span class="material-symbols-outlined text-sm text-primary-fixed animate-pulse"
-                    style="font-variation-settings:'FILL' 1;">tour</span>
+            <!-- Route Progress Goal Badge -->
+            <div id="route-progress-badge" class="bg-white/95 backdrop-blur-xl px-4 py-2 rounded-full border border-emerald-200/80 shadow-glass-float text-[11px] font-bold text-emerald-800 flex items-center gap-1.5 hidden animate-float-in self-center">
+                <span class="material-symbols-outlined text-sm text-emerald-600 animate-pulse" style="font-variation-settings:'FILL' 1;">tour</span>
                 <span id="route-progress-text">Goal: 0m (0% completed)</span>
             </div>
 
-            <!-- Search Results Dropdown (Google Maps-style tall scrollable list) -->
-            <div id="search-results"
-                class="absolute top-[112px] left-6 right-6 z-[1000] bg-surface-container/95 backdrop-blur-lg rounded-xl border border-white/10 max-h-[350px] overflow-y-auto hidden shadow-2xl animate-float-in no-scrollbar">
+            <!-- Search Results Dropdown -->
+            <div id="search-results" class="absolute top-[82px] left-0 right-0 z-[1000] bg-white/98 backdrop-blur-2xl rounded-2xl border border-emerald-100 shadow-2xl max-h-[300px] overflow-y-auto hidden no-scrollbar">
             </div>
+        </div>
+    </header>
 
-            <!-- Floating Map Controls Left -->
-            <div class="absolute left-3 bottom-6 z-[900] flex flex-col gap-3 animate-float-in"
-                style="animation-delay: 0.1s;">
-                <div class="map-ctrl-btn rounded-full" onclick="toggleMapLayer()" role="button" tabindex="0"
-                    title="Toggle Map Layer (Satellite / Dark / Light)">
-                    <span class="material-symbols-outlined text-xl">layers</span>
-                </div>
-                <div class="map-ctrl-btn rounded-full" id="floating-recenter-btn" onclick="centerOnUser()" role="button" tabindex="0" title="Recenter Camera">
-                    <span class="material-symbols-outlined text-xl">navigation</span>
-                </div>
-                <!-- Rotation Controls Group (Horizontal Pill) -->
-                <div class="map-ctrl-group h-11 px-1">
-                    <div class="w-9 h-9 rounded-full flex items-center justify-center map-ctrl-btn-icon hover:bg-white/10 active:scale-95 transition-transform" onclick="rotateMap(-15)" role="button" tabindex="0" title="Rotate Left">
-                        <span class="material-symbols-outlined text-lg">rotate_left</span>
+    <!-- ======================================================== -->
+    <!-- 3. RIGHT EDGE ERGONOMIC FLOATING CONTROL CAPSULE         -->
+    <!-- ======================================================== -->
+    <aside class="absolute right-3 top-[195px] z-20 flex flex-col gap-2" data-purpose="floating-control-capsule">
+        <div class="flex flex-col items-center bg-white/90 backdrop-blur-xl rounded-2xl shadow-glass-float border border-white/80 p-1 gap-1">
+            <!-- Compass Sensor Button -->
+            <button id="compass-btn" onclick="toggleCompassMode()" aria-label="Compass Orientation" class="w-9 h-9 rounded-xl flex items-center justify-center text-slate-700 hover:bg-emerald-50 hover:text-brand-lime transition active:scale-95">
+                <svg id="compass-icon" class="w-4 h-4 text-brand-mint transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <polygon fill="#10B981" fill-opacity="0.25" points="12 2 19 21 12 17 5 21 12 2"></polygon>
+                </svg>
+            </button>
+
+            <!-- 3D Tilt View Toggle -->
+            <button onclick="rotateMap(15)" aria-label="Toggle 3D View" class="w-9 h-9 rounded-xl flex items-center justify-center hover:bg-emerald-50 hover:text-brand-lime transition active:scale-95 text-[11px] font-black text-slate-600">
+                3D
+            </button>
+
+            <!-- Route Elevation Profile / Rotate Left Toggle -->
+            <button onclick="rotateMap(-15)" aria-label="Elevation Profile" class="w-9 h-9 rounded-xl flex items-center justify-center text-slate-700 hover:bg-emerald-50 hover:text-brand-lime transition active:scale-95">
+                <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M3 18l5-8 4 5 7-10 2 3" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+            </button>
+
+            <!-- Map Layers Toggle (Satellite / Dark / Vector) -->
+            <button onclick="toggleMapLayer()" aria-label="Map Layers" class="w-9 h-9 rounded-xl flex items-center justify-center text-slate-700 hover:bg-emerald-50 hover:text-brand-lime transition active:scale-95">
+                <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+            </button>
+
+            <!-- Map Fullscreen Toggle Button -->
+            <button id="fullscreen-btn" onclick="toggleFullscreenMap()" aria-label="Toggle Fullscreen Map" class="w-9 h-9 rounded-xl flex items-center justify-center text-slate-700 hover:bg-emerald-50 hover:text-brand-lime transition active:scale-95">
+                <span class="material-symbols-outlined text-lg text-slate-600" id="fullscreen-icon">fullscreen</span>
+            </button>
+        </div>
+
+        <!-- Recenter GPS Location Quick Floating Button -->
+        <button id="floating-recenter-btn" onclick="centerOnUser()" aria-label="Recenter Location" class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-lime to-brand-mint text-white shadow-glow-lime flex items-center justify-center transition active:scale-90 mx-auto" title="Recenter Camera">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" fill="currentColor" r="3"></circle>
+                <path d="M12 2v3m0 14v3M2 12h3m14 0h3" stroke-linecap="round"></path>
+            </svg>
+        </button>
+    </aside>
+
+    <!-- Spacer to push HUD cockpit card toward bottom -->
+    <div class="flex-1 pointer-events-none"></div>
+
+    <!-- ======================================================== -->
+    <!-- 4. LOWER FLOATING GLASS COCKPIT CARD & CONTROLS DOCK     -->
+    <!-- ======================================================== -->
+    <section class="relative z-30 px-3.5 pb-3 flex flex-col gap-2 flex-shrink-0 mt-auto" id="bottom-panel" data-purpose="floating-cockpit-hud">
+        <!-- Frosted Glass Cockpit Panel -->
+        <div class="bg-white/92 backdrop-blur-2xl rounded-3xl border border-emerald-200/60 shadow-glow-cockpit p-3.5 flex flex-col gap-3">
+            <!-- Speedometer / Tempo Header + Dynamic Sparkline Wave -->
+            <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-brand-lime animate-ping"></span>
+                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Current Tempo</span>
                     </div>
-                    <div class="map-ctrl-divider w-[1px] h-5 mx-1"></div>
-                    <div class="w-9 h-9 rounded-full flex items-center justify-center map-ctrl-btn-icon hover:bg-white/10 active:scale-95 transition-transform" onclick="rotateMap(15)" role="button" tabindex="0" title="Rotate Right">
-                        <span class="material-symbols-outlined text-lg">rotate_right</span>
+                    <div class="flex items-baseline gap-1 mt-0.5">
+                        <span class="text-3xl font-black tracking-tight text-slate-900 leading-none" id="speed-val">0.0</span>
+                        <span class="text-xs font-extrabold text-brand-emerald">km/h</span>
+                        <span class="text-[11px] font-semibold text-slate-400 ml-1.5">AVG PACE</span>
                     </div>
                 </div>
-            </div>
-
-            <!-- Floating Map Controls Right -->
-            <div class="absolute right-3 bottom-6 z-[900] flex flex-col gap-3 animate-float-in"
-                style="animation-delay: 0.2s;">
-                <!-- Zoom Controls Group (Vertical Pill) -->
-                <div class="map-ctrl-group flex-col w-11 py-1">
-                    <div class="w-9 h-9 rounded-full flex items-center justify-center map-ctrl-btn-icon hover:bg-white/10 active:scale-95 transition-transform" onclick="manualZoomIn()" role="button" tabindex="0" title="Zoom In">
-                        <span class="material-symbols-outlined text-xl">add</span>
-                    </div>
-                    <div class="map-ctrl-divider w-5 h-[1px] my-1"></div>
-                    <div class="w-9 h-9 rounded-full flex items-center justify-center map-ctrl-btn-icon hover:bg-white/10 active:scale-95 transition-transform" onclick="manualZoomOut()" role="button" tabindex="0" title="Zoom Out">
-                        <span class="material-symbols-outlined text-xl">remove</span>
-                    </div>
-                </div>
-                <!-- Premium compass sensor / orientation navigation toggle button -->
-                <div class="map-ctrl-btn rounded-full flex items-center justify-center relative" id="compass-btn"
-                    onclick="toggleCompassMode()" role="button" tabindex="0" title="Toggle Compass Navigation Mode / Reset Rotation">
-                    <span class="material-symbols-outlined text-xl text-primary-fixed" id="compass-icon"
-                        style="font-variation-settings: 'FILL' 1;">explore</span>
-                </div>
-                <!-- Fullscreen Toggle Button -->
-                <div class="map-ctrl-btn rounded-full flex items-center justify-center relative" id="fullscreen-btn"
-                    onclick="toggleFullscreenMap()" role="button" tabindex="0" title="Toggle Fullscreen Map">
-                    <span class="material-symbols-outlined text-xl text-primary-fixed" id="fullscreen-icon"
-                        style="font-variation-settings: 'FILL' 1;">fullscreen</span>
-                </div>
-            </div>
-
-            <div class="absolute inset-0 map-gradient-overlay z-10 pointer-events-none"></div>
-        </section>
-
-        <!-- ===== BOTTOM PANEL ===== -->
-        <section class="flex-1 bg-surface-dim px-3 pt-3 pb-2 flex flex-col justify-between gap-2 overflow-hidden" id="bottom-panel">
-
-            <!-- 5 Stat Cards Row -->
-            <div class="grid grid-cols-5 gap-1 mt-3">
-                <div class="stat-card">
-                    <div class="stat-icon"><span class="material-symbols-outlined text-primary-fixed text-base"
-                            style="font-variation-settings:'FILL' 1;">speed</span></div>
-                    <span class="text-[10px] text-on-surface-variant font-bold uppercase tracking-wider">Speed</span>
-                    <span class="text-primary-fixed font-stat-value text-lg leading-none" id="speed-val">0</span>
-                    <span class="text-[9px] text-on-surface-variant">KM/H</span>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon"><span class="material-symbols-outlined text-primary-fixed text-base"
-                            style="font-variation-settings:'FILL' 1;">route</span></div>
-                    <span class="text-[10px] text-on-surface-variant font-bold uppercase tracking-wider">Distance</span>
-                    <span class="text-primary-fixed font-stat-value text-lg leading-none" id="dist-val">0.00</span>
-                    <span class="text-[9px] text-on-surface-variant">KM</span>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon"><span class="material-symbols-outlined text-primary-fixed text-base"
-                            style="font-variation-settings:'FILL' 1;">schedule</span></div>
-                    <span class="text-[10px] text-on-surface-variant font-bold uppercase tracking-wider">Time</span>
-                    <span class="text-primary-fixed font-stat-value text-lg leading-none" id="time-val">00:00</span>
-                    <span class="text-[9px] text-on-surface-variant">MIN</span>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon"><span class="material-symbols-outlined text-primary-fixed text-base"
-                            style="font-variation-settings:'FILL' 1;">local_fire_department</span></div>
-                    <span class="text-[10px] text-on-surface-variant font-bold uppercase tracking-wider">Calories</span>
-                    <span class="text-primary-fixed font-stat-value text-lg leading-none" id="cal-val">0</span>
-                    <span class="text-[9px] text-on-surface-variant">KCAL</span>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon"><span class="material-symbols-outlined text-primary-fixed text-base"
-                            style="font-variation-settings:'FILL' 1;">account_balance_wallet</span></div>
-                    <span class="text-[10px] text-on-surface-variant font-bold uppercase tracking-wider">Earning</span>
-                    <span class="text-primary-fixed font-stat-value text-lg leading-none" id="earn-val">0.00</span>
-                    <span class="text-[9px] text-on-surface-variant">SFX</span>
+                <!-- Mini Pace Sparkline Wave SVG -->
+                <div class="flex flex-col items-end">
+                    <span class="text-[9px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200/50 mb-1">+0.4 km/h vs avg</span>
+                    <svg class="w-28 h-7 overflow-visible" fill="none" viewBox="0 0 110 30">
+                        <defs>
+                            <linearGradient id="waveFill" x1="0" x2="0" y1="0" y2="1">
+                                <stop offset="0%" stop-color="#22C55E" stop-opacity="0.3"></stop>
+                                <stop offset="100%" stop-color="#22C55E" stop-opacity="0"></stop>
+                            </linearGradient>
+                        </defs>
+                        <path d="M 0 22 Q 15 10 30 18 T 60 12 T 90 20 T 110 8 L 110 30 L 0 30 Z" fill="url(#waveFill)"></path>
+                        <path d="M 0 22 Q 15 10 30 18 T 60 12 T 90 20 T 110 8" stroke="#10B981" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+                        <circle cx="110" cy="8" fill="#22C55E" r="3"></circle>
+                    </svg>
                 </div>
             </div>
 
-            <!-- Steps + Circular Progress -->
-            <div
-                class="bg-surface-container/80 border border-primary-fixed/15 rounded-2xl px-3 py-2.5 flex items-center justify-between mt-2.5">
-                <div class="flex items-center gap-3">
-                    <span id="footprint-icon"
-                        class="material-symbols-outlined text-primary-fixed text-3xl inline-block transition-transform duration-200"
-                        style="font-variation-settings:'FILL' 1;">footprint</span>
+            <!-- 3 Key Data Pods Grid -->
+            <div class="grid grid-cols-3 gap-2" data-purpose="hud-data-pods">
+                <!-- POD 1: STEPS + Sleek Circular Arc Tracker -->
+                <div class="bg-[#f8fdf9] border border-emerald-100 rounded-2xl p-2.5 flex items-center justify-between">
                     <div class="flex flex-col">
-                        <span class="text-[10px] text-on-surface-variant font-bold uppercase tracking-widest">Steps
-                            Today</span>
-                        <span class="font-stat-value text-3xl text-primary-fixed leading-none" id="step-count">0</span>
-                        <span class="text-[10px] text-on-surface-variant mt-0.5">GOAL 10,000 STEPS</span>
+                        <span class="text-[9px] font-extrabold uppercase tracking-wide text-slate-400">Steps</span>
+                        <span class="text-base font-black text-slate-900 leading-tight" id="step-count">0</span>
+                        <span class="text-[8.5px] font-semibold text-slate-400 leading-none">/ 10,000</span>
                     </div>
-                </div>
-                <div class="flex items-center gap-2">
-                    <div class="relative w-14 h-14">
-                        <svg class="progress-ring w-14 h-14" viewBox="0 0 56 56">
-                            <circle cx="28" cy="28" r="24" stroke="rgba(202,243,0,0.12)" stroke-width="4" fill="none" />
-                            <circle id="progress-circle" cx="28" cy="28" r="24" stroke="#caf300" stroke-width="4"
-                                fill="none" stroke-linecap="round" stroke-dasharray="150.796"
-                                stroke-dashoffset="150.796" />
+                    <!-- Circular Arc -->
+                    <div class="relative w-8 h-8 flex items-center justify-center shrink-0">
+                        <svg class="w-8 h-8 -rotate-90" viewBox="0 0 56 56">
+                            <circle cx="28" cy="28" fill="none" r="24" stroke="#e2f3e8" stroke-width="5"></circle>
+                            <circle id="progress-circle" cx="28" cy="28" fill="none" r="24" stroke="#22C55E" stroke-dasharray="150.796" stroke-dashoffset="150.796" stroke-linecap="round" stroke-width="5"></circle>
                         </svg>
-                        <span
-                            class="absolute inset-0 flex items-center justify-center text-primary-fixed font-bold text-xs"
-                            id="progress-pct">0%</span>
+                        <span class="absolute text-[8px] font-black text-brand-dark" id="progress-pct">0%</span>
+                        <span id="footprint-icon" class="hidden"></span>
                     </div>
-                    <span class="material-symbols-outlined text-on-surface-variant text-xl">chevron_right</span>
+                </div>
+
+                <!-- POD 2: DISTANCE -->
+                <div class="bg-[#f8fdf9] border border-emerald-100 rounded-2xl p-2.5 flex flex-col justify-between">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[9px] font-extrabold uppercase tracking-wide text-slate-400">Dist</span>
+                        <div class="w-4 h-4 rounded-full bg-cyan-100 text-cyan-700 flex items-center justify-center">
+                            <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"></path></svg>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="text-base font-black text-slate-900 leading-tight" id="dist-val">0.00</span>
+                        <span class="text-[9px] font-bold text-slate-400 ml-0.5">km</span>
+                    </div>
+                </div>
+
+                <!-- POD 3: CALORIES -->
+                <div class="bg-[#f8fdf9] border border-emerald-100 rounded-2xl p-2.5 flex flex-col justify-between">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[9px] font-extrabold uppercase tracking-wide text-slate-400">Burn</span>
+                        <div class="w-4 h-4 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center">
+                            <span class="text-[9px] leading-none">🔥</span>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="text-base font-black text-slate-900 leading-tight" id="cal-val">0</span>
+                        <span class="text-[9px] font-bold text-slate-400 ml-0.5">kcal</span>
+                    </div>
                 </div>
             </div>
 
-            <!-- Action Controls -->
-            <div class="flex items-center gap-2.5 h-14">
-                <button
-                    class="h-full px-5 bg-surface-container-highest rounded-full flex items-center justify-center gap-1.5 active:scale-95 transition-all border border-white/8 group"
-                    id="pause-btn">
-                    <span
-                        class="material-symbols-outlined text-on-surface text-2xl group-active:text-primary-fixed">pause</span>
-                    <span class="font-label-bold text-sm text-on-surface">PAUSE</span>
-                </button>
-                <!-- Stop Button (Big Glowing) -->
-                <div class="flex-1 relative bg-surface-container-highest rounded-full overflow-hidden border border-white/8 flex items-center justify-center h-full"
-                    id="stop-slider-container">
-                    <span
-                        class="absolute z-10 font-label-bold text-sm text-on-surface-variant pointer-events-none uppercase tracking-wider">SLIDE
-                        TO STOP &nbsp;❯❯❯</span>
-                    <div class="absolute left-1 top-1 bottom-1 w-full right-1 bg-error-container/20 rounded-full pointer-events-none opacity-0 transition-opacity"
-                        id="stop-slider-track"></div>
-                    <div class="absolute left-1.5 top-1.5 bottom-1.5 w-11 bg-primary-fixed rounded-full flex items-center justify-center cursor-pointer z-20 shadow-lg"
-                        id="stop-handle" style="animation: glow-pulse 2s infinite;">
-                        <span class="material-symbols-outlined text-on-primary-fixed text-2xl"
-                            style="font-variation-settings:'FILL' 1;">stop</span>
-                    </div>
+            <!-- Reward Streak Banner -->
+            <div class="bg-gradient-to-r from-amber-50 via-yellow-50 to-emerald-50 px-3 py-1.5 rounded-xl border border-amber-200/70 flex items-center justify-between text-xs" data-purpose="reward-streak-banner">
+                <div class="flex items-center gap-1.5">
+                    <span class="text-sm">🔥</span>
+                    <span class="text-[11px] font-extrabold text-amber-950">5-Day Streak Active</span>
+                </div>
+                <div class="flex items-center gap-1 bg-amber-400/20 text-amber-900 font-black text-[10px] px-2 py-0.5 rounded-md border border-amber-300">
+                    <span>⚡ 1.5x FLUX Boost</span>
                 </div>
             </div>
+        </div>
 
-        </section>
-    </main>
-    <script>
+        <!-- ======================================================== -->
+        <!-- 5. FLOATING BOTTOM ACTION DOCK                           -->
+        <!-- ======================================================== -->
+        <div class="flex items-center gap-2.5 pt-0.5" data-purpose="floating-bottom-dock">
+            <!-- Minimal Tactile Pause Button -->
+            <button aria-label="Pause Walking Tracking" class="w-14 h-14 bg-white/95 backdrop-blur-xl hover:bg-white text-slate-800 rounded-2xl border border-slate-200 shadow-glass-float flex flex-col items-center justify-center gap-0.5 transition active:scale-95 shrink-0" id="pause-btn">
+                <svg class="w-5 h-5 text-slate-800 fill-current" viewBox="0 0 24 24">
+                    <rect height="14" rx="1.5" width="3.5" x="6.5" y="5"></rect>
+                    <rect height="14" rx="1.5" width="3.5" x="14" y="5"></rect>
+                </svg>
+                <span class="text-[8.5px] font-black uppercase tracking-wider text-slate-600 pause-label">PAUSE</span>
+            </button>
+
+            <!-- Glowing Gradient Green 'SLIDE TO COMPLETE' Slider -->
+            <div class="relative flex-1 h-14 bg-slate-900 rounded-2xl p-1.5 flex items-center justify-between overflow-hidden shadow-lg select-none cursor-pointer group" data-purpose="slide-to-complete-container" id="stop-slider-container">
+                <!-- Slider Track Glowing Ambient Line -->
+                <div class="absolute inset-x-2 h-1 bg-slate-800 rounded-full" id="stop-slider-track"></div>
+                <!-- Sliding Handle Indicator Knob with Lock Icon -->
+                <div class="relative z-10 w-11 h-11 rounded-xl bg-gradient-to-r from-brand-lime to-brand-mint flex items-center justify-center text-slate-950 shadow-glow-lime transform transition-transform cursor-grab active:cursor-grabbing" id="stop-handle">
+                    <!-- Sleek Lock / Check Icon -->
+                    <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <rect height="10" rx="2" width="14" x="5" y="11"></rect>
+                        <circle cx="12" cy="16" fill="currentColor" r="1.5"></circle>
+                        <path d="M8 11V7a4 4 0 018 0v4"></path>
+                    </svg>
+                </div>
+                <!-- Slider Instruction Text & Animated Chevrons -->
+                <div class="absolute inset-0 flex items-center justify-center pointer-events-none pl-10 pr-4">
+                    <span class="text-[11px] font-black uppercase tracking-widest text-white/90 flex items-center gap-1.5">
+                        SLIDE TO COMPLETE
+                        <span class="text-brand-lime font-mono tracking-tighter text-sm flex items-center animate-bounce-x">
+                            <span>❯</span><span>❯</span><span>❯</span>
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- iOS Home Bar Indicator -->
+        <div class="w-32 h-1 bg-slate-300 rounded-full mx-auto mt-1"></div>
+    </section>
+
+</div>
+<!-- END: MobileDeviceFrame -->
+
+<script>
+
         let steps = 0;
         let stepsBeforeSession = 0;
         const stepEl = document.getElementById('step-count');
@@ -840,33 +529,33 @@
                         }
 
                         // Google Maps style triple-layer route with flowing glow animation ⚡
+                        // Stitch Neon Emerald Route with animated dash flow
                         const borderLine = L.polyline(routeCoords, {
-                            color: '#ffffff',
-                            weight: 10,
-                            opacity: 0.9,
+                            color: '#22C55E',
+                            weight: 16,
+                            opacity: 0.28,
                             lineCap: 'round',
                             lineJoin: 'round'
                         });
 
                         const innerLine = L.polyline(routeCoords, {
-                            color: '#007CFF',
-                            weight: 6,
+                            color: '#10B981',
+                            weight: 7.5,
                             opacity: 1.0,
                             lineCap: 'round',
                             lineJoin: 'round'
                         });
 
-                        // SVG-rendered animated glow layer on top (canvas ignores CSS animations)
                         const svgRenderer = L.svg();
                         const glowLine = L.polyline(routeCoords, {
-                            color: '#00BFFF',
-                            weight: 4,
+                            color: '#ffffff',
+                            weight: 2.5,
                             opacity: 0.85,
                             lineCap: 'round',
                             lineJoin: 'round',
-                            dashArray: '12, 8',
+                            dashArray: '8, 6',
                             renderer: svgRenderer,
-                            className: 'route-glow-layer'
+                            className: 'route-flow-line'
                         });
 
                         targetRouteLine = L.featureGroup([borderLine, innerLine, glowLine]).addTo(map);
@@ -899,28 +588,33 @@
         let activePOIMarkers = [];
         let activePOICategory = null;
 
-        // Custom Glowing Coin Icon using Material Symbols
+        // Custom Glowing FLUX Coin Drop Icon matching Stitch design
         const coinIcon = L.divIcon({
             className: 'glowing-coin-marker',
             html: `
-                <div style="position: relative; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px;">
-                    <!-- Outer pulsating expanding ripple ring -->
-                    <div style="position: absolute; width: 28px; height: 28px; background: rgba(255, 215, 0, 0.35); border-radius: 50%; animation: coin-ripple 2s infinite ease-out;"></div>
-                    <!-- 3D Spinning Golden Coin -->
-                    <span class="material-symbols-outlined" style="font-size: 26px; color: #ffd700; filter: drop-shadow(0 0 6px rgba(255,215,0,0.8)); font-variation-settings: 'FILL' 1;">monetization_on</span>
+                <div style="position: relative; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px;">
+                    <div class="animate-ping" style="position: absolute; width: 32px; height: 32px; border-radius: 50%; background-color: rgba(245, 158, 11, 0.35);"></div>
+                    <div style="position: relative; width: 28px; height: 28px; border-radius: 50%; background: #FBBF24; border: 2px solid #D97706; box-shadow: 0 3px 6px rgba(245,158,11,0.45); display: flex; align-items: center; justify-content: center; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 900; color: #78350F;">+2</div>
                 </div>
             `,
-            iconSize: [32, 32],
-            iconAnchor: [16, 16]
+            iconSize: [36, 36],
+            iconAnchor: [18, 18]
         });
 
-        // Custom local SVG markers to avoid broken default Leaflet assets inside WebView
+        // Custom Stitch emerald directional user location pin with pulse glow
         const customUserIcon = L.divIcon({
             className: 'custom-user-icon',
             html: `
-                <div style="position: relative; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;">
-                    <div style="position: absolute; width: 24px; height: 24px; background: rgba(202, 243, 0, 0.4); border-radius: 50%; animation: pulse 2s infinite;"></div>
-                    <div style="position: absolute; width: 14px; height: 14px; background: #caf300; border-radius: 50%; border: 2.5px solid #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,0.4);"></div>
+                <div style="position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; transform: translate(-10px, -10px);">
+                    <div class="pulse-ring-glow" style="position: absolute; width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle, rgba(34,197,94,0.45) 0%, rgba(34,197,94,0) 70%);"></div>
+                    <div style="position: absolute; width: 28px; height: 28px; border-radius: 50%; background: rgba(34,197,94,0.2);"></div>
+                    <div style="position: absolute; width: 22px; height: 22px; border-radius: 50%; background: #ffffff; box-shadow: 0 4px 10px rgba(16,185,129,0.45); display: flex; align-items: center; justify-content: center;">
+                        <div style="width: 14px; height: 14px; border-radius: 50%; background: #10B981; display: flex; align-items: center; justify-content: center;">
+                            <svg style="width: 7px; height: 7px; transform: rotate(-65deg);" viewBox="0 0 10 10" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M 2 2 L 8 5 L 2 8" />
+                            </svg>
+                        </div>
+                    </div>
                 </div>
             `,
             iconSize: [24, 24],
@@ -931,8 +625,8 @@
             className: 'custom-dest-icon',
             html: `
                 <div style="position: relative; display: flex; flex-direction: column; align-items: center;">
-                    <span class="material-symbols-outlined" style="font-size: 38px; color: #caf300; filter: drop-shadow(0px 2px 6px rgba(0,0,0,0.6)); font-variation-settings: 'FILL' 1;">location_on</span>
-                    <div style="width: 8px; height: 8px; background: #caf300; border-radius: 50%; border: 1.5px solid #ffffff; margin-top: -8px; box-shadow: 0 1px 3px rgba(0,0,0,0.4);"></div>
+                    <span class="material-symbols-outlined" style="font-size: 38px; color: #10B981; filter: drop-shadow(0px 3px 8px rgba(16,185,129,0.5)); font-variation-settings: 'FILL' 1;">location_on</span>
+                    <div style="width: 8px; height: 8px; background: #10B981; border-radius: 50%; border: 1.5px solid #ffffff; margin-top: -8px; box-shadow: 0 1px 3px rgba(0,0,0,0.4);"></div>
                 </div>
             `,
             iconSize: [36, 36],
@@ -992,6 +686,7 @@
                 }).addTo(map);
             } else {
                 currentTileLayer = L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+                    subdomains: 'abcd',
                     maxZoom: 20
                 }).addTo(map);
             }
@@ -1835,6 +1530,12 @@
             const earnEl = document.getElementById('earn-val');
             if (earnEl) earnEl.textContent = earnVal;
 
+            const earnUsdEl = document.getElementById('earn-usd');
+            if (earnUsdEl) {
+                const usd = (parseFloat(earnVal) * 0.1).toFixed(2);
+                earnUsdEl.textContent = `($${usd})`;
+            }
+
             // Micro footprint & step bounce animations on step change!
             if (steps !== lastStepsVal) {
                 const sEl = document.getElementById('step-count');
@@ -1995,6 +1696,7 @@
             } else {
                 // Google Road Light mode (Clean vector-style, no API keys needed!)
                 currentTileLayer = L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+                    subdomains: 'abcd',
                     maxZoom: 20
                 }).addTo(map);
                 removeTileFilter();
@@ -2133,22 +1835,64 @@
             window.removeEventListener('touchend', stopDragging);
         });
 
-        // Pause Toggle
+        // Pause Toggle with Stitch Tactical Button
         const pauseBtn = document.getElementById('pause-btn');
-        pauseBtn.addEventListener('click', () => {
-            isPaused = !isPaused;
-            const label = pauseBtn.querySelector('span:last-child');
-            const icon = pauseBtn.querySelector('.material-symbols-outlined');
-            if (isPaused) {
-                label.textContent = 'RESUME';
-                icon.textContent = 'play_arrow';
-                pauseBtn.classList.add('bg-primary-container');
-                pauseBtn.classList.add('text-on-primary-container');
-            } else {
-                label.textContent = 'PAUSE';
-                icon.textContent = 'pause';
-                pauseBtn.classList.remove('bg-primary-container');
-                pauseBtn.classList.remove('text-on-primary-container');
-            }
-        });
-    </script>
+        if (pauseBtn) {
+            pauseBtn.addEventListener('click', () => {
+                isPaused = !isPaused;
+                if (isPaused) {
+                    pauseBtn.innerHTML = `
+                      <svg class="w-5 h-5 text-emerald-600 fill-current" viewBox="0 0 24 24">
+                        <polygon points="6 4 20 12 6 20 6 4"/>
+                      </svg>
+                      <span class="text-[8.5px] font-black uppercase tracking-wider text-emerald-600 pause-label">RESUME</span>
+                    `;
+                    pauseBtn.classList.add('bg-emerald-50', 'border-emerald-300');
+                } else {
+                    pauseBtn.innerHTML = `
+                      <svg class="w-5 h-5 text-slate-800 fill-current" viewBox="0 0 24 24">
+                        <rect height="14" rx="1.5" width="3.5" x="6.5" y="5"></rect>
+                        <rect height="14" rx="1.5" width="3.5" x="14" y="5"></rect>
+                      </svg>
+                      <span class="text-[8.5px] font-black uppercase tracking-wider text-slate-600 pause-label">PAUSE</span>
+                    `;
+                    pauseBtn.classList.remove('bg-emerald-50', 'border-emerald-300');
+                }
+            });
+        }
+
+        // Tap/click fallback on slide-to-stop track
+        if (container && handle) {
+            container.addEventListener('click', (e) => {
+                if (!isDragging && currentX === 0) {
+                    const slideDistance = container.clientWidth - handle.clientWidth - 12;
+                    handle.style.transition = 'transform 0.35s cubic-bezier(0.4, 0, 0.2, 1)';
+                    handle.style.transform = `translateX(${slideDistance}px)`;
+                    if (track) track.style.opacity = '1';
+                    setTimeout(() => {
+                        onStopTriggered();
+                    }, 360);
+                }
+            });
+        }
+
+        // Fallback session clock in desktop/dev browser
+        if (!window.StepFlux) {
+            let sessionSeconds = 0;
+            setInterval(() => {
+                if (!isPaused) {
+                    sessionSeconds++;
+                    const mins = Math.floor(sessionSeconds / 60);
+                    const secs = sessionSeconds % 60;
+                    const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+                    const timeEl = document.getElementById('time-val');
+                    if (timeEl && (timeEl.textContent === '00:00' || !window.StepFlux)) {
+                        timeEl.textContent = formatted;
+                    }
+                }
+            }, 1000);
+        }
+    </script
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html class="light" lang="en">
 <head>
-    <meta charset="utf-8" />
+    <meta charset="utf-8"/>
     <script id="theme-preload-script">
         (function() {
             let isDarkMode = false;
@@ -19,531 +19,657 @@
             }
         })();
     </script>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>StepFlux - Dashboard</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
-    <style>
-        :root { color-scheme: light; }
-        * { box-sizing: border-box; }
-        html, body { margin: 0; min-height: 100%; }
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+    <title>StepFlux - Walk &amp; Earn</title>
+
+    <!-- Tailwind CSS v3 CDN with plugins -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Font Awesome Icons for high-fidelity icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+
+    <!-- Google Fonts: Space Grotesk + Plus Jakarta Sans for Scandinavian editorial precision -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
+    <!-- Material Symbols for modals/permissions compatibility -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'sans-serif'],
+                        grotesk: ['"Space Grotesk"', 'sans-serif'],
+                        jakarta: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#F0FAF4',
+                            100: '#E8F8F0',
+                            200: '#D1F4DE',
+                            400: '#34D399',
+                            500: '#00C853',
+                            600: '#16A34A',
+                            700: '#15803D',
+                            neon: '#84CC16',
+                            mint: '#E2F7EB',
+                            dark: '#0A140F',
+                        },
+                        'sf-lime': '#00C853',
+                        'sf-dark': '#0A140F',
+                        'sf-dark-card': '#121C16',
+                    },
+                    boxShadow: {
+                        'scandi-sm': '0 2px 8px -2px rgba(10, 20, 15, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.04)',
+                        'scandi-card': '0 12px 36px -8px rgba(15, 30, 22, 0.07), 0 4px 12px -2px rgba(0, 0, 0, 0.03)',
+                        'scandi-float': '0 20px 48px -12px rgba(0, 200, 83, 0.22), 0 8px 18px -4px rgba(0, 0, 0, 0.06)',
+                        'glow-emerald': '0 0 35px 2px rgba(0, 200, 83, 0.25)',
+                        'inner-tactile': 'inset 0 1px 2px rgba(255, 255, 255, 0.7), inset 0 -2px 4px rgba(0, 0, 0, 0.04)',
+                        'inner-pressed': 'inset 0 2px 6px rgba(0, 0, 0, 0.12)',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style data-purpose="custom-typography-and-effects">
         body {
-            background: #eef3f7;
-            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-            color: #101d32;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            min-height: max(884px, 100dvh);
-        }
-        button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; border: none; }
-        button:focus-visible { outline: 2px solid #238aef; outline-offset: 2px; }
-
-        .sf-shell {
-            width: min(100vw, 520px);
-            container-type: inline-size;
-            flex: 0 0 auto;
-        }
-        .sf-app {
-            width: 100%;
-            container-type: inline-size;
-            position: relative;
-            overflow: hidden;
-            isolation: isolate;
-            padding: 2.4cqw 0 16cqw;
-            background:
-                radial-gradient(ellipse at 103% 12%, rgba(204,239,255,.63), transparent 33%),
-                radial-gradient(ellipse at 8% 36%, rgba(221,255,207,.42), transparent 28%),
-                linear-gradient(150deg, #ffffff 4%, #fbfdff 56%, #ffffff 100%);
-            box-shadow: 0 0 4cqw rgba(38,57,74,.12);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            background-color: #F3F7F4;
         }
 
-        /* TOP BAR */
-        .sf-topbar {
-            padding-top: max(36px, 5cqw);
-            padding-bottom: 1cqw;
-            margin: 0 4.9cqw 0 6.1cqw;
+        html.dark body {
+            background-color: #070D0A;
+            color: #F1F5F3;
+        }
+
+        /* iOS & Android safe-area insets */
+        .pb-safe {
+            padding-bottom: env(safe-area-inset-bottom, 24px);
+        }
+        .pt-safe {
+            padding-top: env(safe-area-inset-top, 20px);
+        }
+
+        /* Ambient frosted glass */
+        .frosted-glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+        }
+
+        html.dark .frosted-glass {
+            background: rgba(18, 28, 22, 0.85);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .luxe-border {
+            border: 1px solid rgba(15, 23, 42, 0.06);
+        }
+
+        html.dark .luxe-border {
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Sculptural 3D Activity Ring Glow */
+        .ring-shadow {
+            filter: drop-shadow(0 8px 16px rgba(0, 200, 83, 0.28));
+        }
+        .ring-secondary {
+            filter: drop-shadow(0 6px 12px rgba(56, 189, 248, 0.25));
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .streak-dot {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            position: relative;
-            z-index: 8;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
         }
-        .sf-brand { display: flex; align-items: center; gap: 1.5cqw; }
-        .sf-brand-mark { width: 8.1cqw; height: 8.1cqw; color: #48c90b; flex: 0 0 auto; filter: drop-shadow(0 .5cqw 1cqw rgba(81,191,0,.14)); }
-        .sf-runner-logo { display: block; width: 100%; height: 100%; }
-        .sf-brand-word { color: #0d192b; font-size: 4.55cqw; line-height: 1; font-weight: 800; letter-spacing: -.2cqw; white-space: nowrap; }
-        .sf-brand-word span { color: #39bf06; }
-        .sf-header-actions { display: flex; align-items: center; gap: 2.4cqw; }
-        .sf-icon-btn {
-            width: 7.3cqw; height: 7.3cqw; border-radius: 50%; display: grid; place-items: center;
-            position: relative; padding: 0; color: #0f1c30; background: rgba(255,255,255,.92);
-            box-shadow: 0 .6cqw 2cqw rgba(35,74,92,.08), inset 0 0 0 .25cqw rgba(255,255,255,.9);
-            transition: transform .16s ease;
+        .streak-dot.active {
+            background: rgba(245, 191, 0, 0.15);
+            color: #f5bf00;
+            border: 1px solid rgba(245, 191, 0, 0.3);
         }
-        .sf-icon-btn:active { transform: scale(.96); }
-        .sf-icon-btn svg { width: 4.2cqw; height: 4.2cqw; }
-        .sf-gift-btn svg { width: 4.4cqw; height: 4.4cqw; }
-        .sf-notif-dot { position: absolute; width: 1.45cqw; height: 1.45cqw; border-radius: 50%; right: 1.15cqw; top: 1.05cqw; background: #ff3945; box-shadow: 0 0 0 .35cqw white; }
-        .sf-notif-btn.is-read .sf-notif-dot { opacity: 0; }
-
-        /* INTRO */
-        .sf-intro { position: relative; height: 26cqw; margin-top: 3.5cqw; }
-        .sf-greeting-block { position: absolute; left: 5.9cqw; top: .8cqw; z-index: 4; }
-        .sf-greeting-block h1 { margin: 0; font-size: 6.05cqw; letter-spacing: -.22cqw; line-height: 1.12; font-weight: 800; white-space: nowrap; color: #101d32; }
-        .sf-wave { display: inline-block; font-size: .68em; margin-left: .3cqw; vertical-align: .1em; }
-        .sf-tagline { margin: 1.05cqw 0 0 .1cqw; color: #738096; font-size: 2.55cqw; line-height: 1.37; font-weight: 500; }
-        .sf-streak-pill {
-            display: flex; align-items: center; gap: 1.5cqw; height: 8.05cqw; width: 32.5cqw; margin-top: 2.05cqw;
-            padding: 0 1.8cqw; border: .18cqw solid #fff0b2; border-radius: 5cqw;
-            background: linear-gradient(100deg, rgba(255,250,227,.95), rgba(255,255,255,.96));
-            color: #101d32; box-shadow: 0 .8cqw 2.3cqw rgba(243,192,43,.13); white-space: nowrap;
+        .streak-dot.today {
+            background: #f5bf00;
+            color: #1b202a;
+            box-shadow: 0 0 16px rgba(245, 191, 0, 0.5);
+            transform: scale(1.1);
         }
-        .sf-flame { display: grid; place-items: center; width: 5.2cqw; height: 5.2cqw; color: #ff9416; flex: 0 0 auto; }
-        .sf-flame svg { width: 100%; height: 100%; }
-        .sf-streak-pill strong { font-size: 2.65cqw; font-weight: 760; }
-        .sf-pill-chevron { display: grid; place-items: center; font-family: Arial,sans-serif; font-weight: 500; line-height: 1; width: 3.4cqw; height: 3.4cqw; margin-left: auto; border-radius: 50%; background: #fff2c7; font-size: 4.4cqw; }
-        .sf-balance-card {
-            position: absolute; z-index: 5; right: 4.9cqw; top: 0; width: 36.2cqw; height: 13.4cqw; padding: 1.3cqw 1.6cqw;
-            border: .22cqw solid rgba(255,255,255,.65); border-radius: 3.3cqw; display: flex; align-items: center; gap: 1.25cqw;
-            text-align: left; color: #101d32; background: linear-gradient(115deg, rgba(213,255,139,.98), rgba(181,247,107,.96));
-            box-shadow: 0 .8cqw 2cqw rgba(87,170,43,.09); transition: transform .16s ease;
+        .streak-dot.inactive {
+            background: rgba(255, 255, 255, 0.05);
+            color: rgba(200, 210, 225, 0.3);
         }
-        .sf-balance-card:active { transform: scale(.985); }
-        .sf-coin-emblem { width: 7.5cqw; height: 7.5cqw; flex: 0 0 auto; border-radius: 50%; display: grid; place-items: center; background: #fff; }
-        .sf-coin-inner { width: 5.6cqw; height: 5.6cqw; display: grid; place-items: center; border-radius: 50%; border: .45cqw solid #ffe784; background: radial-gradient(circle at 35% 25%, #ffd85b, #ffab00 70%); color: white; font-family: Georgia,serif; font-size: 4.6cqw; font-weight: 800; }
-        .sf-balance-copy { min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: .55cqw; white-space: nowrap; }
-        .sf-balance-copy > span { color: #172535; font-size: 1.8cqw; font-weight: 650; }
-        .sf-balance-copy strong { font-size: 4.4cqw; font-weight: 800; line-height: 1; }
-        .sf-mini-coin { font-style: normal; display: inline-grid; place-items: center; width: 3.7cqw; height: 3.7cqw; vertical-align: .12em; margin-left: .2cqw; border: .32cqw solid #ffdb64; border-radius: 50%; background: #ffb50c; color: #fff; font-size: 2.5cqw; font-family: Georgia,serif; }
-        .sf-card-chevron { margin-left: auto; flex: 0 0 auto; width: 4.2cqw; height: 4.2cqw; border-radius: 50%; background: rgba(255,255,255,.9); font-size: 4.9cqw; color: #183b2b; display: grid; place-items: center; font-family: Arial,sans-serif; font-weight: 500; line-height: 1; }
 
-        /* HERO STAGE */
-        .sf-hero-stage { position: relative; height: 48cqw; margin-top: -1.3cqw; z-index: 2; }
-        .sf-hero-scene {
-            position: absolute; z-index: 1; right: 0; top: -9.35cqw; width: 35.25cqw; height: 57cqw;
-            object-fit: cover; object-position: center; pointer-events: none; user-select: none;
-            -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.9) 5%, #000 13%);
-            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.9) 5%, #000 13%);
+        .confetti-particle {
+            position: fixed;
+            top: -10px;
+            z-index: 9999;
+            pointer-events: none;
+            animation: confettiFall ease-out forwards;
         }
-        .sf-progress-ring { position: absolute; z-index: 3; left: 21.3cqw; top: .15cqw; width: 44.2cqw; height: 44.2cqw; filter: drop-shadow(0 1.2cqw 1.5cqw rgba(95,203,25,.10)); }
-        .sf-ring-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-        .sf-ring-content { position: absolute; inset: 0; display: flex; align-items: center; flex-direction: column; z-index: 2; }
-        .sf-walk-symbol { position: absolute; top: 20.2%; width: 6.1cqw; height: 7.5cqw; color: #28c918; }
-        .sf-step-number { position: absolute; top: 42.7%; font-size: 9.55cqw; line-height: .98; letter-spacing: -.55cqw; font-weight: 800; color: #111d31; font-variant-numeric: tabular-nums; }
-        .sf-step-goal-lbl { position: absolute; top: 64.5%; color: #778399; font-weight: 700; font-size: 2.65cqw; letter-spacing: -.02cqw; white-space: nowrap; }
-        .sf-percent-pill { position: absolute; top: 73.2%; padding: .7cqw 2.0cqw; border-radius: 4cqw; background: #e8fce2; color: #28b72a; font-weight: 800; font-size: 2.35cqw; line-height: 1.3; }
-        .sf-ring-progress { transition: stroke-dasharray 0.35s ease; }
-
-        /* STATS GRID */
-        .sf-stats-grid { width: 90.5cqw; height: 17.8cqw; margin: .8cqw auto 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2.8cqw; }
-        .sf-stat-card {
-            min-width: 0; height: 100%; overflow: hidden; position: relative; border: .18cqw solid rgba(255,255,255,.92); border-radius: 3.15cqw;
-            display: flex; align-items: center; flex-direction: column; padding-top: 2.3cqw; box-shadow: 0 .9cqw 2.1cqw rgba(49,80,103,.07);
+        @keyframes confettiFall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
         }
-        .sf-stat-card::after { content:""; position:absolute; z-index:0; height:31%; left:-5%; right:-5%; bottom:-1%; opacity:.88; clip-path: polygon(0 37%,16% 51%,35% 83%,53% 70%,71% 28%,87% 46%,100% 34%,100% 100%,0 100%); }
-        .sf-dist-card { background: linear-gradient(145deg,#f7fff5,#ffffff 70%); }
-        .sf-dist-card::after { background: linear-gradient(110deg,#d5f9bc,#efffe8); }
-        .sf-cal-card { background: linear-gradient(145deg,#fffaf0,#ffffff 74%); }
-        .sf-cal-card::after { background: linear-gradient(110deg,#fff0c9,#ffdfaa); }
-        .sf-mins-card { background: linear-gradient(145deg,#f2faff,#ffffff 74%); }
-        .sf-mins-card::after { background: linear-gradient(110deg,#d9f1ff,#cbeaff); }
-        .sf-stat-icon { position:relative; z-index:1; width:5.6cqw; height:5.6cqw; border-radius:50%; display:grid; place-items:center; flex:0 0 auto; }
-        .sf-stat-icon svg { width:3.1cqw; height:3.1cqw; }
-        .sf-dist-card .sf-stat-icon { background:#1bc82c; color:#fff; }
-        .sf-cal-card .sf-stat-icon { background:#ff800d; color:#fff; }
-        .sf-mins-card .sf-stat-icon { background:#208ef4; color:#fff; }
-        .sf-stat-value { position:relative; z-index:1; margin-top:1.05cqw; font-size:3.25cqw; line-height:1.06; font-weight:800; letter-spacing:-.08cqw; color:#111d31; }
-        .sf-stat-label { position:relative; z-index:1; margin-top:.55cqw; font-size:1.78cqw; line-height:1.1; font-weight:600; color:#6f7e93; white-space:nowrap; }
-
-        /* TRACK BUTTON */
-        .sf-track-btn {
-            position: relative; width: 90.5cqw; height: 11cqw; margin: 2.4cqw auto 0; display: flex; align-items: center; justify-content: center; gap: 4cqw;
-            padding: 0 4.5cqw; border: .2cqw solid rgba(255,255,255,.95); border-radius: 3cqw;
-            background: linear-gradient(102deg,#78e77a 0%,#c5ff13 41%,#bfff20 100%); color: #071225;
-            box-shadow: 0 1.3cqw 2.4cqw rgba(74,205,35,.15), inset 0 .2cqw .3cqw rgba(255,255,255,.5);
-            font-size: 3.25cqw; font-weight: 800; letter-spacing: -.05cqw; white-space: nowrap; transition: filter .18s ease, transform .18s ease;
-        }
-        .sf-track-btn::after { content:""; position:absolute; left:0; top:0; bottom:0; width:22%; border-radius:inherit; background:linear-gradient(90deg,rgba(255,255,255,.07),transparent); pointer-events:none; }
-        .sf-track-btn svg { width:3.4cqw; height:3.7cqw; flex:0 0 auto; }
-        .sf-track-btn:active { transform:translateY(.25cqw) scale(.994); filter:saturate(1.15); }
-        .sf-track-btn.is-tracking { background:linear-gradient(105deg,#b8ff42,#43dc31); }
-        .sf-track-btn.is-tracking svg { transform:rotate(90deg); }
-        .sf-track-chevron { position:absolute; right:2.8cqw; width:6.5cqw; height:6.5cqw; display:grid; place-items:center; border-radius:50%; color:#14253a; background:rgba(255,255,255,.9); font-size:6cqw; font-family:Arial,sans-serif; }
-
-        /* REWARDS BANNER */
-        .sf-rewards-banner {
-            position: relative; overflow: hidden; width: 90.7cqw; height: 33.7cqw; margin: 2.2cqw auto 0; border-radius: 3.1cqw;
-            background: linear-gradient(113deg,#f1ffe5 0%,#e7ffdc 58%,#c8f8a0 100%); box-shadow: 0 .7cqw 1.8cqw rgba(73,144,41,.05); isolation: isolate;
-        }
-        .sf-rewards-banner::before { content:""; position:absolute; z-index:0; width:60%; height:70%; right:-8%; bottom:-26%; border-radius:50%; background:rgba(151,236,99,.24); transform:rotate(-9deg); }
-        .sf-rewards-copy { position:absolute; z-index:3; left:4.6%; top:10.8%; width:42%; }
-        .sf-rewards-copy h2 { margin:0; font-size:3.55cqw; line-height:1.08; font-weight:800; letter-spacing:-.1cqw; color:#111d31; }
-        .sf-rewards-copy h2 span { color:#39b80c; }
-        .sf-rewards-copy p { margin:1.45cqw 0 0; color:#728197; font-size:2.15cqw; line-height:1.34; font-weight:500; }
-        .sf-view-rewards-btn { display:flex; align-items:center; justify-content:center; gap:1.7cqw; margin-top:2.25cqw; height:6.1cqw; padding:0 2.8cqw; border-radius:1.6cqw; color:#fff; background:linear-gradient(105deg,#34c60a,#109b08); font-size:2.15cqw; font-weight:700; box-shadow:0 .6cqw 1.1cqw rgba(34,170,14,.12); white-space:nowrap; }
-        .sf-view-rewards-btn span { font-size:3.2cqw; line-height:.8; }
-        .sf-reward-art { position:absolute; z-index:2; width:58.3%; height:100%; right:0; top:0; object-fit:cover; object-position:center; mix-blend-mode:multiply; }
-
-        /* GOAL CARD */
-        .sf-goal-card {
-            position: relative; width: 90.7cqw; height: 16.9cqw; margin: 2cqw auto 0; padding: 0;
-            border: .16cqw solid rgba(255,255,255,.96); border-radius: 3cqw;
-            display: flex; align-items: flex-start; text-align: left; color: #101d32;
-            background: rgba(255,255,255,.91); box-shadow: 0 .9cqw 2.3cqw rgba(39,65,89,.08); transition: transform .16s ease;
-        }
-        .sf-goal-card:active { transform:scale(.995); }
-        .sf-goal-icon-wrap { position:absolute; left:2.5%; top:18%; width:6.5cqw; height:6.5cqw; border-radius:50%; display:grid; place-items:center; background:#f0ffe8; color:#37b91a; }
-        .sf-goal-icon-wrap svg { width:4.6cqw; height:4.6cqw; }
-        .sf-goal-labels { position:absolute; left:13.2%; top:18%; display:flex; flex-direction:column; gap:.65cqw; }
-        .sf-goal-labels strong { font-size:2.4cqw; line-height:1.1; font-weight:780; }
-        .sf-goal-labels span { color:#7b8799; font-size:2.05cqw; font-weight:500; }
-        .sf-goal-numbers { position:absolute; top:24%; right:12.8%; display:flex; align-items:center; gap:2.6cqw; white-space:nowrap; }
-        .sf-goal-numbers strong { color:#2fb51a; font-size:2.5cqw; font-weight:800; }
-        .sf-goal-numbers strong i { font-style:normal; color:#718097; font-weight:580; font-size:2.2cqw; }
-        .sf-goal-numbers > span { color:#6d7b90; font-size:2.3cqw; font-weight:600; }
-        .sf-goal-prog-bar { position:absolute; left:12.4%; right:11.8%; height:1.9cqw; bottom:18.5%; border-radius:3cqw; background:#edf1f4; overflow:hidden; }
-        .sf-goal-prog-bar i { display:block; width:0%; height:100%; border-radius:inherit; background:linear-gradient(90deg,#39bd14,#71d900); transition: width 0.5s cubic-bezier(0.4,0,0.2,1); }
-        .sf-goal-chev { position:absolute; right:2.3%; top:31%; width:6.2cqw; height:6.2cqw; border-radius:50%; background:#f0ffea; color:#2ebd12; font-size:5.3cqw; display:grid; place-items:center; font-family:Arial,sans-serif; }
-
-        /* DAILY GOALS */
-        .sf-section { width:90.7cqw; margin:2cqw auto 0; }
-        .sf-section-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:2cqw; }
-        .sf-section-title { font-size:3cqw; font-weight:800; color:#111d31; margin:0; }
-        .sf-section-link { font-size:2.1cqw; font-weight:700; color:#39bf06; background:none; border:none; padding:0; cursor:pointer; }
-        .sf-goal-item { background:rgba(255,255,255,.91); border:.16cqw solid rgba(255,255,255,.96); border-radius:2.5cqw; padding:2.2cqw 2.8cqw; margin-bottom:1.5cqw; box-shadow:0 .5cqw 1.5cqw rgba(39,65,89,.06); }
-        .sf-goal-item-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:1.2cqw; }
-        .sf-goal-item-lbl { font-size:2.2cqw; font-weight:700; color:#111d31; }
-        .sf-goal-item-val { font-size:2cqw; font-weight:600; color:#738096; }
-        .sf-goal-bar-bg { width:100%; background:#edf1f4; border-radius:3cqw; height:1.5cqw; overflow:hidden; }
-        .sf-goal-bar-fill { height:100%; border-radius:inherit; background:linear-gradient(90deg,#39bd14,#71d900); transition:width 0.5s cubic-bezier(0.4,0,0.2,1); }
-
-        /* AD CARD */
-        .sf-ad-card {
-            width:90.7cqw; margin:2cqw auto 0; padding:2.5cqw 3cqw; border-radius:2.5cqw;
-            background:rgba(255,255,255,.91); border:.16cqw solid rgba(255,255,255,.96);
-            box-shadow:0 .5cqw 1.5cqw rgba(39,65,89,.06);
-            display:flex; align-items:center; justify-content:space-between;
-        }
-        .sf-ad-info { display:flex; align-items:center; gap:2cqw; }
-        .sf-ad-icon { width:8cqw; height:8cqw; border-radius:2cqw; background:rgba(202,243,0,.1); display:grid; place-items:center; color:#48c90b; flex:0 0 auto; }
-        .sf-ad-icon .material-symbols-outlined { font-size:4.5cqw; }
-        .sf-ad-title { font-size:2.2cqw; font-weight:700; color:#111d31; }
-        .sf-ad-desc { font-size:1.8cqw; color:#738096; margin-top:.3cqw; }
-        .sf-ad-desc strong { color:#39bf06; }
-        .sf-watch-btn { padding:1.5cqw 2.5cqw; background:#caf300; color:#171e00; border-radius:1.5cqw; font-size:1.9cqw; font-weight:800; white-space:nowrap; transition:transform .15s ease; }
-        .sf-watch-btn:active { transform:scale(.95); }
-
-        /* BENTO GRID */
-        .sf-bento-grid { width:90.7cqw; margin:2cqw auto 0; display:grid; grid-template-columns:1fr 1fr; gap:2.8cqw; height:28cqw; }
-        .sf-recent-card { border-radius:2.5cqw; overflow:hidden; position:relative; cursor:pointer; background:#1b202a; }
-        .sf-recent-card img { width:100%; height:100%; object-fit:cover; opacity:.6; transition:transform .5s ease; }
-        .sf-recent-card:active img { transform:scale(1.05); }
-        .sf-recent-overlay { position:absolute; bottom:3cqw; left:3cqw; display:flex; flex-direction:column; }
-        .sf-recent-badge { font-size:1.6cqw; font-weight:800; color:#171e00; background:#caf300; padding:.4cqw 1.2cqw; border-radius:3cqw; width:fit-content; margin-bottom:.8cqw; }
-        .sf-recent-title { font-size:2.2cqw; font-weight:700; color:#fff; }
-        .sf-weekly-card { border-radius:2.5cqw; padding:3cqw; background:#ffdf94; display:flex; flex-direction:column; justify-content:space-between; cursor:pointer; position:relative; overflow:hidden; transition:transform .3s ease; }
-        .sf-weekly-card:active { transform:scale(.97); }
-        .sf-weekly-icon { font-size:5cqw; }
-        .sf-weekly-label { font-size:2cqw; font-weight:800; color:#594400; text-transform:uppercase; letter-spacing:.05em; }
-        .sf-weekly-amount { font-size:3.5cqw; font-weight:800; color:#3e2e00; }
-        .sf-claimed-overlay { position:absolute; inset:0; background:rgba(0,0,0,.7); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; opacity:0; pointer-events:none; transition:opacity .3s ease; border-radius:2.5cqw; }
-        .sf-claimed-overlay.active { opacity:1; pointer-events:all; }
-
-        /* BOTTOM NAV */
-        .sf-nav {
-            position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-            width: min(100vw, 520px); display: flex; justify-content: space-around; align-items: center;
-            padding: 2cqw 2cqw max(2cqw, env(safe-area-inset-bottom, 2cqw));
-            background: rgba(255,255,255,.97); z-index: 50; border-radius: 3.5cqw 3.5cqw 0 0;
-            box-shadow: 0 -1cqw 3cqw rgba(38,57,74,.08);
-        }
-        .sf-nav a { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.5cqw; text-decoration:none; color:#738096; font-size:1.7cqw; font-weight:700; padding:.8cqw 2.5cqw; border-radius:3cqw; transition:transform .15s ease; -webkit-tap-highlight-color:transparent; }
-        .sf-nav a:active { transform:scale(.9); }
-        .sf-nav a.sf-nav-active { background:#caf300; color:#171e00; }
-        .sf-nav-icon { font-size:5.5cqw !important; }
-
-        /* MATERIAL SYMBOLS + EXTRAS */
-        .material-symbols-outlined { font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; }
-        ::-webkit-scrollbar { width:0px; background:transparent; }
-
-        /* Streak dots */
-        .streak-dot { width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:800; transition:all 0.3s cubic-bezier(0.4,0,0.2,1); position:relative; }
-        .streak-dot.active { background:linear-gradient(135deg,#caf300,#b0d500); color:#171e00; box-shadow:0 0 12px rgba(202,243,0,.5); }
-        .streak-dot.today { background:linear-gradient(135deg,#caf300,#b0d500); color:#171e00; animation:streak-pulse 2s infinite ease-in-out; box-shadow:0 0 18px rgba(202,243,0,.6); }
-        .streak-dot.inactive { background:rgba(255,255,255,.06); color:rgba(255,255,255,.25); border:1px dashed rgba(255,255,255,.1); }
-        @keyframes streak-pulse { 0%,100% { box-shadow:0 0 12px rgba(202,243,0,.4); transform:scale(1); } 50% { box-shadow:0 0 24px rgba(202,243,0,.7); transform:scale(1.08); } }
-
-        /* Confetti */
-        @keyframes confetti-fall { 0% { transform:translateY(-10vh) rotate(0deg); opacity:1; } 100% { transform:translateY(110vh) rotate(720deg); opacity:0; } }
-        .confetti-particle { position:fixed; top:-10px; z-index:9999; width:8px; height:12px; border-radius:2px; animation:confetti-fall linear forwards; pointer-events:none; }
-
-        @media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition-duration:.01ms !important; animation-duration:.01ms !important; } }
     </style>
 </head>
 
-<body>
-<div class="sf-shell">
-    <div class="sf-app">
+<body class="bg-[#F3F7F4] dark:bg-[#070D0A] text-slate-900 dark:text-slate-100 min-h-screen flex justify-center selection:bg-brand-500 selection:text-white antialiased">
 
-        <!-- TOP BAR -->
-        <header class="sf-topbar">
-            <div class="sf-brand" aria-label="StepFlux">
-                <span class="sf-brand-mark" aria-hidden="true">
-                    <svg viewBox="0 0 64 64" class="sf-runner-logo">
-                        <circle cx="32" cy="32" r="31" fill="currentColor"/>
-                        <g fill="none" stroke="#fff" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="39" cy="13" r="4.1" fill="#fff" stroke="none"/>
-                            <path d="M35 21l-7 9 9 5 6-8 7 3M30 29l-8 10 4 10M37 35l-1 12 8 7M28 29l-6-2-4 8"/>
-                        </g>
-                    </svg>
-                </span>
-                <span class="sf-brand-word">STEP<span>FLUX</span></span>
-            </div>
-            <div class="sf-header-actions">
-                <button class="sf-icon-btn sf-gift-btn" id="giftButton" aria-label="Open rewards">
-                    <svg viewBox="0 0 48 48" aria-hidden="true">
-                        <rect x="8" y="20" width="32" height="22" rx="3" fill="#ffcb30"/>
-                        <path d="M7 17h34v8H7z" fill="#ff4d78"/>
-                        <path d="M21 17v25h7V17z" fill="#ff4d78"/>
-                        <path d="M24 17C12 17 9 9 14 7c5-2 9 4 10 10M24 17c12 0 15-8 10-10-5-2-9 4-10 10" fill="none" stroke="#ffcb30" stroke-width="4" stroke-linecap="round"/>
-                    </svg>
-                </button>
-                <button class="sf-icon-btn sf-notif-btn" id="notificationButton" aria-label="Notifications" onclick="toggleNotificationDrawer()">
-                    <svg viewBox="0 0 48 48" aria-hidden="true">
-                        <path d="M13 31h22l-3-4V19a8 8 0 0 0-16 0v8z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
-                        <path d="M20 35a4 4 0 0 0 8 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-                    </svg>
-                    <i class="sf-notif-dot" aria-hidden="true"></i>
-                </button>
-            </div>
-        </header>
+<!-- Mobile Viewport Container -->
+<div class="w-full max-w-[428px] min-h-screen bg-[#F4F8F5] dark:bg-[#0C120E] flex flex-col relative pb-32 overflow-x-hidden shadow-2xl border-x border-slate-200/50 dark:border-white/5">
 
-        <!-- INTRO: GREETING + BALANCE -->
-        <section class="sf-intro" aria-label="Daily overview">
-            <div class="sf-greeting-block">
-                <h1 id="welcome-greeting">Night, Alex <span class="sf-wave" aria-hidden="true">👋</span></h1>
-                <p class="sf-tagline">Keep walking, stay healthy<br>and earn rewards!</p>
-                <button class="sf-streak-pill" id="streakButton" onclick="openStreakModal()">
-                    <span class="sf-flame" aria-hidden="true">
-                        <svg viewBox="0 0 48 48">
-                            <path d="M26 3c2 10-8 12-4 20 2-5 7-7 8-13 10 10 14 18 10 27-3 7-10 10-17 8C10 42 6 35 8 27c1-6 5-10 10-15 0 8 2 10 4 11C24 16 20 10 26 3z" fill="currentColor"/>
-                            <path d="M25 27c1 5-5 7-3 12 4 3 9 0 9-4 0-3-2-6-6-8z" fill="#fff2bc"/>
-                        </svg>
+    <!-- Top ambient daylight light leaks -->
+    <div class="absolute -top-32 -left-20 w-80 h-80 bg-emerald-200/35 dark:bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-40 -right-24 w-72 h-72 bg-lime-200/30 dark:bg-lime-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- BEGIN: TopHeader -->
+    <header class="pt-safe px-5 pt-3 pb-2 sticky top-0 z-40 bg-[#F4F8F5]/80 dark:bg-[#0C120E]/80 backdrop-blur-xl border-b border-slate-900/[0.03] dark:border-white/[0.04] transition-all">
+        <div class="flex items-center justify-between">
+            <!-- Logo & Brand - Neo-Brutalist Scandi touch -->
+            <div class="flex items-center gap-2.5" data-purpose="app-branding">
+                <div class="w-9 h-9 rounded-2xl bg-slate-950 p-[1.5px] shadow-sm flex items-center justify-center">
+                    <div class="w-full h-full rounded-[14px] bg-gradient-to-tr from-brand-700 via-brand-500 to-lime-300 flex items-center justify-center text-slate-950 font-black shadow-inner">
+                        <i class="fa-solid fa-person-walking text-base text-slate-950"></i>
+                    </div>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-base font-extrabold tracking-tight font-display text-slate-950 dark:text-white leading-none">
+                        STEP<span class="text-brand-600 font-black">FLUX</span>
                     </span>
-                    <strong id="streak-badge-text">5 Day Streak</strong>
-                    <span class="sf-pill-chevron" aria-hidden="true">›</span>
+                    <span class="text-[9px] font-semibold text-slate-400 tracking-widest uppercase mt-0.5">Move to Earn</span>
+                </div>
+            </div>
+
+            <!-- Quick Actions: Mystery Gift & Notifications -->
+            <div class="flex items-center gap-2">
+                <button id="giftButton" aria-label="Mystery Reward" class="w-9 h-9 rounded-2xl bg-white/90 dark:bg-slate-900/80 frosted-glass border border-slate-200/70 dark:border-white/10 flex items-center justify-center text-amber-500 shadow-scandi-sm hover:scale-105 active:scale-95 transition relative">
+                    <i class="fa-solid fa-gift text-sm"></i>
+                    <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-emerald-500 rounded-full ring-2 ring-white dark:ring-slate-900 animate-pulse"></span>
+                </button>
+                <button id="notificationButton" onclick="toggleNotificationDrawer()" aria-label="Notifications" class="w-9 h-9 rounded-2xl bg-white/90 dark:bg-slate-900/80 frosted-glass border border-slate-200/70 dark:border-white/10 flex items-center justify-center text-slate-700 dark:text-slate-200 shadow-scandi-sm hover:scale-105 active:scale-95 transition relative">
+                    <i class="fa-regular fa-bell text-sm"></i>
+                    <span id="notification-badge" class="absolute top-2 right-2 w-1.5 h-1.5 bg-rose-500 rounded-full"></span>
                 </button>
             </div>
-            <button class="sf-balance-card" id="balanceButton" aria-label="Current balance" onclick="location.href='../wallet_rewards/code.html'">
-                <span class="sf-coin-emblem" aria-hidden="true">
-                    <span class="sf-coin-inner">$</span>
-                </span>
-                <span class="sf-balance-copy">
-                    <span>Current Balance</span>
-                    <strong><span id="wallet-balance">0</span> <i class="sf-mini-coin">$</i></strong>
-                </span>
-                <span class="sf-card-chevron" aria-hidden="true">›</span>
-            </button>
-        </section>
+        </div>
+    </header>
+    <!-- END: TopHeader -->
 
-        <!-- HERO: PROGRESS RING + CHARACTER -->
-        <section class="sf-hero-stage" aria-label="Step count">
-            <img class="sf-hero-scene" src="hero-scene.png" alt="A walker in a green hoodie walking in a park" draggable="false">
-            <div class="sf-progress-ring" role="img" aria-label="Step progress ring">
-                <svg class="sf-ring-svg" viewBox="0 0 400 400" aria-hidden="true">
+    <!-- BEGIN: UserGreetingAndWallet -->
+    <section class="px-5 mt-4 flex items-end justify-between" data-purpose="user-summary">
+        <div>
+            <div id="streak-badge" onclick="openStreakModal()" class="cursor-pointer inline-flex items-center gap-1.5 text-[11px] font-bold text-brand-700 dark:text-brand-300 bg-brand-100/90 dark:bg-brand-900/30 border border-brand-200/60 dark:border-brand-500/20 px-2.5 py-1 rounded-full mb-1.5 shadow-sm active:scale-95 transition">
+                <i class="fa-solid fa-fire-flame-curved text-amber-500 text-xs"></i>
+                <span id="streak-badge-text">5 Day Streak</span>
+                <span class="w-1 h-1 rounded-full bg-brand-700/40"></span>
+                <span class="text-[10px] text-brand-600 font-semibold">+50% boost</span>
+            </div>
+            <h1 id="welcome-greeting" class="text-2xl font-display font-extrabold tracking-tight text-slate-950 dark:text-white flex items-center gap-1.5">
+                Evening, Alex <span class="text-xl inline-block -rotate-6">⚡</span>
+            </h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">10k daily step quest in progress</p>
+        </div>
+
+        <!-- Refined Coin Wallet Card with Gold Foil Gradient & Pill -->
+        <a class="relative group bg-white/95 dark:bg-slate-900/80 frosted-glass rounded-2xl p-2.5 pl-3 pr-3.5 flex items-center gap-2.5 shadow-scandi-sm border border-slate-200/80 dark:border-white/10 hover:border-brand-400 hover:shadow-scandi-card transition-all" href="../wallet_rewards/code.html">
+            <div class="relative">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-400 via-yellow-300 to-amber-500 flex items-center justify-center text-slate-900 shadow-sm border border-amber-200/60">
+                    <i class="fa-solid fa-coins text-sm text-amber-950"></i>
+                </div>
+                <span class="absolute -top-1 -right-1 text-[9px] bg-brand-500 text-white font-black rounded-full px-1 py-0.2 shadow-sm border border-white dark:border-slate-900">+2</span>
+            </div>
+            <div>
+                <div class="flex items-center gap-1">
+                    <span class="text-[9px] font-bold uppercase tracking-wider text-slate-400 leading-none">FLUX COINS</span>
+                </div>
+                <div class="flex items-baseline gap-1 mt-0.5">
+                    <span id="wallet-balance" class="text-base font-display font-extrabold text-slate-950 dark:text-white tracking-tight leading-none">25</span>
+                    <span id="wallet-currency" class="text-[11px] font-bold text-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 dark:text-emerald-400 px-1 py-0.2 rounded border border-emerald-100 dark:border-emerald-800">$2.50</span>
+                </div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-[11px] text-slate-300 group-hover:text-slate-800 dark:group-hover:text-white transition ml-0.5"></i>
+        </a>
+    </section>
+    <!-- END: UserGreetingAndWallet -->
+
+    <!-- BEGIN: HeroProgressSection (Apple Health / Oura 3D Concentric Rings) -->
+    <section class="px-5 mt-4" data-purpose="hero-progress">
+        <div class="bg-white/90 dark:bg-slate-900/80 frosted-glass rounded-[32px] p-6 shadow-scandi-card border border-white/80 dark:border-white/10 relative overflow-hidden flex flex-col items-center">
+            <!-- Soft ambient glow background -->
+            <div class="absolute -top-16 -right-16 w-48 h-48 bg-emerald-300/25 dark:bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-16 -left-16 w-48 h-48 bg-lime-200/30 dark:bg-lime-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <!-- Top Card Status Header -->
+            <div class="w-full flex items-center justify-between mb-1 z-10">
+                <div class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+                    <span class="text-[11px] font-bold tracking-wider uppercase text-slate-500 dark:text-slate-400">Live Activity</span>
+                </div>
+                <div class="inline-flex items-center gap-1 bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-full text-[10px] font-semibold">
+                    <i class="fa-solid fa-rotate text-[9px] text-slate-400"></i>
+                    <span>Updated just now</span>
+                </div>
+            </div>
+
+            <!-- Modern Apple Health/Oura Concentric Activity Rings -->
+            <div class="relative w-64 h-64 flex items-center justify-center my-1 z-10">
+                <svg class="w-full h-full -rotate-90 transform" viewBox="0 0 200 200">
                     <defs>
-                        <linearGradient id="stepGradient" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0" stop-color="#c6ff13"/>
-                            <stop offset="0.48" stop-color="#65e700"/>
-                            <stop offset="1" stop-color="#22b92d"/>
+                        <!-- Primary Outer Neon Ring Gradient -->
+                        <linearGradient id="scandiPrimary" x1="0%" x2="100%" y1="0%" y2="100%">
+                            <stop offset="0%" stop-color="#00C853"></stop>
+                            <stop offset="50%" stop-color="#22C55E"></stop>
+                            <stop offset="100%" stop-color="#A3E635"></stop>
                         </linearGradient>
-                        <filter id="ringGlow" x="-35%" y="-35%" width="170%" height="170%">
-                            <feGaussianBlur stdDeviation="5" result="blur"/>
-                            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-                        </filter>
+                        <!-- Secondary Inner Ring Gradient (Calories) -->
+                        <linearGradient id="scandiSecondary" x1="0%" x2="100%" y1="0%" y2="100%">
+                            <stop offset="0%" stop-color="#0EA5E9"></stop>
+                            <stop offset="100%" stop-color="#38BDF8"></stop>
+                        </linearGradient>
+                        <!-- Tertiary Ring Gradient (Active Time) -->
+                        <linearGradient id="scandiTertiary" x1="0%" x2="100%" y1="0%" y2="100%">
+                            <stop offset="0%" stop-color="#F97316"></stop>
+                            <stop offset="100%" stop-color="#FB923C"></stop>
+                        </linearGradient>
                     </defs>
-                    <circle cx="200" cy="200" r="181" fill="none" stroke="#ffffff" stroke-width="17"/>
-                    <circle cx="200" cy="200" r="166" fill="none" stroke="#deefe3" stroke-width="22"/>
-                    <circle class="sf-ring-progress" id="progress-ring-circle"
-                        cx="200" cy="200" r="166" fill="none"
-                        stroke="url(#stepGradient)" stroke-width="22"
-                        stroke-linecap="round"
-                        stroke-dasharray="0 1043"
-                        transform="rotate(-90 200 200)"
-                        filter="url(#ringGlow)"/>
-                    <circle cx="200" cy="200" r="151" fill="rgba(255,255,255,.96)"/>
+
+                    <!-- Outer Ring 1: Steps (Track + Arc) -->
+                    <circle cx="100" cy="100" fill="transparent" opacity="0.45" r="82" stroke="#E2E8F0" class="dark:stroke-white/10" stroke-width="11"></circle>
+                    <circle id="progress-ring-circle" class="ring-shadow transition-all duration-1000 ease-out" cx="100" cy="100" fill="transparent" r="82" stroke="url(#scandiPrimary)" stroke-dasharray="515.2 515.2" stroke-dashoffset="515.2" stroke-linecap="round" stroke-width="11"></circle>
+
+                    <!-- Middle Ring 2: Calories/Burn (Track + Arc) -->
+                    <circle cx="100" cy="100" fill="transparent" opacity="0.45" r="68" stroke="#E2E8F0" class="dark:stroke-white/10" stroke-width="8"></circle>
+                    <circle id="ring-calories-circle" class="ring-secondary transition-all duration-1000 ease-out" cx="100" cy="100" fill="transparent" r="68" stroke="url(#scandiSecondary)" stroke-dasharray="427.2 427.2" stroke-dashoffset="427.2" stroke-linecap="round" stroke-width="8"></circle>
+
+                    <!-- Inner Ring 3: Active Time (Track + Arc) -->
+                    <circle cx="100" cy="100" fill="transparent" opacity="0.45" r="56" stroke="#E2E8F0" class="dark:stroke-white/10" stroke-width="6"></circle>
+                    <circle id="ring-active-circle" class="transition-all duration-1000 ease-out" cx="100" cy="100" fill="transparent" r="56" stroke="url(#scandiTertiary)" stroke-dasharray="351.8 351.8" stroke-dashoffset="351.8" stroke-linecap="round" stroke-width="6"></circle>
                 </svg>
-                <div class="sf-ring-content">
-                    <svg class="sf-walk-symbol" viewBox="0 0 48 58" aria-hidden="true">
-                        <circle cx="28" cy="7" r="6" fill="currentColor"/>
-                        <path d="M25 17l-8 10 9 6 7-10 7 5M18 27l-8 13 5 2M26 33l-2 13 8 9M17 26l-6-2-4 8" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                    <strong class="sf-step-number" id="centerpiece-steps">0</strong>
-                    <span class="sf-step-goal-lbl" id="steps-goal-label">/ 10,000 STEPS</span>
-                    <span class="sf-percent-pill" id="step-percent-pill">0%</span>
+
+                <!-- 3D Tactile Center Bubble -->
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+                    <div class="w-7 h-7 rounded-full bg-brand-50 dark:bg-brand-900/30 border border-brand-200/80 dark:border-brand-500/20 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xs mb-0.5 shadow-sm">
+                        <i class="fa-solid fa-person-walking"></i>
+                    </div>
+                    <span id="centerpiece-steps" class="text-5xl font-display font-extrabold text-slate-950 dark:text-white tracking-tighter leading-none">0</span>
+                    <span id="steps-goal-label" class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mt-1">Goal: 10,000</span>
+
+                    <!-- Energy Deficit Pill -->
+                    <div id="energy-deficit-pill" class="mt-2.5 px-3 py-1 bg-brand-50/90 dark:bg-brand-900/30 border border-brand-200/70 dark:border-brand-500/30 rounded-full shadow-inner-tactile flex items-center gap-1.5">
+                        <i class="fa-solid fa-bolt text-[10px] text-amber-500"></i>
+                        <span id="energy-deficit-text" class="text-[11px] font-extrabold text-brand-700 dark:text-brand-300 tracking-tight">500 kcal left</span>
+                    </div>
                 </div>
             </div>
-        </section>
 
-        <!-- STATS GRID -->
-        <section class="sf-stats-grid" aria-label="Walking statistics">
-            <article class="sf-stat-card sf-dist-card">
-                <span class="sf-stat-icon" aria-hidden="true">
-                    <svg viewBox="0 0 48 48"><path d="M24 42s14-13.8 14-24a14 14 0 0 0-28 0c0 10.2 14 24 14 24z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="24" cy="18" r="4.5" fill="none" stroke="currentColor" stroke-width="4"/></svg>
-                </span>
-                <strong class="sf-stat-value" id="stat-distance">0.0</strong>
-                <span class="sf-stat-label">KILOMETERS</span>
-            </article>
-            <article class="sf-stat-card sf-cal-card">
-                <span class="sf-stat-icon" aria-hidden="true">
-                    <svg viewBox="0 0 48 48"><path d="M27 3 10 27h12l-2 18 18-26H26z" fill="currentColor"/></svg>
-                </span>
-                <strong class="sf-stat-value" id="stat-calories">0</strong>
-                <span class="sf-stat-label">KCAL BURNT</span>
-            </article>
-            <article class="sf-stat-card sf-mins-card">
-                <span class="sf-stat-icon" aria-hidden="true">
-                    <svg viewBox="0 0 48 48"><circle cx="24" cy="27" r="15" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M24 18v10l7 4M18 5h12M24 5v6" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg>
-                </span>
-                <strong class="sf-stat-value" id="stat-active-mins">0</strong>
-                <span class="sf-stat-label">ACTIVE MINS</span>
-            </article>
-        </section>
+            <!-- Bento Grid Quick Stats (Tactile 3-Column Grid) -->
+            <div class="w-full grid grid-cols-3 gap-2.5 mt-3 pt-3 border-t border-slate-100/90 dark:border-white/5 z-10" data-purpose="bento-grid-quick-stats">
+                <!-- Distance -->
+                <div class="bg-white/80 dark:bg-slate-800/60 rounded-2xl p-2.5 text-center border border-slate-100 dark:border-white/5 shadow-sm flex flex-col items-center justify-between hover:border-emerald-200 transition">
+                    <div class="w-7 h-7 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-[11px] mb-1">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div class="text-base font-display font-extrabold text-slate-900 dark:text-white leading-tight">
+                        <span id="stat-distance">0.0</span> <span class="text-[10px] font-semibold text-slate-400">km</span>
+                    </div>
+                    <span class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider mt-0.5">Distance</span>
+                </div>
 
-        <!-- START TRACKING BUTTON -->
-        <button class="sf-track-btn" id="trackButton" aria-pressed="false" onclick="startTrackingWithAd()">
-            <svg viewBox="0 0 32 36" aria-hidden="true">
-                <path d="M5 3.5c0-1.8 1.9-2.9 3.4-2L29 14.2c1.6 1 1.6 3.3 0 4.3L8.4 31.8C6.9 32.8 5 31.7 5 29.9z" fill="currentColor"/>
-            </svg>
-            <span id="trackBtnLabel">START TRACKING WALK</span>
-            <span class="sf-track-chevron" aria-hidden="true">›</span>
+                <!-- Calories / Burn Rate -->
+                <div class="bg-white/80 dark:bg-slate-800/60 rounded-2xl p-2.5 text-center border border-slate-100 dark:border-white/5 shadow-sm flex flex-col items-center justify-between hover:border-orange-200 transition">
+                    <div class="w-7 h-7 rounded-xl bg-orange-50 dark:bg-orange-950/40 text-orange-500 dark:text-orange-400 flex items-center justify-center text-[11px] mb-1">
+                        <i class="fa-solid fa-fire-flame-curved"></i>
+                    </div>
+                    <div class="text-base font-display font-extrabold text-slate-900 dark:text-white leading-tight">
+                        <span id="stat-calories">0</span> <span class="text-[10px] font-semibold text-slate-400">kcal</span>
+                    </div>
+                    <span class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider mt-0.5">Burn Rate</span>
+                </div>
+
+                <!-- Active Time -->
+                <div class="bg-white/80 dark:bg-slate-800/60 rounded-2xl p-2.5 text-center border border-slate-100 dark:border-white/5 shadow-sm flex flex-col items-center justify-between hover:border-sky-200 transition">
+                    <div class="w-7 h-7 rounded-xl bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400 flex items-center justify-center text-[11px] mb-1">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <div class="text-base font-display font-extrabold text-slate-900 dark:text-white leading-tight">
+                        <span id="stat-active-mins">0</span> <span class="text-[10px] font-semibold text-slate-400">mins</span>
+                    </div>
+                    <span class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider mt-0.5">Active Time</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- END: HeroProgressSection -->
+
+    <!-- BEGIN: Big Floating Tactile CTA -->
+    <section class="px-5 mt-4" data-purpose="primary-tracking-cta">
+        <button id="trackButton" onclick="startTrackingWithAd()" class="w-full py-4 px-5 rounded-[24px] bg-gradient-to-r from-emerald-600 via-brand-500 to-lime-400 text-slate-950 font-display font-bold text-sm tracking-wide shadow-scandi-float flex items-center justify-between hover:brightness-105 active:scale-[0.98] transition border-t border-white/40 group relative overflow-hidden">
+            <!-- Subtle shimmer shine -->
+            <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none"></div>
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-slate-950/15 backdrop-blur-md flex items-center justify-center text-slate-950 text-sm shadow-inner-tactile">
+                    <i class="fa-solid fa-play ml-0.5"></i>
+                </div>
+                <div class="text-left">
+                    <span id="trackBtnLabel" class="block uppercase tracking-wider font-extrabold text-xs text-slate-950">Start Walking Session</span>
+                    <span class="block text-[10px] text-slate-800 font-semibold">Earn 1 FLUX coin every 500 steps</span>
+                </div>
+            </div>
+            <div class="w-8 h-8 rounded-full bg-slate-950 text-white flex items-center justify-center shadow-md group-hover:translate-x-0.5 transition-transform">
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+            </div>
         </button>
+    </section>
+    <!-- END: Big Floating Tactile CTA -->
 
-        <!-- REWARDS BANNER -->
-        <section class="sf-rewards-banner" aria-label="Walk more and earn rewards">
-            <div class="sf-rewards-copy">
-                <h2>Walk More<br><span>Earn Rewards</span></h2>
-                <p>Complete your daily steps<br>to earn coins and redeem<br>gift cards!</p>
-                <button class="sf-view-rewards-btn" id="viewRewardsButton" onclick="location.href='../wallet_rewards/code.html'">
-                    View Rewards <span aria-hidden="true">→</span>
+    <!-- BEGIN: GamifiedRewardsCard (Bento Rewards & Earning Hub) -->
+    <section class="px-5 mt-5" data-purpose="gamified-rewards">
+        <div class="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-white via-brand-50/40 to-emerald-100/50 dark:from-slate-900/90 dark:via-slate-800/50 dark:to-emerald-950/30 p-5 border border-slate-200/80 dark:border-white/10 shadow-scandi-card">
+            <!-- Top Row: Tier Level & Badge -->
+            <div class="flex items-start justify-between">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 text-[10px] font-extrabold uppercase tracking-wide rounded-md border border-brand-200 dark:border-brand-700/40">Level 1 Explorer</span>
+                        <span class="text-[11px] font-bold text-slate-400">·</span>
+                        <span class="text-[11px] font-bold text-slate-600 dark:text-slate-300">75 pts to Silver Tier</span>
+                    </div>
+                    <h2 class="text-base font-display font-extrabold text-slate-950 dark:text-white leading-tight mt-1.5">
+                        Walk More, Earn Real Rewards
+                    </h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">
+                        Convert daily movement into verified digital gift cards.
+                    </p>
+                </div>
+                <div class="w-12 h-12 rounded-2xl bg-white dark:bg-slate-800 shadow-scandi-sm border border-slate-100 dark:border-white/5 flex items-center justify-center text-amber-500 shrink-0">
+                    <i class="fa-solid fa-trophy text-xl text-amber-500"></i>
+                </div>
+            </div>
+
+            <!-- Realistic Voucher Cards Preview Grid -->
+            <div class="flex items-center gap-2.5 mt-4 overflow-x-auto no-scrollbar py-1">
+                <!-- Amazon Voucher -->
+                <div onclick="location.href='../wallet_rewards/code.html'" class="cursor-pointer bg-white/95 dark:bg-slate-800/80 rounded-2xl p-2.5 border border-slate-200/80 dark:border-white/10 shadow-sm shrink-0 w-32 flex flex-col justify-between hover:-translate-y-0.5 transition">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="w-7 h-7 rounded-lg bg-slate-900 text-white flex items-center justify-center text-xs">
+                            <i class="fa-brands fa-amazon"></i>
+                        </div>
+                        <span class="text-[10px] font-extrabold text-slate-900 dark:text-white">$10</span>
+                    </div>
+                    <div>
+                        <div class="text-[10px] text-slate-400 font-medium">Amazon Pay</div>
+                        <div class="text-[11px] font-bold text-slate-800 dark:text-slate-200">100 Coins</div>
+                    </div>
+                </div>
+
+                <!-- Apple Voucher -->
+                <div onclick="location.href='../wallet_rewards/code.html'" class="cursor-pointer bg-white/95 dark:bg-slate-800/80 rounded-2xl p-2.5 border border-slate-200/80 dark:border-white/10 shadow-sm shrink-0 w-32 flex flex-col justify-between hover:-translate-y-0.5 transition">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-900 dark:text-white flex items-center justify-center text-xs">
+                            <i class="fa-brands fa-apple"></i>
+                        </div>
+                        <span class="text-[10px] font-extrabold text-slate-900 dark:text-white">$15</span>
+                    </div>
+                    <div>
+                        <div class="text-[10px] text-slate-400 font-medium">Apple Pass</div>
+                        <div class="text-[11px] font-bold text-slate-800 dark:text-slate-200">150 Coins</div>
+                    </div>
+                </div>
+
+                <!-- Google Play Voucher -->
+                <div onclick="location.href='../wallet_rewards/code.html'" class="cursor-pointer bg-white/95 dark:bg-slate-800/80 rounded-2xl p-2.5 border border-slate-200/80 dark:border-white/10 shadow-sm shrink-0 w-32 flex flex-col justify-between hover:-translate-y-0.5 transition">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="w-7 h-7 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xs">
+                            <i class="fa-brands fa-google-play"></i>
+                        </div>
+                        <span class="text-[10px] font-extrabold text-slate-900 dark:text-white">$5</span>
+                    </div>
+                    <div>
+                        <div class="text-[10px] text-slate-400 font-medium">Play Store</div>
+                        <div class="text-[11px] font-bold text-slate-800 dark:text-slate-200">50 Coins</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tier Progress Bar & Action -->
+            <div class="mt-3.5 pt-3 border-t border-slate-200/60 dark:border-white/5 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <div class="w-5 h-5 rounded-full bg-brand-500/15 text-brand-600 dark:text-brand-400 flex items-center justify-center text-[10px]">
+                        <i class="fa-solid fa-lock-open"></i>
+                    </div>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Next unlock at <strong>50 Coins</strong></span>
+                </div>
+                <a href="../wallet_rewards/code.html" class="px-3.5 py-1.5 bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-sm transition active:scale-95">
+                    <span>Redeem Hub</span>
+                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- END: GamifiedRewardsCard -->
+
+    <!-- BEGIN: Weekly Bonus Claim Card -->
+    <section class="px-5 mt-4">
+        <div id="weekly-bonus-card" onclick="claimWeeklyBonus()" class="cursor-pointer relative overflow-hidden rounded-2xl p-4 bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-950/20 dark:to-orange-950/20 border border-amber-200/60 dark:border-amber-500/20 shadow-sm flex items-center justify-between group">
+            <div id="weekly-claimed-overlay" class="absolute inset-0 bg-slate-900/60 backdrop-blur-[2px] hidden items-center justify-center text-white font-bold text-xs gap-1.5 z-10 [&.active]:flex">
+                <i class="fa-solid fa-check text-brand-400"></i> Weekly Bonus Claimed (+25 SFX)
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-400 to-yellow-300 flex items-center justify-center text-slate-950 text-base shadow-sm">
+                    <i class="fa-solid fa-gift"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold text-slate-900 dark:text-white">Weekly Bonus Gift</span>
+                        <span class="text-[10px] font-extrabold text-amber-700 bg-amber-100 px-1.5 py-0.2 rounded-full">+25 SFX</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Keep 5+ days streak to claim every week</p>
+                </div>
+            </div>
+            <button class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs shadow-sm transition active:scale-95">
+                Claim
+            </button>
+        </div>
+    </section>
+    <!-- END: Weekly Bonus Claim Card -->
+
+    <!-- BEGIN: Target Milestones List -->
+    <section class="px-5 mt-5 mb-4" data-purpose="daily-goals-tracker">
+        <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+                <h3 class="font-display font-extrabold text-slate-950 dark:text-white text-sm tracking-tight">Daily Milestones</h3>
+                <span class="w-2 h-2 rounded-full bg-brand-500"></span>
+            </div>
+            <button onclick="openGoalsWithAd()" class="text-xs font-bold text-brand-700 dark:text-brand-400 hover:text-brand-600 transition">View All</button>
+        </div>
+
+        <div class="space-y-2.5">
+            <!-- Milestone 1: Step Target -->
+            <div onclick="openGoalsWithAd()" class="cursor-pointer bg-white/90 dark:bg-slate-900/80 frosted-glass rounded-2xl p-3.5 border border-slate-200/80 dark:border-white/10 shadow-scandi-sm flex flex-col gap-2.5 hover:border-brand-300 transition">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-400 flex items-center justify-center text-xs font-bold border border-brand-100 dark:border-brand-500/20">
+                            <i class="fa-solid fa-shoe-prints"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-slate-900 dark:text-white leading-tight">Step Target</h4>
+                            <p id="steps-goal-label-card" class="text-[11px] text-slate-400 font-medium">10,000 steps daily quest</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span id="goal-steps-label" class="text-xs font-display font-bold text-brand-700 dark:text-brand-400">0</span>
+                        <span id="goal-steps-total" class="text-[11px] text-slate-400 font-medium">/ 10,000</span>
+                        <span id="goal-pct-label" class="text-[10px] font-bold text-brand-600 dark:text-brand-400 block">0%</span>
+                    </div>
+                </div>
+                <!-- Scandi Pill Meter -->
+                <div class="w-full bg-slate-100 dark:bg-white/5 h-2 rounded-full overflow-hidden p-0.5">
+                    <div id="goal-steps-bar" class="bg-gradient-to-r from-brand-600 to-lime-400 h-full rounded-full transition-all duration-500" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <!-- Milestone 2: Distance Target -->
+            <div class="bg-white/90 dark:bg-slate-900/80 frosted-glass rounded-2xl p-3.5 border border-slate-200/80 dark:border-white/10 shadow-scandi-sm flex flex-col gap-2.5 hover:border-sky-300 transition">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-xl bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400 flex items-center justify-center text-xs font-bold border border-sky-100 dark:border-sky-500/20">
+                            <i class="fa-solid fa-route"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-slate-900 dark:text-white leading-tight">Distance Quest</h4>
+                            <p class="text-[11px] text-slate-400 font-medium">6.0 km outdoor walking</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span id="goal-dist-label" class="text-xs font-display font-bold text-sky-600 dark:text-sky-400">0.0 / 6.0 km</span>
+                    </div>
+                </div>
+                <!-- Scandi Pill Meter -->
+                <div class="w-full bg-slate-100 dark:bg-white/5 h-2 rounded-full overflow-hidden p-0.5">
+                    <div id="goal-dist-bar" class="bg-gradient-to-r from-sky-500 to-cyan-400 h-full rounded-full transition-all duration-500" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <!-- Milestone 3: Calories Target -->
+            <div class="bg-white/90 dark:bg-slate-900/80 frosted-glass rounded-2xl p-3.5 border border-slate-200/80 dark:border-white/10 shadow-scandi-sm flex flex-col gap-2.5 hover:border-orange-300 transition">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-xl bg-orange-50 dark:bg-orange-950/40 text-orange-500 dark:text-orange-400 flex items-center justify-center text-xs font-bold border border-orange-100 dark:border-orange-500/20">
+                            <i class="fa-solid fa-fire"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-slate-900 dark:text-white leading-tight">Calories Burn</h4>
+                            <p class="text-[11px] text-slate-400 font-medium">500 kcal active energy</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span id="goal-cal-label" class="text-xs font-display font-bold text-orange-500 dark:text-orange-400">0 / 500 kcal</span>
+                    </div>
+                </div>
+                <!-- Scandi Pill Meter -->
+                <div class="w-full bg-slate-100 dark:bg-white/5 h-2 rounded-full overflow-hidden p-0.5">
+                    <div id="goal-cal-bar" class="bg-gradient-to-r from-orange-500 to-amber-400 h-full rounded-full transition-all duration-500" style="width: 0%;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- END: Target Milestones List -->
+
+    <!-- Free Ad Reward Card -->
+    <section class="px-5 mt-2">
+        <div id="ad-reward-card" onclick="if(window.StepFlux){StepFlux.triggerRewardedAd();}else{alert('AdMob Simulator: +5.0 SFX Added!');}" class="cursor-pointer bg-white/90 dark:bg-slate-900/80 frosted-glass rounded-2xl p-3.5 border border-slate-200/80 dark:border-white/10 shadow-scandi-sm flex items-center justify-between hover:border-brand-300 transition">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center text-sm">
+                    <i class="fa-solid fa-play"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold text-slate-900 dark:text-white">Daily Ad Bonus</span>
+                        <span id="ad-claim-badge" class="text-[10px] font-extrabold text-brand-700 bg-brand-100 dark:bg-brand-900/50 dark:text-brand-300 px-1.5 py-0.2 rounded-full">+10 Coins</span>
+                    </div>
+                    <p id="ad-timer-text" class="text-[11px] text-slate-400 font-medium">Watch short clip to earn instant coins</p>
+                </div>
+            </div>
+            <div class="w-8 h-8 rounded-full bg-slate-100 dark:bg-white/5 flex items-center justify-center text-slate-600 dark:text-slate-300">
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Activity Quick Preview Card -->
+    <section class="px-5 mt-3 mb-6">
+        <div id="recent-activity-card" onclick="location.href='../activity_history/code.html'" class="cursor-pointer bg-white/90 dark:bg-slate-900/80 frosted-glass rounded-2xl p-3.5 border border-slate-200/80 dark:border-white/10 shadow-scandi-sm flex items-center justify-between hover:border-slate-300 transition">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center text-sm">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold text-slate-900 dark:text-white">Last Activity</span>
+                        <span id="recent-activity-badge" class="text-[9px] font-extrabold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.2 rounded-full uppercase">RECENT</span>
+                    </div>
+                    <p id="recent-activity-title" class="text-[11px] text-slate-400 font-medium">No recent walk sessions recorded</p>
+                </div>
+            </div>
+            <div class="w-8 h-8 rounded-full bg-slate-100 dark:bg-white/5 flex items-center justify-center text-slate-600 dark:text-slate-300">
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- BEGIN: Floating Glass Tab Bar -->
+    <nav class="fixed bottom-0 left-0 right-0 z-50 flex justify-center pb-safe pointer-events-none" data-purpose="bottom-navigation">
+        <div class="w-full max-w-[428px] px-5 pb-3">
+            <div class="pointer-events-auto bg-white/85 dark:bg-slate-900/90 frosted-glass border border-white/90 dark:border-white/10 rounded-[28px] shadow-2xl px-5 py-2.5 flex items-center justify-between">
+                <!-- Home Tab (Active) -->
+                <button class="flex flex-col items-center gap-0.5 text-brand-700 dark:text-brand-400 relative group">
+                    <div class="w-10 h-7 rounded-xl bg-brand-100 dark:bg-brand-900/50 flex items-center justify-center text-brand-700 dark:text-brand-300 shadow-sm">
+                        <i class="fa-solid fa-house text-sm"></i>
+                    </div>
+                    <span class="text-[10px] font-extrabold tracking-tight">Home</span>
+                </button>
+                <!-- Map Tab -->
+                <button onclick="location.href='../live_walking_tracker/code.html'" class="flex flex-col items-center gap-0.5 text-slate-400 hover:text-slate-800 dark:hover:text-white transition">
+                    <div class="w-10 h-7 flex items-center justify-center">
+                        <i class="fa-regular fa-compass text-base"></i>
+                    </div>
+                    <span class="text-[10px] font-semibold">Map</span>
+                </button>
+                <!-- Wallet Tab -->
+                <button onclick="location.href='../wallet_rewards/code.html'" class="flex flex-col items-center gap-0.5 text-slate-400 hover:text-slate-800 dark:hover:text-white transition">
+                    <div class="w-10 h-7 flex items-center justify-center">
+                        <i class="fa-solid fa-wallet text-base"></i>
+                    </div>
+                    <span class="text-[10px] font-semibold">Wallet</span>
+                </button>
+                <!-- History Tab -->
+                <button onclick="location.href='../activity_history/code.html'" class="flex flex-col items-center gap-0.5 text-slate-400 hover:text-slate-800 dark:hover:text-white transition">
+                    <div class="w-10 h-7 flex items-center justify-center">
+                        <i class="fa-solid fa-clock-rotate-left text-base"></i>
+                    </div>
+                    <span class="text-[10px] font-semibold">History</span>
+                </button>
+                <!-- Profile Tab -->
+                <button onclick="location.href='../profile/code.html'" class="flex flex-col items-center gap-0.5 text-slate-400 hover:text-slate-800 dark:hover:text-white transition">
+                    <div class="w-10 h-7 flex items-center justify-center">
+                        <i class="fa-regular fa-user text-base"></i>
+                    </div>
+                    <span class="text-[10px] font-semibold">Profile</span>
                 </button>
             </div>
-            <img class="sf-reward-art" src="reward-art.png" alt="Gift cards and reward coins" draggable="false">
-        </section>
-
-        <!-- TODAY'S GOAL CARD -->
-        <button class="sf-goal-card" id="goalButton" onclick="openGoalsWithAd()" aria-label="Today's goal">
-            <span class="sf-goal-icon-wrap" aria-hidden="true">
-                <svg viewBox="0 0 48 48">
-                    <circle cx="22" cy="26" r="14" fill="none" stroke="currentColor" stroke-width="4"/>
-                    <circle cx="22" cy="26" r="7" fill="none" stroke="currentColor" stroke-width="4"/>
-                    <path d="M22 26 40 8M29 8h11v11" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </span>
-            <span class="sf-goal-labels">
-                <strong>Today's Goal</strong>
-                <span id="steps-goal-label-card">10,000 steps</span>
-            </span>
-            <span class="sf-goal-numbers">
-                <strong id="goal-steps-label">0 <i id="goal-steps-total">/ 10,000</i></strong>
-                <span id="goal-pct-label">0%</span>
-            </span>
-            <span class="sf-goal-prog-bar"><i id="goal-steps-bar"></i></span>
-            <span class="sf-goal-chev" aria-hidden="true">›</span>
-        </button>
-
-        <!-- DAILY GOALS SECTION -->
-        <section class="sf-section" aria-label="Daily Goals Progress">
-            <div class="sf-section-header">
-                <h3 class="sf-section-title">Daily Goals</h3>
-                <button class="sf-section-link" onclick="openGoalsWithAd()">View All</button>
-            </div>
-            <div class="sf-goal-item">
-                <div class="sf-goal-item-row">
-                    <span class="sf-goal-item-lbl">Distance</span>
-                    <span class="sf-goal-item-val" id="goal-dist-label">0.0 / 6.0 km</span>
-                </div>
-                <div class="sf-goal-bar-bg">
-                    <div class="sf-goal-bar-fill" id="goal-dist-bar" style="width:0%"></div>
-                </div>
-            </div>
-            <div class="sf-goal-item">
-                <div class="sf-goal-item-row">
-                    <span class="sf-goal-item-lbl">Calories</span>
-                    <span class="sf-goal-item-val" id="goal-cal-label">0 / 500 kcal</span>
-                </div>
-                <div class="sf-goal-bar-bg">
-                    <div class="sf-goal-bar-fill" id="goal-cal-bar" style="width:0%"></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- AD REWARD CARD -->
-        <div class="sf-ad-card" aria-label="Free Ad Reward">
-            <div class="sf-ad-info">
-                <div class="sf-ad-icon">
-                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1; font-size:4.5cqw;">featured_video</span>
-                </div>
-                <div>
-                    <div class="sf-ad-title">Free Ad Reward</div>
-                    <div class="sf-ad-desc">Watch a video to get <strong>+5.0 SFX</strong></div>
-                </div>
-            </div>
-            <button class="sf-watch-btn" onclick="if(window.StepFlux){StepFlux.triggerRewardedAd();}else{alert('AdMob Simulator: +5.0 SFX Added!');}">WATCH</button>
         </div>
+    </nav>
+    <!-- END: Floating Glass Tab Bar -->
 
-        <!-- RECENT ACTIVITY + WEEKLY BONUS -->
-        <div class="sf-bento-grid">
-            <div class="sf-recent-card" onclick="location.href='../activity_history/code.html'" id="recent-activity-card" role="button" tabindex="0">
-                <img id="recent-activity-img" alt="Recent Map"
-                    data-alt="A dark-themed stylized GPS map view of a city neighborhood at night"
-                    data-location="London"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCR4u7roTzUpw8caTsx9aq_EiSKiM81nVsPFANcmMU-npZHzFrriHg7Kyi7bhWTe0e4vg4XMiCvpPTWTDbCtPmEMydAP4wUPHOCJ1mBYqZ3_LY5YlZb6WOJyWscM4VSdf2OxZjPaYp9sfy2flzYbJakIuVZU8pUhWEcS2veMm22V9arOUOhAhQWPFX0_SUj5dazznQekdwQZtCU131v-hz-KYxir93Kyg-rBOCdDqHPZguwLgplAb3IO5Ca3qwyL3wthpRdW-ICQos" />
-                <div class="sf-recent-overlay">
-                    <span class="sf-recent-badge" id="recent-activity-badge">YESTERDAY</span>
-                    <span class="sf-recent-title" id="recent-activity-title">Evening Loop</span>
-                </div>
-            </div>
-            <div class="sf-weekly-card" onclick="claimWeeklyBonus()" id="weekly-bonus-card" role="button" tabindex="0">
-                <div id="weekly-claimed-overlay" class="sf-claimed-overlay">
-                    <span class="material-symbols-outlined" style="color:#caf300; font-size:8cqw; font-variation-settings:'FILL' 1;">check_circle</span>
-                    <span style="font-size:1.8cqw; color:#fff; font-weight:800; letter-spacing:.1em; margin-top:.5cqw; text-transform:uppercase;">CLAIMED</span>
-                </div>
-                <span class="sf-weekly-icon material-symbols-outlined" data-icon="card_giftcard" style="font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;">card_giftcard</span>
-                <div>
-                    <p class="sf-weekly-label">Weekly Bonus</p>
-                    <p class="sf-weekly-amount" id="weekly-bonus-text">25 SFX</p>
-                </div>
-            </div>
-        </div>
-
-    </div><!-- end sf-app -->
-</div><!-- end sf-shell -->
-
-<!-- BOTTOM NAV -->
-<nav class="sf-nav">
-    <a class="sf-nav-active" href="../stepflux_dashboard/code.html">
-        <span class="sf-nav-icon material-symbols-outlined" style="font-variation-settings:'FILL' 1;">home</span>
-        <span>Home</span>
-    </a>
-    <a href="../live_walking_tracker/code.html">
-        <span class="sf-nav-icon material-symbols-outlined">explore</span>
-        <span>Map</span>
-    </a>
-    <a href="../wallet_rewards/code.html">
-        <span class="sf-nav-icon material-symbols-outlined">account_balance_wallet</span>
-        <span>Wallet</span>
-    </a>
-    <a href="../activity_history/code.html">
-        <span class="sf-nav-icon material-symbols-outlined">history</span>
-        <span>History</span>
-    </a>
-    <a href="../profile/code.html">
-        <span class="sf-nav-icon material-symbols-outlined">person</span>
-        <span>Profile</span>
-    </a>
-</nav>
+</div><!-- end mobile viewport container -->
 
 <script>
         function getSecureRandom() {
@@ -568,7 +694,6 @@
         ];
 
         // ==================== AD TRIGGERS FOR DASHBOARD ACTIONS ====================
-
         function startTrackingWithAd() {
             if (window.StepFlux) {
                 window._pendingNavAfterAd = '../live_walking_tracker/code.html';
@@ -599,37 +724,59 @@
             openGoalsCustomizer();
         }
 
+        // ==================== STEP UI UPDATES ====================
         function updateStepUI(steps) {
             const previousSteps = currentSteps;
-            currentSteps = steps;
+            const newSteps = Number.parseInt(steps) || 0;
+            currentSteps = newSteps;
+
             if (stepDisplay) {
                 stepDisplay.textContent = currentSteps.toLocaleString();
             }
 
-            // Progress ring (circumference of r=166 circle = 2*PI*166 = ~1043)
+            // Outer Ring 1: Steps (Circumference of r=82 circle is 2*PI*82 = 515.22)
             const circle = document.getElementById('progress-ring-circle');
             if (circle) {
-                const circumference = 2 * Math.PI * 166;
+                const circumference = 515.2;
                 const progress = Math.min(1.0, currentSteps / dailyStepGoal);
-                const filled = progress * circumference;
-                circle.setAttribute('stroke-dasharray', `${filled} ${circumference - filled}`);
+                const offset = circumference * (1 - progress);
+                circle.style.strokeDashoffset = offset.toString();
             }
 
             const goalLabel = document.getElementById('steps-goal-label');
             if (goalLabel) {
-                goalLabel.textContent = `/ ${dailyStepGoal.toLocaleString()} STEPS`;
+                goalLabel.textContent = `Goal: ${dailyStepGoal.toLocaleString()}`;
             }
 
-            // Percent pill
-            const pctEl = document.getElementById('step-percent-pill');
-            const pct = Math.min(100, Math.round((currentSteps / dailyStepGoal) * 100));
-            if (pctEl) pctEl.textContent = `${pct}%`;
-
-            // Update stats
+            // Stats calculations
             const distance = (currentSteps * 0.00075).toFixed(1);
             const calories = Math.round(currentSteps * 0.04);
             const activeMins = Math.round(currentSteps * 0.008);
 
+            // Middle Ring 2: Calories (Circumference of r=68 circle is 2*PI*68 = 427.26)
+            const calCircle = document.getElementById('ring-calories-circle');
+            if (calCircle) {
+                const calCirc = 427.2;
+                const calProgress = Math.min(1.0, calories / 500);
+                calCircle.style.strokeDashoffset = (calCirc * (1 - calProgress)).toString();
+            }
+
+            // Inner Ring 3: Active Time (Circumference of r=56 circle is 2*PI*56 = 351.86)
+            const actCircle = document.getElementById('ring-active-circle');
+            if (actCircle) {
+                const actCirc = 351.8;
+                const actProgress = Math.min(1.0, activeMins / 60);
+                actCircle.style.strokeDashoffset = (actCirc * (1 - actProgress)).toString();
+            }
+
+            // Deficit Pill in center bubble
+            const deficitText = document.getElementById('energy-deficit-text');
+            if (deficitText) {
+                const remaining = Math.max(0, 500 - calories);
+                deficitText.textContent = `${remaining} kcal left`;
+            }
+
+            // Bento Quick Stats
             const distEl = document.getElementById('stat-distance');
             const calEl = document.getElementById('stat-calories');
             const activeEl = document.getElementById('stat-active-mins');
@@ -637,17 +784,18 @@
             if (calEl) calEl.textContent = calories;
             if (activeEl) activeEl.textContent = activeMins;
 
-            // Goal card
+            // Milestones & Goal Card
+            const pct = Math.min(100, Math.round((currentSteps / dailyStepGoal) * 100));
             const goalStepsLabel = document.getElementById('goal-steps-label');
             const goalStepsTotal = document.getElementById('goal-steps-total');
             const goalPctLabel = document.getElementById('goal-pct-label');
             const goalStepsBar = document.getElementById('goal-steps-bar');
             const goalCardLabel = document.getElementById('steps-goal-label-card');
-            if (goalStepsLabel) goalStepsLabel.childNodes[0].textContent = currentSteps.toLocaleString() + ' ';
+            if (goalStepsLabel) goalStepsLabel.textContent = currentSteps.toLocaleString();
             if (goalStepsTotal) goalStepsTotal.textContent = `/ ${dailyStepGoal.toLocaleString()}`;
             if (goalPctLabel) goalPctLabel.textContent = `${pct}%`;
             if (goalStepsBar) goalStepsBar.style.width = `${pct}%`;
-            if (goalCardLabel) goalCardLabel.textContent = `${dailyStepGoal.toLocaleString()} steps`;
+            if (goalCardLabel) goalCardLabel.textContent = `${dailyStepGoal.toLocaleString()} steps daily quest`;
 
             // Daily Goals section
             const distGoal = 6.0;
@@ -686,7 +834,7 @@
         }
 
         function triggerMilestoneCelebration(milestone) {
-            const colors = ['#caf300', '#b0d500', '#f5bf00', '#ffdf94', '#ffffff', '#4dabf7', '#ff6b6b'];
+            const colors = ['#00C853', '#22C55E', '#A3E635', '#f5bf00', '#ffffff', '#38bdf8', '#ff6b6b'];
             for (let i = 0; i < 60; i++) {
                 const p = document.createElement('div');
                 p.className = 'confetti-particle';
@@ -706,18 +854,18 @@
                 modal.className = 'fixed inset-0 z-[300] flex flex-col items-center justify-center bg-black/85 backdrop-blur-lg px-5 text-center transition-all duration-500 opacity-0';
                 modal.style.cssText = 'position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.85);backdrop-filter:blur(12px);padding:20px;text-align:center;transition:opacity .5s ease;opacity:0;';
                 modal.innerHTML = `
-                    <div style="background:#1b202a;border:1px solid rgba(202,243,0,.3);padding:32px;border-radius:24px;max-width:320px;display:flex;flex-direction:column;align-items:center;gap:20px;box-shadow:0 20px 60px rgba(202,243,0,.25);transform:scale(.9);transition:transform .5s ease;">
+                    <div style="background:#1b202a;border:1px solid rgba(0,200,83,.3);padding:32px;border-radius:24px;max-width:320px;display:flex;flex-direction:column;align-items:center;gap:20px;box-shadow:0 20px 60px rgba(0,200,83,.25);transform:scale(.9);transition:transform .5s ease;">
                         <div style="font-size:48px;">${milestone.emoji}</div>
-                        <div style="width:80px;height:80px;border-radius:50%;background:rgba(202,243,0,.15);display:flex;align-items:center;justify-content:center;color:#caf300;box-shadow:0 0 50px rgba(202,243,0,.3);">
+                        <div style="width:80px;height:80px;border-radius:50%;background:rgba(0,200,83,.15);display:flex;align-items:center;justify-content:center;color:#00C853;box-shadow:0 0 50px rgba(0,200,83,.3);">
                             <span class="material-symbols-outlined" style="font-size:40px;font-variation-settings:'FILL' 1;">celebration</span>
                         </div>
-                        <h2 style="font-size:28px;color:#caf300;font-weight:800;text-transform:uppercase;letter-spacing:-.5px;margin:0;">${milestone.title}</h2>
-                        <p style="color:rgba(200,210,225,.7);font-size:14px;margin:0;">Amazing! You've hit <strong style="color:#caf300;">${milestone.steps.toLocaleString()} steps</strong> today!</p>
-                        <div style="width:100%;background:rgba(202,243,0,.1);border:1px solid rgba(202,243,0,.2);padding:16px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;">
+                        <h2 style="font-size:26px;color:#00C853;font-weight:800;text-transform:uppercase;letter-spacing:-.5px;margin:0;">${milestone.title}</h2>
+                        <p style="color:rgba(200,210,225,.8);font-size:13px;margin:0;">Amazing! You've hit <strong style="color:#00C853;">${milestone.steps.toLocaleString()} steps</strong> today!</p>
+                        <div style="width:100%;background:rgba(0,200,83,.1);border:1px solid rgba(0,200,83,.2);padding:14px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;">
                             <span class="material-symbols-outlined" style="color:#f5bf00;font-variation-settings:'FILL' 1;">monetization_on</span>
-                            <span style="color:#f5bf00;font-size:18px;font-weight:700;">${milestone.reward}</span>
+                            <span style="color:#f5bf00;font-size:16px;font-weight:700;">${milestone.reward}</span>
                         </div>
-                        <button id="close-milestone-modal" style="width:100%;background:#caf300;color:#171e00;font-weight:800;padding:14px;border-radius:12px;border:none;cursor:pointer;text-transform:uppercase;font-size:14px;">Claim Reward! 🎉</button>
+                        <button id="close-milestone-modal" style="width:100%;background:#00C853;color:#0A140F;font-weight:800;padding:14px;border-radius:12px;border:none;cursor:pointer;text-transform:uppercase;font-size:13px;">Claim Reward! 🎉</button>
                     </div>
                 `;
                 document.body.appendChild(modal);
@@ -861,7 +1009,7 @@
                         <span class="material-symbols-outlined" style="color:#f5bf00;font-size:24px;font-variation-settings:'FILL' 1;">monetization_on</span>
                         <span id="modal-counter-text" style="color:#f5bf00;font-size:28px;font-weight:700;">${currentBalance.toLocaleString()}</span>
                     </div>
-                    <button id="close-bonus-modal" style="width:100%;background:#caf300;color:#171e00;font-weight:800;padding:14px;border-radius:12px;border:none;cursor:pointer;text-transform:uppercase;font-size:14px;">Awesome, thanks!</button>
+                    <button id="close-bonus-modal" style="width:100%;background:#00C853;color:#0A140F;font-weight:800;padding:14px;border-radius:12px;border:none;cursor:pointer;text-transform:uppercase;font-size:14px;">Awesome, thanks!</button>
                 </div>
             `;
             document.body.appendChild(modal);
@@ -910,13 +1058,6 @@
                 const nativeName = StepFlux.getUserName();
                 name = nativeName.split(" ")[0];
 
-                const photo = StepFlux.getUserPhoto();
-                // Profile photo - update if there's a profile img element
-                const profileImg = document.getElementById('user-profile-img');
-                if (photo && photo !== "" && profileImg) {
-                    profileImg.src = photo;
-                }
-
                 const nativeBalance = StepFlux.getWalletBalance();
                 const balanceVal = document.getElementById('wallet-balance');
                 if (balanceVal) {
@@ -934,7 +1075,7 @@
             }
 
             if (welcomeHeader) {
-                welcomeHeader.innerHTML = `${getDynamicGreeting()}, ${name} <span class="sf-wave" aria-hidden="true">👋</span>`;
+                welcomeHeader.innerHTML = `${getDynamicGreeting()}, ${name} <span class="text-xl inline-block -rotate-6">⚡</span>`;
             }
 
             if (isWeeklyBonusClaimed) {
@@ -946,8 +1087,8 @@
 
             const lastSessionRaw = window.StepFlux ? StepFlux.getLastWalkSession() : null;
             if (lastSessionRaw) {
-                const lastSession = JSON.parse(lastSessionRaw);
                 try {
+                    const lastSession = JSON.parse(lastSessionRaw);
                     const badge = document.getElementById('recent-activity-badge');
                     if (badge) {
                         const ageMs = Date.now() - lastSession.timestamp;
@@ -997,7 +1138,6 @@
             }
 
             const dashboardFeed = [];
-            // 1. Dashboard: Walk session summary card
             try {
                 let sessionWalks = window.allWalks;
                 if (!sessionWalks || sessionWalks.length === 0) {
@@ -1014,12 +1154,11 @@
                         desc: `You logged ${stepCountString} steps (${kmString} km) and earned +${sfxEarnedString} SFX coins.`,
                         time: formatNotifTime(latestSession.timestamp || (Date.now() - 3600000)),
                         icon: "directions_walk",
-                        color: "#caf300"
+                        color: "#00C853"
                     });
                 }
             } catch (e) {}
 
-            // 2. Daily Goal Progress
             try {
                 const todaySteps = Number.parseInt(localStorage.getItem('today_accumulated_steps') || '3420');
                 const dailyGoal = Number.parseInt(localStorage.getItem('stepflux_daily_goal') || '6000');
@@ -1033,7 +1172,6 @@
                 });
             } catch (e) {}
 
-            // 3. Streak
             try {
                 const currentStreak = Number.parseInt(localStorage.getItem('stepflux_streak_days') || '5');
                 dashboardFeed.push({
@@ -1045,7 +1183,6 @@
                 });
             } catch (e) {}
 
-            // 4. SFX Balance
             try {
                 const availableSFX = Number.parseFloat(localStorage.getItem('stepflux_sfx_balance') || '42.5');
                 dashboardFeed.push({
@@ -1053,11 +1190,10 @@
                     desc: `You have ${availableSFX.toFixed(1)} SFX available. Redeem discount gift cards in Rewards!`,
                     time: "Today",
                     icon: "monetization_on",
-                    color: "#caf300"
+                    color: "#00C853"
                 });
             } catch (e) {}
 
-            // 5. Welcome
             dashboardFeed.push({
                 title: "🎉 Welcome to StepFlux!",
                 desc: "Walk outdoors with GPS, count steps, and cash out premium coupons & vouchers.",
@@ -1087,10 +1223,10 @@
             if (notifications.length === 0) {
                 container.innerHTML = `
                     <div style="text-align:center;padding:48px 16px;color:#94a3b8;">
-                        <span class="material-symbols-outlined" style="font-size:42px;color:#caf300;margin-bottom:8px;display:block;">notifications_off</span>
+                        <span class="material-symbols-outlined" style="font-size:42px;color:#00C853;margin-bottom:8px;display:block;">notifications_off</span>
                         <p style="font-size:13px;font-weight:700;color:#dee2f0;margin:0 0 4px;">All caught up!</p>
                         <p style="font-size:11px;margin:0;color:#64748b;line-height:1.4;">No new notifications right now. Keep walking to earn rewards and receive activity alerts!</p>
-                        <button onclick="localStorage.removeItem('stepflux_notifications_cleared'); loadNotifications();" style="margin-top:16px;padding:6px 14px;background:#252a34;border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#caf300;font-size:11px;font-weight:700;cursor:pointer;">Reset Alerts</button>
+                        <button onclick="localStorage.removeItem('stepflux_notifications_cleared'); loadNotifications();" style="margin-top:16px;padding:6px 14px;background:#252a34;border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#00C853;font-size:11px;font-weight:700;cursor:pointer;">Reset Alerts</button>
                     </div>
                 `;
                 return;
@@ -1110,6 +1246,7 @@
             `).join('');
         }
 
+        // ==================== GOALS CUSTOMIZER ====================
         function openGoalsCustomizer() {
             const modal = document.createElement('div');
             modal.style.cssText = 'position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);padding:20px;transition:opacity .3s ease;opacity:0;';
@@ -1117,7 +1254,7 @@
                 <div style="background:#171c25;border:1px solid rgba(255,255,255,.1);padding:24px;border-radius:16px 16px 0 0;width:100%;max-width:380px;display:flex;flex-direction:column;gap:16px;transform:translateY(40px) scale(.95);transition:transform .3s ease;box-shadow:0 20px 50px rgba(0,0,0,.5);">
                     <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.05);padding-bottom:8px;">
                         <div style="display:flex;align-items:center;gap:8px;">
-                            <span class="material-symbols-outlined" style="color:#caf300;">track_changes</span>
+                            <span class="material-symbols-outlined" style="color:#00C853;">track_changes</span>
                             <h2 style="font-size:16px;font-weight:800;text-transform:uppercase;letter-spacing:-.5px;color:#dee2f0;margin:0;">Daily Goal Target</h2>
                         </div>
                         <button id="close-goals-modal" style="color:rgba(200,210,225,.5);background:none;border:none;cursor:pointer;padding:4px;">
@@ -1126,12 +1263,12 @@
                     </div>
                     <p style="font-size:11px;color:rgba(200,210,225,.5);margin:0;">Select your daily target steps. The app will update your charts, calorie targets, and progress accordingly.</p>
                     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                        <button onclick="setDailyGoal(5000)" class="goals-opt-btn" style="background:rgba(255,255,255,.05);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.05);font-size:11px;color:#dee2f0;font-weight:700;cursor:pointer;${dailyStepGoal===5000?'border-color:#caf300;color:#caf300;background:rgba(202,243,0,.05);':''}">5,000 Steps</button>
-                        <button onclick="setDailyGoal(7500)" class="goals-opt-btn" style="background:rgba(255,255,255,.05);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.05);font-size:11px;color:#dee2f0;font-weight:700;cursor:pointer;${dailyStepGoal===7500?'border-color:#caf300;color:#caf300;background:rgba(202,243,0,.05);':''}">7,500 Steps</button>
-                        <button onclick="setDailyGoal(10000)" class="goals-opt-btn" style="background:rgba(255,255,255,.05);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.05);font-size:11px;color:#dee2f0;font-weight:700;cursor:pointer;${dailyStepGoal===10000?'border-color:#caf300;color:#caf300;background:rgba(202,243,0,.05);':''}">10,000 Steps</button>
-                        <button onclick="setDailyGoal(15000)" class="goals-opt-btn" style="background:rgba(255,255,255,.05);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.05);font-size:11px;color:#dee2f0;font-weight:700;cursor:pointer;${dailyStepGoal===15000?'border-color:#caf300;color:#caf300;background:rgba(202,243,0,.05);':''}">15,000 Steps</button>
+                        <button onclick="setDailyGoal(5000)" class="goals-opt-btn" style="background:rgba(255,255,255,.05);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.05);font-size:11px;color:#dee2f0;font-weight:700;cursor:pointer;${dailyStepGoal===5000?'border-color:#00C853;color:#00C853;background:rgba(0,200,83,.05);':''}">5,000 Steps</button>
+                        <button onclick="setDailyGoal(7500)" class="goals-opt-btn" style="background:rgba(255,255,255,.05);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.05);font-size:11px;color:#dee2f0;font-weight:700;cursor:pointer;${dailyStepGoal===7500?'border-color:#00C853;color:#00C853;background:rgba(0,200,83,.05);':''}">7,500 Steps</button>
+                        <button onclick="setDailyGoal(10000)" class="goals-opt-btn" style="background:rgba(255,255,255,.05);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.05);font-size:11px;color:#dee2f0;font-weight:700;cursor:pointer;${dailyStepGoal===10000?'border-color:#00C853;color:#00C853;background:rgba(0,200,83,.05);':''}">10,000 Steps</button>
+                        <button onclick="setDailyGoal(15000)" class="goals-opt-btn" style="background:rgba(255,255,255,.05);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.05);font-size:11px;color:#dee2f0;font-weight:700;cursor:pointer;${dailyStepGoal===15000?'border-color:#00C853;color:#00C853;background:rgba(0,200,83,.05);':''}">15,000 Steps</button>
                     </div>
-                    <button id="save-goals-btn" style="width:100%;background:#caf300;color:#171e00;font-weight:800;padding:14px;border-radius:12px;border:none;cursor:pointer;text-transform:uppercase;font-size:13px;">Apply Daily Goal</button>
+                    <button id="save-goals-btn" style="width:100%;background:#00C853;color:#0A140F;font-weight:800;padding:14px;border-radius:12px;border:none;cursor:pointer;text-transform:uppercase;font-size:13px;">Apply Daily Goal</button>
                 </div>
             `;
             document.body.appendChild(modal);
@@ -1158,9 +1295,9 @@
             const btns = document.querySelectorAll('.goals-opt-btn');
             btns.forEach(btn => {
                 if (btn.textContent.includes(newGoal.toLocaleString())) {
-                    btn.style.borderColor = '#caf300';
-                    btn.style.color = '#caf300';
-                    btn.style.background = 'rgba(202,243,0,.05)';
+                    btn.style.borderColor = '#00C853';
+                    btn.style.color = '#00C853';
+                    btn.style.background = 'rgba(0,200,83,.05)';
                 } else {
                     btn.style.borderColor = 'rgba(255,255,255,.05)';
                     btn.style.color = '#dee2f0';
@@ -1170,6 +1307,7 @@
             showToast(`Daily step goal set to ${newGoal.toLocaleString()}!`);
         }
 
+        // ==================== SIMULATOR CONTROLS ====================
         function toggleSimulator() {
             const panel = document.getElementById('web-sim-panel');
             if (!panel) return;
@@ -1241,7 +1379,7 @@
                 if (!toast) {
                     toast = document.createElement('div');
                     toast.id = 'sf-toast-el';
-                    toast.style.cssText = 'position:fixed;left:50%;bottom:15cqw;z-index:200;transform:translate(-50%,140%);opacity:0;padding:10px 20px;border-radius:20px;background:rgba(16,29,50,.94);color:#fff;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.18);pointer-events:none;transition:transform .22s ease,opacity .22s ease;';
+                    toast.style.cssText = 'position:fixed;left:50%;bottom:90px;z-index:200;transform:translate(-50%,140%);opacity:0;padding:10px 20px;border-radius:20px;background:rgba(10,20,15,.94);color:#fff;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.18);pointer-events:none;transition:transform .22s ease,opacity .22s ease;';
                     document.body.appendChild(toast);
                 }
                 toast.textContent = msg;
@@ -1261,7 +1399,7 @@
                 <div id="notification-drawer" style="position:fixed;inset-y:0;right:0;z-index:250;width:320px;background:#171c25;border-left:1px solid rgba(255,255,255,.1);box-shadow:0 0 40px rgba(0,0,0,.4);transform:translateX(100%);transition:transform .3s ease;display:flex;flex-direction:column;">
                     <div style="display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid rgba(255,255,255,.05);">
                         <div style="display:flex;align-items:center;gap:8px;">
-                            <span class="material-symbols-outlined" style="color:#caf300;">notifications</span>
+                            <span class="material-symbols-outlined" style="color:#00C853;">notifications</span>
                             <span style="font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#dee2f0;">Notifications</span>
                         </div>
                         <div style="display:flex;align-items:center;gap:8px;">
@@ -1280,16 +1418,16 @@
 
             if (!window.StepFlux) {
                 const simulatorHTML = `
-                    <div id="web-sim-btn" onclick="toggleSimulator()" style="position:fixed;bottom:96px;right:16px;z-index:100;width:48px;height:48px;background:#caf300;color:#171e00;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(202,243,0,.4);cursor:pointer;">
+                    <div id="web-sim-btn" onclick="toggleSimulator()" style="position:fixed;bottom:96px;right:16px;z-index:100;width:48px;height:48px;background:#00C853;color:#0A140F;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,200,83,.4);cursor:pointer;">
                         <span class="material-symbols-outlined" style="font-weight:700;">terminal</span>
                     </div>
                     <div id="web-sim-panel" style="position:fixed;bottom:160px;right:16px;z-index:100;width:288px;background:#171c25;border:1px solid rgba(255,255,255,.1);border-radius:16px;box-shadow:0 20px 40px rgba(0,0,0,.4);padding:16px;display:flex;flex-direction:column;gap:12px;opacity:0;pointer-events:none;transform:translateY(40px) scale(.9);transition:all .3s ease;">
                         <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.05);padding-bottom:8px;">
                             <div style="display:flex;align-items:center;gap:8px;">
-                                <span class="material-symbols-outlined" style="color:#caf300;font-size:14px;">terminal</span>
+                                <span class="material-symbols-outlined" style="color:#00C853;font-size:14px;">terminal</span>
                                 <span style="font-size:11px;font-weight:800;text-transform:uppercase;color:#dee2f0;">Web Sim Console</span>
                             </div>
-                            <span style="font-size:9px;background:rgba(202,243,0,.1);color:#caf300;padding:2px 6px;border-radius:4px;font-weight:800;">Dev Mode</span>
+                            <span style="font-size:9px;background:rgba(0,200,83,.1);color:#00C853;padding:2px 6px;border-radius:4px;font-weight:800;">Dev Mode</span>
                         </div>
                         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;">
                             <button onclick="simAddSteps(500)" style="background:rgba(255,255,255,.05);padding:8px;border-radius:8px;font-size:11px;font-weight:700;color:#dee2f0;border:none;cursor:pointer;">+500 Steps</button>
@@ -1311,8 +1449,8 @@
                 <!-- Notification Permission System Dialog -->
                 <div id="notification-permission-dialog" style="position:fixed;inset:0;z-index:260;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.7);opacity:0;pointer-events:none;transition:all .3s ease;">
                     <div style="width:100%;max-width:280px;background:#2d2d2d;border-radius:28px;padding:24px;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.05);transform:scale(.9);opacity:0;transition:all .3s ease;" id="notification-permission-content">
-                        <div style="width:48px;height:48px;margin:0 auto 16px;background:#caf300;border-radius:16px;display:flex;align-items:center;justify-content:center;">
-                            <span class="material-symbols-outlined" style="font-size:28px;color:#171e00;font-weight:700;">directions_walk</span>
+                        <div style="width:48px;height:48px;margin:0 auto 16px;background:#00C853;border-radius:16px;display:flex;align-items:center;justify-content:center;">
+                            <span class="material-symbols-outlined" style="font-size:28px;color:#0A140F;font-weight:700;">directions_walk</span>
                         </div>
                         <h4 style="font-size:13px;font-weight:700;color:#fff;line-height:1.4;margin:0 0 8px;">Allow StepFlux - Step Counter to send you notifications?</h4>
                         <p style="font-size:10px;color:rgba(255,255,255,.5);margin:0 0 24px;line-height:1.6;">Notifications may include alerts, sounds, and icon badges. These can be configured in Settings.</p>
@@ -1344,7 +1482,7 @@
                         <p style="font-size:11px;color:rgba(200,210,225,.9);line-height:1.6;margin:-8px 0 0;">Step tracking requires persistent background operation permissions to ensure steps are correctly registered by Android's motion sensors without being suspended by OS battery saver algorithms.</p>
                         <div style="background:#252a34;border-radius:16px;padding:16px;border:1px solid rgba(255,255,255,.05);display:flex;align-items:center;justify-content:space-between;">
                             <div style="display:flex;align-items:center;gap:12px;">
-                                <div style="width:36px;height:36px;border-radius:12px;background:#30353f;display:flex;align-items:center;justify-content:center;color:#caf300;">
+                                <div style="width:36px;height:36px;border-radius:12px;background:#30353f;display:flex;align-items:center;justify-content:center;color:#00C853;">
                                     <span class="material-symbols-outlined" style="font-size:20px;">verified_user</span>
                                 </div>
                                 <div>
@@ -1413,13 +1551,13 @@
                             <div style="width:100%;padding:16px;display:flex;justify-content:space-around;align-items:center;background:rgba(0,0,0,.1);backdrop-filter:blur(4px);">
                                 <div style="width:40px;height:40px;border-radius:12px;background:#10b981;display:flex;align-items:center;justify-content:center;color:#fff;"><span class="material-symbols-outlined" style="font-size:20px;">call</span></div>
                                 <div style="width:40px;height:40px;border-radius:12px;background:#3b82f6;display:flex;align-items:center;justify-content:center;color:#fff;"><span class="material-symbols-outlined" style="font-size:20px;">chat_bubble</span></div>
-                                <div style="width:40px;height:40px;border-radius:12px;background:#0f172a;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:#caf300;"><span class="material-symbols-outlined" style="font-size:20px;">globe</span></div>
-                                <div onclick="tapWidgetToOpenApp()" style="width:40px;height:40px;border-radius:12px;background:#171c25;border:2px solid #caf300;display:flex;align-items:center;justify-content:center;color:#caf300;cursor:pointer;box-shadow:0 0 15px rgba(202,243,0,.3);"><span class="material-symbols-outlined" style="font-size:20px;">directions_walk</span></div>
+                                <div style="width:40px;height:40px;border-radius:12px;background:#0f172a;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:#00C853;"><span class="material-symbols-outlined" style="font-size:20px;">globe</span></div>
+                                <div onclick="tapWidgetToOpenApp()" style="width:40px;height:40px;border-radius:12px;background:#171c25;border:2px solid #00C853;display:flex;align-items:center;justify-content:center;color:#00C853;cursor:pointer;box-shadow:0 0 15px rgba(0,200,83,.3);"><span class="material-symbols-outlined" style="font-size:20px;">directions_walk</span></div>
                             </div>
                             <div style="width:96px;height:4px;background:rgba(255,255,255,.5);border-radius:2px;margin:6px auto;"></div>
                         </div>
                         <div style="width:100%;margin-top:20px;background:#252a34;border:1px solid rgba(255,255,255,.05);padding:16px;border-radius:16px;display:flex;flex-direction:column;gap:8px;">
-                            <h4 style="font-size:11px;font-weight:800;color:#caf300;text-transform:uppercase;letter-spacing:.05em;margin:0;">How to Add Pedometer Widget</h4>
+                            <h4 style="font-size:11px;font-weight:800;color:#00C853;text-transform:uppercase;letter-spacing:.05em;margin:0;">How to Add Pedometer Widget</h4>
                             <ul style="font-size:10px;color:rgba(200,210,225,.9);text-align:left;list-style:disc;padding-left:16px;margin:0;line-height:1.6;display:flex;flex-direction:column;gap:4px;">
                                 <li>Go to your phone's Home Screen.</li>
                                 <li>Long-press on any empty space.</li>
@@ -1722,7 +1860,7 @@
             showToast("Welcome back to StepFlux! 🏆");
         }
 
-        // ==================== INIT ====================
+        // ==================== INITIALIZATION ====================
         document.addEventListener('DOMContentLoaded', () => {
             window.syncProfileData = initDashboard;
             initDashboard();
@@ -1737,7 +1875,7 @@
                 if (pendingNavigationUrl) window.location.href = pendingNavigationUrl;
             };
 
-            const navLinks = document.querySelectorAll('.sf-nav a, a[href*="code.html"]');
+            const navLinks = document.querySelectorAll('nav a, a[href*="code.html"]');
             navLinks.forEach(link => {
                 link.addEventListener('click', (e) => {
                     const targetUrl = link.getAttribute('href');
@@ -1790,9 +1928,21 @@
             }
 
             // Gift button
-            document.getElementById('giftButton').addEventListener('click', () => {
-                location.href = '../wallet_rewards/code.html';
-            });
+            const giftBtn = document.getElementById('giftButton');
+            if (giftBtn) {
+                giftBtn.addEventListener('click', () => {
+                    location.href = '../wallet_rewards/code.html';
+                });
+            }
+
+            // CTA Button micro-interaction
+            const trackingButton = document.getElementById('trackButton');
+            if (trackingButton) {
+                trackingButton.addEventListener('click', () => {
+                    trackingButton.classList.add('scale-[0.98]');
+                    setTimeout(() => trackingButton.classList.remove('scale-[0.98]'), 150);
+                });
+            }
         });
 </script>
 </body>

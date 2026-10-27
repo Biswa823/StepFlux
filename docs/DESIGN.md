@@ -1,25 +1,28 @@
 # 🎨 Design System & UI/UX Guidelines — StepFlux
 
-**Design Aesthetic:** Dark Cybernetic High-Tech Fitness with Neon Accents  
-**Target Resolution:** Mobile First (360dp – 430dp viewport width, 20:9 aspect ratio standard)  
-**Tone & Mood:** Energetic, Motivating, Premium, Trustworthy  
+**Design Aesthetic:** Stitch Scandinavian Minimalist & Cockpit HUD Architecture  
+**Target Resolution:** Mobile First (360dp – 430dp viewport width, 20:9 aspect ratio standard, max 430px)  
+**Tone & Mood:** Energetic, Motivating, Premium, Clean, Trustworthy  
 
 ---
 
-## 1. Color Palette & Tokens
+## 1. Color Palette & Tokens (Stitch Design System)
 
-StepFlux uses a curated high-contrast dark theme engineered for outdoor visibility and battery longevity on AMOLED displays.
+StepFlux features two harmonized visual themes:
+1. **Stitch Scandinavian Theme** (Dashboard): Clean pastel mint backgrounds (`#EEF8F2`), deep forest obsidian (`#0B1914`), vibrant electric lime (`#22C55E`), and emerald mint (`#10B981`).
+2. **Stitch Cockpit HUD Theme** (Live Map): High-contrast frosted glass capsules, glowing emerald route lines, ambient ping indicators, and gold coin pickup tokens (`#F59E0B`).
 
 ```
-[#CAF300] Neon Lime (Primary Active)
-[#0D0F14] Deep Void Black (App Background)
-[#161A22] Dark Slate Surface (Card Containers)
-[#222834] Elevated Surface (Modals, High-Tier Cards)
-[#00F0FF] Electric Cyan (GPS Routes / Pace Accents)
-[#FF9900] Solar Orange (Streaks / Warnings)
-[#EF4444] Crimson Alert (Errors / Rejected Claims)
-[#FFFFFF] Pure White (Primary Headings)
-[#94A3B8] Slate Grey (Secondary / Captions)
+[#22C55E] Stitch Electric Lime (Primary Active / Pace Glow)
+[#10B981] Stitch Emerald Mint (Core Accents / Directional Heading)
+[#059669] Stitch Deep Emerald (Telemetry Units)
+[#0B1914] Deep Forest Obsidian (Primary Headings / Dark HUD Accents)
+[#EEF8F2] Soft Mint Vector Canvas (Background Base)
+[#F59E0B] FLUX Coin Gold (Coin Drops / Rewards)
+[#D97706] FLUX Coin Amber (Border & Shadow)
+[#0EA5E9] Cyan Checkpoint (Milestone Markers)
+[#FFFFFF] Pure White Glass (Frosted Cockpit Pods)
+[#64748B] Slate Grey (Muted Secondary / Captions)
 ```
 
 ### Color Mapping Table:
@@ -71,10 +74,13 @@ Fonts are loaded from Google Fonts: **Outfit** / **Inter** for UI copy, and tabu
 - **Active State:** Rounded-full pill background in `primary-container` with dark contrasting text (`#0D0F14`).
 - **Feedback:** Tap micro-animation `active:scale-90 transition-transform duration-150`.
 
-### D. Reward Store Item Cards
-- **Icon / Badge:** Centered 3D brand logo or high-definition SVG icon on glowing backdrop.
-- **Cost Tag:** Coin icon with bold text (`+50 SFX` or `150 SFX`).
-- **Button:** Full-width rounded-xl CTA with hover shimmer and disabled state if balance insufficient.
+### D. Reward Store Item Cards (Stitch Kinetic Pulse)
+- **Modal Surface**: Deep obsidian glassmorphism (`background: rgba(3, 20, 39, 0.95)`, `backdrop-filter: blur(24px)`).
+- **Brand Logos**: Authentic vector SVGs (`wallet_rewards/icons/`) for Google Play, Amazon Pay, Flipkart, Myntra, AJIO, INOX, Domino's, Prime, and boAt on dark square backdrops with subtle borders.
+- **Card Styling**: High-contrast dark cards (`#0b1626` / `#0f1f38`) with 1px luminous border (`rgba(255, 255, 255, 0.08)` to `rgba(202, 243, 0, 0.3)` on hover/focus).
+- **Pricing & Denominations**: Pure white text (`#ffffff !important`) for denomination amounts (`₹10`, `₹50`, `₹100`, etc.) to prevent light-mode color bleeding.
+- **SFX Badges**: Pill badge with lightning glyph and glowing neon lime accent (`⚡ 1,000 SFX`).
+- **Step Indicators**: Sleek numbered circular badges (`1`, `2`) avoiding unreliable font glyph ligatures.
 
 ---
 

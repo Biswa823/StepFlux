@@ -32,7 +32,7 @@
                     .text-on-surface { color: #1e293b !important; }
                     .text-on-surface-variant { color: #64748b !important; }
                     .text-on-background { color: #1e293b !important; }
-                    .text-white { color: #0f172a !important; }
+                    .text-white:not(#store-modal *):not(#claim-modal *) { color: #0f172a !important; }
                     #balance-amount { color: #84cc16 !important; }
                     nav { background-color: #ffffff !important; border-top: 1px solid rgba(0, 0, 0, 0.05) !important; box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.03) !important; }
                     nav a { color: #64748b !important; }
@@ -165,42 +165,116 @@
             width: 0;
         }
 
-        /* Premium Reward Store custom styles */
+        /* ================= PREMIUM STITCH REWARD STORE STYLES ================= */
+        #store-modal {
+            color: #ffffff !important;
+            font-family: 'Inter', -apple-system, sans-serif;
+        }
+
+        #store-modal .text-white,
+        #store-modal h2,
+        #store-modal h3,
+        #store-modal h4,
+        #store-modal h5 {
+            color: #ffffff !important;
+        }
+
+        .store-modal-container {
+            background: radial-gradient(130% 100% at 50% 0%, #151c28 0%, #0c1018 55%, #07090f 100%) !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.95), 0 0 50px rgba(202, 243, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+        }
+
         .store-glass-card {
-            background: rgba(18, 18, 22, 0.6);
+            background: linear-gradient(145deg, rgba(28, 36, 52, 0.85) 0%, rgba(16, 21, 31, 0.95) 100%) !important;
             backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.04);
-            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: all 0.25s ease;
         }
 
         .store-card {
-            background: rgba(18, 18, 22, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.03);
-            border-radius: 12px;
+            background: linear-gradient(155deg, rgba(28, 36, 52, 0.9) 0%, rgba(15, 20, 30, 0.96) 100%) !important;
+            border: 1px solid rgba(255, 255, 255, 0.09) !important;
+            border-radius: 18px !important;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
             transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        .store-card:hover {
-            transform: translateY(-4px);
-            background: rgba(24, 24, 30, 0.6);
-            border-color: rgba(138, 243, 11, 0.2);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        .store-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(202, 243, 0, 0.6), transparent);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .store-card:hover,
+        .store-card:active {
+            transform: translateY(-4px) scale(1.02);
+            background: linear-gradient(155deg, rgba(36, 47, 68, 0.96) 0%, rgba(20, 27, 40, 0.98) 100%) !important;
+            border-color: rgba(202, 243, 0, 0.5) !important;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6), 0 0 20px rgba(202, 243, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+        }
+
+        .store-card:hover::before,
+        .store-card:active::before {
+            opacity: 1;
+        }
+
+        .store-card-value {
+            color: #ffffff !important;
+            font-family: 'Montserrat', sans-serif !important;
+            font-weight: 900 !important;
+            font-size: 20px !important;
+            line-height: 1.2 !important;
+            letter-spacing: -0.02em !important;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+        }
+
+        .store-card-sub {
+            color: #94a3b8 !important;
+            font-size: 11px !important;
+            font-weight: 600 !important;
+            letter-spacing: 0.02em !important;
         }
 
         .store-price-badge {
-            border: 1px solid rgba(138, 243, 11, 0.3);
-            color: #8af30b;
-            background: rgba(138, 243, 11, 0.05);
-            border-radius: 9999px;
-            font-size: 11px;
-            font-weight: 700;
+            border: 1px solid rgba(202, 243, 0, 0.5) !important;
+            color: #caf300 !important;
+            background: linear-gradient(135deg, rgba(202, 243, 0, 0.18) 0%, rgba(202, 243, 0, 0.06) 100%) !important;
+            border-radius: 9999px !important;
+            font-size: 11px !important;
+            font-weight: 800 !important;
+            letter-spacing: 0.03em !important;
+            box-shadow: 0 0 12px rgba(202, 243, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
             transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
         }
 
-        .store-card:hover .store-price-badge {
-            background: rgba(138, 243, 11, 0.15);
-            box-shadow: 0 0 10px rgba(138, 243, 11, 0.2);
-            border-color: #8af30b;
+        .store-card:hover .store-price-badge,
+        .store-card:active .store-price-badge {
+            background: linear-gradient(135deg, rgba(202, 243, 0, 0.35) 0%, rgba(202, 243, 0, 0.18) 100%) !important;
+            box-shadow: 0 0 16px rgba(202, 243, 0, 0.4) !important;
+            border-color: #caf300 !important;
+            color: #ffffff !important;
+        }
+
+        .store-category-header {
+            color: #f1f5f9 !important;
+            font-size: 12px !important;
+            font-weight: 800 !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.08em !important;
         }
 
         .promo-banner {
@@ -762,19 +836,19 @@
             modal.className = 'fixed inset-0 z-[200] flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-md px-container-margin transition-all duration-300 opacity-0';
 
             modal.innerHTML = `
-                <div class="bg-[#0a0a0c] border border-white/10 p-6 sm:p-8 rounded-t-3xl sm:rounded-3xl w-full max-w-5xl flex flex-col gap-6 scale-95 translate-y-10 sm:translate-y-0 transition-all duration-300 shadow-[0_25px_60px_rgba(0,0,0,0.8)] overflow-y-auto max-h-[92vh] text-white">
+                <div class="store-modal-container p-5 sm:p-8 rounded-t-3xl sm:rounded-3xl w-full max-w-5xl flex flex-col gap-6 scale-95 translate-y-10 sm:translate-y-0 transition-all duration-300 overflow-y-auto max-h-[92vh]">
                     <!-- Header -->
-                    <div class="flex justify-between items-center">
+                    <div class="flex justify-between items-center pb-2 border-b border-white/10">
                         <div class="flex items-center gap-3.5">
-                            <div class="w-12 h-12 rounded-xl bg-[#8af30b]/10 border border-[#8af30b]/20 flex items-center justify-center shadow-[0_0_15px_rgba(138,243,11,0.1)]">
-                                <span class="material-symbols-outlined text-[#8af30b] text-2xl font-bold">redeem</span>
+                            <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0" style="background: linear-gradient(135deg, rgba(202, 243, 0, 0.2) 0%, rgba(202, 243, 0, 0.05) 100%); border: 1px solid rgba(202, 243, 0, 0.35); box-shadow: 0 0 20px rgba(202, 243, 0, 0.15);">
+                                <span class="material-symbols-outlined text-2xl font-bold" style="color: #caf300 !important; font-variation-settings: 'FILL' 1;">redeem</span>
                             </div>
                             <div class="text-left">
-                                <h2 class="font-headline-md text-xl font-bold tracking-tight text-white">Rewards Store</h2>
-                                <p class="text-xs text-[#8a8a93]">Redeem your SFX points</p>
+                                <h2 class="font-headline-md text-xl sm:text-2xl font-black tracking-tight" style="color: #ffffff !important; font-family: 'Montserrat', sans-serif;">Rewards Store</h2>
+                                <p class="text-xs" style="color: #94a3b8 !important;">Redeem your SFX points for instant vouchers & gift cards</p>
                             </div>
                         </div>
-                        <button id="close-store-modal" class="w-10 h-10 rounded-full bg-[#121216]/60 border border-white/5 text-white hover:bg-white/10 flex items-center justify-center transition-all active:scale-95">
+                        <button id="close-store-modal" class="w-10 h-10 rounded-full flex items-center justify-center transition-all active:scale-95" style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); color: #ffffff;" aria-label="Close Store">
                             <span class="material-symbols-outlined text-xl">close</span>
                         </button>
                     </div>
@@ -784,18 +858,18 @@
                         <!-- Main Column (Left, Span 2) -->
                         <div class="lg:col-span-2 space-y-6">
                             <!-- Balance Card -->
-                            <div class="store-glass-card p-4.5 rounded-2xl flex items-center justify-between border border-white/5">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-10 h-10 rounded-full bg-[#8af30b]/15 flex items-center justify-center">
-                                        <span class="material-symbols-outlined text-[#8af30b] text-xl">database</span>
+                            <div class="store-glass-card p-4 sm:p-5 rounded-2xl flex items-center justify-between" style="border: 1px solid rgba(202, 243, 0, 0.25) !important;">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style="background: rgba(202, 243, 0, 0.15); border: 1px solid rgba(202, 243, 0, 0.3);">
+                                        <span class="material-symbols-outlined text-xl font-bold" style="color: #caf300 !important;">account_balance_wallet</span>
                                     </div>
                                     <div class="text-left">
-                                        <p class="text-[11px] font-bold text-[#8a8a93] uppercase tracking-wider">My Balance</p>
-                                        <p class="text-xs text-[#8a8a93]">Available SFX Points</p>
+                                        <p class="text-[11px] font-extrabold uppercase tracking-widest" style="color: #94a3b8 !important;">My Balance</p>
+                                        <p class="text-xs font-medium" style="color: #e2e8f0 !important;">Available SFX Points</p>
                                     </div>
                                 </div>
                                 <div class="text-right">
-                                    <span class="font-stat-value text-2xl text-[#8af30b] font-black">${currentBalance.toLocaleString()} SFX</span>
+                                    <span class="text-2xl sm:text-3xl font-black tracking-tight block" style="color: #caf300 !important; font-family: 'Montserrat', sans-serif; text-shadow: 0 0 15px rgba(202, 243, 0, 0.35);">${currentBalance.toLocaleString()} SFX</span>
                                 </div>
                             </div>
 
@@ -803,47 +877,47 @@
                             <div class="space-y-3">
                                 <div class="flex justify-between items-center">
                                     <div class="flex items-center gap-2">
-                                        <span class="material-symbols-outlined text-[#8a8a93] text-sm">sports_esports</span>
-                                        <h3 class="text-xs font-bold text-white uppercase tracking-wider">Google Play Codes</h3>
+                                        <span class="w-2.5 h-2.5 rounded-full" style="background: #00D3FF; box-shadow: 0 0 8px #00D3FF;"></span>
+                                        <h3 class="store-category-header">Google Play Codes</h3>
                                     </div>
-                                    <span class="text-[11px] text-[#8a8a93] cursor-pointer hover:text-white">View all &gt;</span>
+                                    <span class="text-xs font-bold cursor-pointer transition-colors" style="color: #caf300 !important;">View all &gt;</span>
                                 </div>
-                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
                                     <!-- Google Play ₹10 -->
-                                    <div onclick="selectStoreReward('Google Play Code', 1000, 10, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
-                                        <img src="icons/google_play.svg" alt="Google Play" class="w-10 h-10 object-contain" onerror="this.outerHTML='<div class=\'w-10 h-10 rounded-lg flex items-center justify-center\' style=\'background: linear-gradient(135deg, #00C0FF, #4CAF50, #FFC107, #FF3D00);\'><span style=\'color:#fff;font-weight:900;font-size:12px;\'>▶</span></div>'" />
+                                    <div onclick="selectStoreReward('Google Play Code', 1000, 10, 'email')" class="store-card p-4 flex flex-col items-center justify-between gap-3.5 cursor-pointer select-none">
+                                        <img src="icons/google_play.svg" alt="Google Play" class="w-13 h-13 object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.4)]" />
                                         <div class="text-center">
-                                            <span class="block font-black text-white text-lg">₹10</span>
-                                            <span class="text-[10px] text-[#8a8a93] block">Play Code</span>
+                                            <span class="store-card-value block">₹10</span>
+                                            <span class="store-card-sub block mt-0.5">Play Code</span>
                                         </div>
-                                        <button class="store-price-badge px-3 py-1 w-full text-center">1,000 SFX</button>
+                                        <button class="store-price-badge px-3 py-1.5 w-full text-center"><span>⚡</span> 1,000 SFX</button>
                                     </div>
                                     <!-- Google Play ₹50 -->
-                                    <div onclick="selectStoreReward('Google Play Code', 5000, 50, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
-                                        <img src="icons/google_play.svg" alt="Google Play" class="w-10 h-10 object-contain" onerror="this.outerHTML='<div class=\'w-10 h-10 rounded-lg flex items-center justify-center\' style=\'background: linear-gradient(135deg, #00C0FF, #4CAF50, #FFC107, #FF3D00);\'><span style=\'color:#fff;font-weight:900;font-size:12px;\'>▶</span></div>'" />
+                                    <div onclick="selectStoreReward('Google Play Code', 5000, 50, 'email')" class="store-card p-4 flex flex-col items-center justify-between gap-3.5 cursor-pointer select-none">
+                                        <img src="icons/google_play.svg" alt="Google Play" class="w-13 h-13 object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.4)]" />
                                         <div class="text-center">
-                                            <span class="block font-black text-white text-lg">₹50</span>
-                                            <span class="text-[10px] text-[#8a8a93] block">Play Code</span>
+                                            <span class="store-card-value block">₹50</span>
+                                            <span class="store-card-sub block mt-0.5">Play Code</span>
                                         </div>
-                                        <button class="store-price-badge px-3 py-1 w-full text-center">5,000 SFX</button>
+                                        <button class="store-price-badge px-3 py-1.5 w-full text-center"><span>⚡</span> 5,000 SFX</button>
                                     </div>
                                     <!-- Google Play ₹100 -->
-                                    <div onclick="selectStoreReward('Google Play Code', 10000, 100, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
-                                        <img src="icons/google_play.svg" alt="Google Play" class="w-10 h-10 object-contain" onerror="this.outerHTML='<div class=\'w-10 h-10 rounded-lg flex items-center justify-center\' style=\'background: linear-gradient(135deg, #00C0FF, #4CAF50, #FFC107, #FF3D00);\'><span style=\'color:#fff;font-weight:900;font-size:12px;\'>▶</span></div>'" />
+                                    <div onclick="selectStoreReward('Google Play Code', 10000, 100, 'email')" class="store-card p-4 flex flex-col items-center justify-between gap-3.5 cursor-pointer select-none">
+                                        <img src="icons/google_play.svg" alt="Google Play" class="w-13 h-13 object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.4)]" />
                                         <div class="text-center">
-                                            <span class="block font-black text-white text-lg">₹100</span>
-                                            <span class="text-[10px] text-[#8a8a93] block">Play Code</span>
+                                            <span class="store-card-value block">₹100</span>
+                                            <span class="store-card-sub block mt-0.5">Play Code</span>
                                         </div>
-                                        <button class="store-price-badge px-3 py-1 w-full text-center">10,000 SFX</button>
+                                        <button class="store-price-badge px-3 py-1.5 w-full text-center"><span>⚡</span> 10,000 SFX</button>
                                     </div>
                                     <!-- Google Play ₹250 -->
-                                    <div onclick="selectStoreReward('Google Play Code', 25000, 250, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
-                                        <img src="icons/google_play.svg" alt="Google Play" class="w-10 h-10 object-contain" onerror="this.outerHTML='<div class=\'w-10 h-10 rounded-lg flex items-center justify-center\' style=\'background: linear-gradient(135deg, #00C0FF, #4CAF50, #FFC107, #FF3D00);\'><span style=\'color:#fff;font-weight:900;font-size:12px;\'>▶</span></div>'" />
+                                    <div onclick="selectStoreReward('Google Play Code', 25000, 250, 'email')" class="store-card p-4 flex flex-col items-center justify-between gap-3.5 cursor-pointer select-none">
+                                        <img src="icons/google_play.svg" alt="Google Play" class="w-13 h-13 object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.4)]" />
                                         <div class="text-center">
-                                            <span class="block font-black text-white text-lg">₹250</span>
-                                            <span class="text-[10px] text-[#8a8a93] block">Play Code</span>
+                                            <span class="store-card-value block">₹250</span>
+                                            <span class="store-card-sub block mt-0.5">Play Code</span>
                                         </div>
-                                        <button class="store-price-badge px-3 py-1 w-full text-center">25,000 SFX</button>
+                                        <button class="store-price-badge px-3 py-1.5 w-full text-center"><span>⚡</span> 25,000 SFX</button>
                                     </div>
                                 </div>
                             </div>
@@ -852,88 +926,88 @@
                             <div class="space-y-3">
                                 <div class="flex justify-between items-center">
                                     <div class="flex items-center gap-2">
-                                        <span class="material-symbols-outlined text-[#8a8a93] text-sm">shopping_bag</span>
-                                        <h3 class="text-xs font-bold text-white uppercase tracking-wider">E-commerce & Shopping</h3>
+                                        <span class="w-2.5 h-2.5 rounded-full" style="background: #FF9900; box-shadow: 0 0 8px #FF9900;"></span>
+                                        <h3 class="store-category-header">E-commerce & Shopping</h3>
                                     </div>
-                                    <span class="text-[11px] text-[#8a8a93] cursor-pointer hover:text-white">View all &gt;</span>
+                                    <span class="text-xs font-bold cursor-pointer transition-colors" style="color: #caf300 !important;">View all &gt;</span>
                                 </div>
                                 <!-- Amazon row -->
-                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-3">
                                     <!-- Amazon ₹10 -->
-                                    <div onclick="selectStoreReward('Amazon Pay Card', 1000, 10, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
-                                        <img src="icons/amazon.svg" alt="Amazon" class="w-10 h-10 object-contain rounded-lg p-1" style="background:#232F3E;" onerror="this.outerHTML='<div class=\'w-10 h-10 rounded-lg flex items-center justify-center\' style=\'background:#232F3E;\'><span style=\'color:#FF9900;font-weight:900;font-size:9px;font-family:sans-serif;\'>amazon</span></div>'" />
+                                    <div onclick="selectStoreReward('Amazon Pay Card', 1000, 10, 'email')" class="store-card p-4 flex flex-col items-center justify-between gap-3.5 cursor-pointer select-none">
+                                        <img src="icons/amazon.svg" alt="Amazon" class="w-13 h-13 object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.4)]" />
                                         <div class="text-center">
-                                            <span class="block font-black text-white text-lg">₹10</span>
-                                            <span class="text-[10px] text-[#8a8a93] block">Amazon</span>
+                                            <span class="store-card-value block">₹10</span>
+                                            <span class="store-card-sub block mt-0.5">Amazon Pay</span>
                                         </div>
-                                        <button class="store-price-badge px-3 py-1 w-full text-center">1,000 SFX</button>
+                                        <button class="store-price-badge px-3 py-1.5 w-full text-center"><span>⚡</span> 1,000 SFX</button>
                                     </div>
                                     <!-- Amazon ₹50 -->
-                                    <div onclick="selectStoreReward('Amazon Pay Card', 5000, 50, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
-                                        <img src="icons/amazon.svg" alt="Amazon" class="w-10 h-10 object-contain rounded-lg p-1" style="background:#232F3E;" onerror="this.outerHTML='<div class=\'w-10 h-10 rounded-lg flex items-center justify-center\' style=\'background:#232F3E;\'><span style=\'color:#FF9900;font-weight:900;font-size:9px;font-family:sans-serif;\'>amazon</span></div>'" />
+                                    <div onclick="selectStoreReward('Amazon Pay Card', 5000, 50, 'email')" class="store-card p-4 flex flex-col items-center justify-between gap-3.5 cursor-pointer select-none">
+                                        <img src="icons/amazon.svg" alt="Amazon" class="w-13 h-13 object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.4)]" />
                                         <div class="text-center">
-                                            <span class="block font-black text-white text-lg">₹50</span>
-                                            <span class="text-[10px] text-[#8a8a93] block">Amazon</span>
+                                            <span class="store-card-value block">₹50</span>
+                                            <span class="store-card-sub block mt-0.5">Amazon Pay</span>
                                         </div>
-                                        <button class="store-price-badge px-3 py-1 w-full text-center">5,000 SFX</button>
+                                        <button class="store-price-badge px-3 py-1.5 w-full text-center"><span>⚡</span> 5,000 SFX</button>
                                     </div>
                                     <!-- Amazon ₹100 -->
-                                    <div onclick="selectStoreReward('Amazon Pay Card', 10000, 100, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
-                                        <img src="icons/amazon.svg" alt="Amazon" class="w-10 h-10 object-contain rounded-lg p-1" style="background:#232F3E;" onerror="this.outerHTML='<div class=\'w-10 h-10 rounded-lg flex items-center justify-center\' style=\'background:#232F3E;\'><span style=\'color:#FF9900;font-weight:900;font-size:9px;font-family:sans-serif;\'>amazon</span></div>'" />
+                                    <div onclick="selectStoreReward('Amazon Pay Card', 10000, 100, 'email')" class="store-card p-4 flex flex-col items-center justify-between gap-3.5 cursor-pointer select-none">
+                                        <img src="icons/amazon.svg" alt="Amazon" class="w-13 h-13 object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.4)]" />
                                         <div class="text-center">
-                                            <span class="block font-black text-white text-lg">₹100</span>
-                                            <span class="text-[10px] text-[#8a8a93] block">Amazon</span>
+                                            <span class="store-card-value block">₹100</span>
+                                            <span class="store-card-sub block mt-0.5">Amazon Pay</span>
                                         </div>
-                                        <button class="store-price-badge px-3 py-1 w-full text-center">10,000 SFX</button>
+                                        <button class="store-price-badge px-3 py-1.5 w-full text-center"><span>⚡</span> 10,000 SFX</button>
                                     </div>
                                     <!-- Amazon ₹250 -->
-                                    <div onclick="selectStoreReward('Amazon Pay Card', 25000, 250, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
-                                        <img src="icons/amazon.svg" alt="Amazon" class="w-10 h-10 object-contain rounded-lg p-1" style="background:#232F3E;" onerror="this.outerHTML='<div class=\'w-10 h-10 rounded-lg flex items-center justify-center\' style=\'background:#232F3E;\'><span style=\'color:#FF9900;font-weight:900;font-size:9px;font-family:sans-serif;\'>amazon</span></div>'" />
+                                    <div onclick="selectStoreReward('Amazon Pay Card', 25000, 250, 'email')" class="store-card p-4 flex flex-col items-center justify-between gap-3.5 cursor-pointer select-none">
+                                        <img src="icons/amazon.svg" alt="Amazon" class="w-13 h-13 object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.4)]" />
                                         <div class="text-center">
-                                            <span class="block font-black text-white text-lg">₹250</span>
-                                            <span class="text-[10px] text-[#8a8a93] block">Amazon</span>
+                                            <span class="store-card-value block">₹250</span>
+                                            <span class="store-card-sub block mt-0.5">Amazon Pay</span>
                                         </div>
-                                        <button class="store-price-badge px-3 py-1 w-full text-center">25,000 SFX</button>
+                                        <button class="store-price-badge px-3 py-1.5 w-full text-center"><span>⚡</span> 25,000 SFX</button>
                                     </div>
                                 </div>
 
                                 <!-- Flipkart row -->
-                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
                                     <!-- Flipkart ₹10 -->
-                                    <div onclick="selectStoreReward('Flipkart Card', 1000, 10, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
-                                        <img src="icons/flipkart.svg" alt="Flipkart" class="w-10 h-10 object-contain rounded-lg p-1" style="background:#2874F0;" onerror="this.outerHTML='<div class=\'w-10 h-10 rounded-lg flex items-center justify-center\' style=\'background:#2874F0;\'><span style=\'color:#FFE11B;font-weight:900;font-size:10px;font-family:sans-serif;\'>Flipkart</span></div>'" />
+                                    <div onclick="selectStoreReward('Flipkart Card', 1000, 10, 'email')" class="store-card p-4 flex flex-col items-center justify-between gap-3.5 cursor-pointer select-none">
+                                        <img src="icons/flipkart.svg" alt="Flipkart" class="w-13 h-13 object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.4)]" />
                                         <div class="text-center">
-                                            <span class="block font-black text-white text-lg">₹10</span>
-                                            <span class="text-[10px] text-[#8a8a93] block">Flipkart</span>
+                                            <span class="store-card-value block">₹10</span>
+                                            <span class="store-card-sub block mt-0.5">Flipkart Voucher</span>
                                         </div>
-                                        <button class="store-price-badge px-3 py-1 w-full text-center">1,000 SFX</button>
+                                        <button class="store-price-badge px-3 py-1.5 w-full text-center"><span>⚡</span> 1,000 SFX</button>
                                     </div>
                                     <!-- Flipkart ₹50 -->
-                                    <div onclick="selectStoreReward('Flipkart Card', 5000, 50, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
-                                        <img src="icons/flipkart.svg" alt="Flipkart" class="w-10 h-10 object-contain rounded-lg p-1" style="background:#2874F0;" onerror="this.outerHTML='<div class=\'w-10 h-10 rounded-lg flex items-center justify-center\' style=\'background:#2874F0;\'><span style=\'color:#FFE11B;font-weight:900;font-size:10px;font-family:sans-serif;\'>Flipkart</span></div>'" />
+                                    <div onclick="selectStoreReward('Flipkart Card', 5000, 50, 'email')" class="store-card p-4 flex flex-col items-center justify-between gap-3.5 cursor-pointer select-none">
+                                        <img src="icons/flipkart.svg" alt="Flipkart" class="w-13 h-13 object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.4)]" />
                                         <div class="text-center">
-                                            <span class="block font-black text-white text-lg">₹50</span>
-                                            <span class="text-[10px] text-[#8a8a93] block">Flipkart</span>
+                                            <span class="store-card-value block">₹50</span>
+                                            <span class="store-card-sub block mt-0.5">Flipkart Voucher</span>
                                         </div>
-                                        <button class="store-price-badge px-3 py-1 w-full text-center">5,000 SFX</button>
+                                        <button class="store-price-badge px-3 py-1.5 w-full text-center"><span>⚡</span> 5,000 SFX</button>
                                     </div>
                                     <!-- Flipkart ₹100 -->
-                                    <div onclick="selectStoreReward('Flipkart Card', 10000, 100, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
-                                        <img src="icons/flipkart.svg" alt="Flipkart" class="w-10 h-10 object-contain rounded-lg p-1" style="background:#2874F0;" onerror="this.outerHTML='<div class=\'w-10 h-10 rounded-lg flex items-center justify-center\' style=\'background:#2874F0;\'><span style=\'color:#FFE11B;font-weight:900;font-size:10px;font-family:sans-serif;\'>Flipkart</span></div>'" />
+                                    <div onclick="selectStoreReward('Flipkart Card', 10000, 100, 'email')" class="store-card p-4 flex flex-col items-center justify-between gap-3.5 cursor-pointer select-none">
+                                        <img src="icons/flipkart.svg" alt="Flipkart" class="w-13 h-13 object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.4)]" />
                                         <div class="text-center">
-                                            <span class="block font-black text-white text-lg">₹100</span>
-                                            <span class="text-[10px] text-[#8a8a93] block">Flipkart</span>
+                                            <span class="store-card-value block">₹100</span>
+                                            <span class="store-card-sub block mt-0.5">Flipkart Voucher</span>
                                         </div>
-                                        <button class="store-price-badge px-3 py-1 w-full text-center">10,000 SFX</button>
+                                        <button class="store-price-badge px-3 py-1.5 w-full text-center"><span>⚡</span> 10,000 SFX</button>
                                     </div>
                                     <!-- Flipkart ₹250 -->
-                                    <div onclick="selectStoreReward('Flipkart Card', 25000, 250, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
-                                        <img src="icons/flipkart.svg" alt="Flipkart" class="w-10 h-10 object-contain rounded-lg p-1" style="background:#2874F0;" onerror="this.outerHTML='<div class=\'w-10 h-10 rounded-lg flex items-center justify-center\' style=\'background:#2874F0;\'><span style=\'color:#FFE11B;font-weight:900;font-size:10px;font-family:sans-serif;\'>Flipkart</span></div>'" />
+                                    <div onclick="selectStoreReward('Flipkart Card', 25000, 250, 'email')" class="store-card p-4 flex flex-col items-center justify-between gap-3.5 cursor-pointer select-none">
+                                        <img src="icons/flipkart.svg" alt="Flipkart" class="w-13 h-13 object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.4)]" />
                                         <div class="text-center">
-                                            <span class="block font-black text-white text-lg">₹250</span>
-                                            <span class="text-[10px] text-[#8a8a93] block">Flipkart</span>
+                                            <span class="store-card-value block">₹250</span>
+                                            <span class="store-card-sub block mt-0.5">Flipkart Voucher</span>
                                         </div>
-                                        <button class="store-price-badge px-3 py-1 w-full text-center">25,000 SFX</button>
+                                        <button class="store-price-badge px-3 py-1.5 w-full text-center"><span>⚡</span> 25,000 SFX</button>
                                     </div>
                                 </div>
                             </div>
@@ -942,47 +1016,47 @@
                             <div class="space-y-3">
                                 <div class="flex justify-between items-center">
                                     <div class="flex items-center gap-2">
-                                        <span class="material-symbols-outlined text-[#8a8a93] text-sm">styler</span>
-                                        <h3 class="text-xs font-bold text-white uppercase tracking-wider">Fashion & Apparel</h3>
+                                        <span class="w-2.5 h-2.5 rounded-full" style="background: #FF3E6C; box-shadow: 0 0 8px #FF3E6C;"></span>
+                                        <h3 class="store-category-header">Fashion & Apparel</h3>
                                     </div>
-                                    <span class="text-[11px] text-[#8a8a93] cursor-pointer hover:text-white">View all &gt;</span>
+                                    <span class="text-xs font-bold cursor-pointer transition-colors" style="color: #caf300 !important;">View all &gt;</span>
                                 </div>
-                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
                                     <!-- Myntra ₹100 -->
-                                    <div onclick="selectStoreReward('Myntra Gift Card', 10000, 100, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
-                                        <img src="icons/myntra.svg" alt="Myntra" class="w-10 h-10 object-contain rounded-lg p-1" style="background:#FFF0F0;" onerror="this.outerHTML='<div class=\'w-10 h-10 rounded-lg flex items-center justify-center\' style=\'background:linear-gradient(135deg,#FF3F6C,#FF7F40);\'><span style=\'color:#fff;font-weight:900;font-size:10px;font-family:sans-serif;\'>M</span></div>'" />
+                                    <div onclick="selectStoreReward('Myntra Gift Card', 10000, 100, 'email')" class="store-card p-4 flex flex-col items-center justify-between gap-3.5 cursor-pointer select-none">
+                                        <img src="icons/myntra.svg" alt="Myntra" class="w-13 h-13 object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.4)]" />
                                         <div class="text-center">
-                                            <span class="block font-black text-white text-lg">₹100</span>
-                                            <span class="text-[10px] text-[#8a8a93] block">Myntra</span>
+                                            <span class="store-card-value block">₹100</span>
+                                            <span class="store-card-sub block mt-0.5">Myntra Card</span>
                                         </div>
-                                        <button class="store-price-badge px-3 py-1 w-full text-center">10,000 SFX</button>
+                                        <button class="store-price-badge px-3 py-1.5 w-full text-center"><span>⚡</span> 10,000 SFX</button>
                                     </div>
                                     <!-- Myntra ₹250 -->
-                                    <div onclick="selectStoreReward('Myntra Gift Card', 25000, 250, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
-                                        <img src="icons/myntra.svg" alt="Myntra" class="w-10 h-10 object-contain rounded-lg p-1" style="background:#FFF0F0;" onerror="this.outerHTML='<div class=\'w-10 h-10 rounded-lg flex items-center justify-center\' style=\'background:linear-gradient(135deg,#FF3F6C,#FF7F40);\'><span style=\'color:#fff;font-weight:900;font-size:10px;font-family:sans-serif;\'>M</span></div>'" />
+                                    <div onclick="selectStoreReward('Myntra Gift Card', 25000, 250, 'email')" class="store-card p-4 flex flex-col items-center justify-between gap-3.5 cursor-pointer select-none">
+                                        <img src="icons/myntra.svg" alt="Myntra" class="w-13 h-13 object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.4)]" />
                                         <div class="text-center">
-                                            <span class="block font-black text-white text-lg">₹250</span>
-                                            <span class="text-[10px] text-[#8a8a93] block">Myntra</span>
+                                            <span class="store-card-value block">₹250</span>
+                                            <span class="store-card-sub block mt-0.5">Myntra Card</span>
                                         </div>
-                                        <button class="store-price-badge px-3 py-1 w-full text-center">25,000 SFX</button>
+                                        <button class="store-price-badge px-3 py-1.5 w-full text-center"><span>⚡</span> 25,000 SFX</button>
                                     </div>
                                     <!-- Ajio ₹100 -->
-                                    <div onclick="selectStoreReward('Ajio Gift Card', 10000, 100, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
-                                        <div class="w-10 h-10 rounded-lg bg-black border border-white/10 flex items-center justify-center text-[10px] font-black text-white tracking-widest font-mono">AJIO</div>
+                                    <div onclick="selectStoreReward('Ajio Gift Card', 10000, 100, 'email')" class="store-card p-4 flex flex-col items-center justify-between gap-3.5 cursor-pointer select-none">
+                                        <img src="icons/ajio.svg" alt="AJIO" class="w-13 h-13 object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.4)]" />
                                         <div class="text-center">
-                                            <span class="block font-black text-white text-lg">₹100</span>
-                                            <span class="text-[10px] text-[#8a8a93] block">Ajio Card</span>
+                                            <span class="store-card-value block">₹100</span>
+                                            <span class="store-card-sub block mt-0.5">Ajio Card</span>
                                         </div>
-                                        <button class="store-price-badge px-3 py-1 w-full text-center">10,000 SFX</button>
+                                        <button class="store-price-badge px-3 py-1.5 w-full text-center"><span>⚡</span> 10,000 SFX</button>
                                     </div>
                                     <!-- Ajio ₹250 -->
-                                    <div onclick="selectStoreReward('Ajio Gift Card', 25000, 250, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
-                                        <div class="w-10 h-10 rounded-lg bg-black border border-white/10 flex items-center justify-center text-[10px] font-black text-white tracking-widest font-mono">AJIO</div>
+                                    <div onclick="selectStoreReward('Ajio Gift Card', 25000, 250, 'email')" class="store-card p-4 flex flex-col items-center justify-between gap-3.5 cursor-pointer select-none">
+                                        <img src="icons/ajio.svg" alt="AJIO" class="w-13 h-13 object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.4)]" />
                                         <div class="text-center">
-                                            <span class="block font-black text-white text-lg">₹250</span>
-                                            <span class="text-[10px] text-[#8a8a93] block">Ajio Card</span>
+                                            <span class="store-card-value block">₹250</span>
+                                            <span class="store-card-sub block mt-0.5">Ajio Card</span>
                                         </div>
-                                        <button class="store-price-badge px-3 py-1 w-full text-center">25,000 SFX</button>
+                                        <button class="store-price-badge px-3 py-1.5 w-full text-center"><span>⚡</span> 25,000 SFX</button>
                                     </div>
                                 </div>
                             </div>
@@ -991,106 +1065,77 @@
                             <div class="space-y-3">
                                 <div class="flex justify-between items-center">
                                     <div class="flex items-center gap-2">
-                                        <span class="material-symbols-outlined text-[#8a8a93] text-sm">local_pizza</span>
-                                        <h3 class="text-xs font-bold text-white uppercase tracking-wider">Food, Entertainment & Movies</h3>
+                                        <span class="w-2.5 h-2.5 rounded-full" style="background: #E50914; box-shadow: 0 0 8px #E50914;"></span>
+                                        <h3 class="store-category-header">Food & Entertainment</h3>
                                     </div>
-                                    <span class="text-[11px] text-[#8a8a93] cursor-pointer hover:text-white">View all &gt;</span>
+                                    <span class="text-xs font-bold cursor-pointer transition-colors" style="color: #caf300 !important;">View all &gt;</span>
                                 </div>
-                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
                                     <!-- Inox ₹100 -->
-                                    <div onclick="selectStoreReward('Inox Ticket Voucher', 10000, 100, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
-                                        <div class="w-10 h-10 rounded-lg bg-[#D32F2F] flex items-center justify-center text-[9px] font-black text-white tracking-wide font-sans">INOX</div>
+                                    <div onclick="selectStoreReward('Inox Ticket Voucher', 10000, 100, 'email')" class="store-card p-4 flex flex-col items-center justify-between gap-3.5 cursor-pointer select-none">
+                                        <img src="icons/inox.svg" alt="INOX" class="w-13 h-13 object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.4)]" />
                                         <div class="text-center">
-                                            <span class="block font-black text-white text-lg">₹100</span>
-                                            <span class="text-[10px] text-[#8a8a93] block">Inox Ticket</span>
+                                            <span class="store-card-value block">₹100</span>
+                                            <span class="store-card-sub block mt-0.5">Inox Ticket</span>
                                         </div>
-                                        <button class="store-price-badge px-3 py-1 w-full text-center">10,000 SFX</button>
+                                        <button class="store-price-badge px-3 py-1.5 w-full text-center"><span>⚡</span> 10,000 SFX</button>
                                     </div>
                                     <!-- Inox ₹250 -->
-                                    <div onclick="selectStoreReward('Inox Ticket Voucher', 25000, 250, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
-                                        <div class="w-10 h-10 rounded-lg bg-[#D32F2F] flex items-center justify-center text-[9px] font-black text-white tracking-wide font-sans">INOX</div>
+                                    <div onclick="selectStoreReward('Inox Ticket Voucher', 25000, 250, 'email')" class="store-card p-4 flex flex-col items-center justify-between gap-3.5 cursor-pointer select-none">
+                                        <img src="icons/inox.svg" alt="INOX" class="w-13 h-13 object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.4)]" />
                                         <div class="text-center">
-                                            <span class="block font-black text-white text-lg">₹250</span>
-                                            <span class="text-[10px] text-[#8a8a93] block">Inox Ticket</span>
+                                            <span class="store-card-value block">₹250</span>
+                                            <span class="store-card-sub block mt-0.5">Inox Ticket</span>
                                         </div>
-                                        <button class="store-price-badge px-3 py-1 w-full text-center">25,000 SFX</button>
+                                        <button class="store-price-badge px-3 py-1.5 w-full text-center"><span>⚡</span> 25,000 SFX</button>
                                     </div>
                                     <!-- Dominos ₹100 -->
-                                    <div onclick="selectStoreReward('Dominos Pizza Voucher', 10000, 100, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
-                                        <svg class="w-10 h-10" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                          <g transform="rotate(45 16 16)">
-                                            <rect x="4" y="8" width="12" height="16" rx="1" fill="#006494"/>
-                                            <rect x="16" y="8" width="12" height="16" rx="1" fill="#E63946"/>
-                                            <line x1="16" y1="8" x2="16" y2="24" stroke="#FFF" stroke-width="1.5"/>
-                                            <circle cx="10" cy="16" r="1.8" fill="#FFF"/>
-                                            <circle cx="22" cy="12" r="1.8" fill="#FFF"/>
-                                            <circle cx="22" cy="20" r="1.8" fill="#FFF"/>
-                                          </g>
-                                        </svg>
+                                    <div onclick="selectStoreReward('Dominos Pizza Voucher', 10000, 100, 'email')" class="store-card p-4 flex flex-col items-center justify-between gap-3.5 cursor-pointer select-none">
+                                        <img src="icons/dominos.svg" alt="Dominos" class="w-13 h-13 object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.4)]" />
                                         <div class="text-center">
-                                            <span class="block font-black text-white text-lg">₹100</span>
-                                            <span class="text-[10px] text-[#8a8a93] block">Dominos</span>
+                                            <span class="store-card-value block">₹100</span>
+                                            <span class="store-card-sub block mt-0.5">Domino's Pizza</span>
                                         </div>
-                                        <button class="store-price-badge px-3 py-1 w-full text-center">10,000 SFX</button>
+                                        <button class="store-price-badge px-3 py-1.5 w-full text-center"><span>⚡</span> 10,000 SFX</button>
                                     </div>
                                     <!-- Dominos ₹250 -->
-                                    <div onclick="selectStoreReward('Dominos Pizza Voucher', 25000, 250, 'email')" class="store-card p-4 flex flex-col items-center justify-center gap-3 cursor-pointer">
-                                        <svg class="w-10 h-10" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                          <g transform="rotate(45 16 16)">
-                                            <rect x="4" y="8" width="12" height="16" rx="1" fill="#006494"/>
-                                            <rect x="16" y="8" width="12" height="16" rx="1" fill="#E63946"/>
-                                            <line x1="16" y1="8" x2="16" y2="24" stroke="#FFF" stroke-width="1.5"/>
-                                            <circle cx="10" cy="16" r="1.8" fill="#FFF"/>
-                                            <circle cx="22" cy="12" r="1.8" fill="#FFF"/>
-                                            <circle cx="22" cy="20" r="1.8" fill="#FFF"/>
-                                          </g>
-                                        </svg>
+                                    <div onclick="selectStoreReward('Dominos Pizza Voucher', 25000, 250, 'email')" class="store-card p-4 flex flex-col items-center justify-between gap-3.5 cursor-pointer select-none">
+                                        <img src="icons/dominos.svg" alt="Dominos" class="w-13 h-13 object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.4)]" />
                                         <div class="text-center">
-                                            <span class="block font-black text-white text-lg">₹250</span>
-                                            <span class="text-[10px] text-[#8a8a93] block">Dominos</span>
+                                            <span class="store-card-value block">₹250</span>
+                                            <span class="store-card-sub block mt-0.5">Domino's Pizza</span>
                                         </div>
-                                        <button class="store-price-badge px-3 py-1 w-full text-center">25,000 SFX</button>
+                                        <button class="store-price-badge px-3 py-1.5 w-full text-center"><span>⚡</span> 25,000 SFX</button>
                                     </div>
                                 </div>
 
                                 <!-- Featured Amazon Prime Card -->
-                                <div onclick="selectStoreReward('1-Month Amazon Prime', 17900, 179, 'email')" class="store-glass-card p-4.5 rounded-2xl flex items-center justify-between border border-white/5 hover:border-blue-500/30 transition-all cursor-pointer select-none">
-                                    <div class="flex items-center gap-4.5">
-                                        <div class="w-12 h-12 rounded-xl bg-blue-600/10 flex items-center justify-center shrink-0">
-                                            <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                              <rect width="32" height="32" rx="6" fill="#00A8E1"/>
-                                              <text x="50%" y="45%" dominant-baseline="middle" text-anchor="middle" font-family="'Outfit', sans-serif" font-weight="900" font-size="8" fill="#FFF">PRIME</text>
-                                              <path d="M8 21c3.5 1.5 10.5 1.5 14 0" stroke="#FF9900" stroke-width="1.8" stroke-linecap="round"/>
-                                              <path d="M20 19.5l2.2 1.5-2.2 1.5" stroke="#FF9900" stroke-width="1.8" stroke-linejoin="round"/>
-                                            </svg>
-                                        </div>
+                                <div onclick="selectStoreReward('1-Month Amazon Prime', 17900, 179, 'email')" class="store-glass-card p-4.5 sm:p-5 rounded-2xl flex items-center justify-between transition-all cursor-pointer select-none" style="border: 1px solid rgba(0, 168, 225, 0.35) !important; background: linear-gradient(135deg, rgba(0, 168, 225, 0.12) 0%, rgba(13, 22, 35, 0.95) 100%) !important;">
+                                    <div class="flex items-center gap-4">
+                                        <img src="icons/prime.svg" alt="Prime" class="w-14 h-14 object-contain rounded-2xl shrink-0 drop-shadow-[0_6px_14px_rgba(0,168,225,0.3)]" />
                                         <div class="text-left">
-                                            <h4 class="font-bold text-sm text-white leading-tight">1-Month Amazon Prime Membership</h4>
-                                            <p class="text-xs text-[#8a8a93] mt-0.5">17,900 SFX</p>
+                                            <h4 class="font-black text-sm sm:text-base leading-tight" style="color: #ffffff !important; font-family: 'Montserrat', sans-serif;">1-Month Amazon Prime Membership</h4>
+                                            <p class="text-xs font-bold mt-1" style="color: #caf300 !important;">⚡ 17,900 SFX</p>
                                         </div>
                                     </div>
-                                    <span class="text-xs font-bold text-[#00a8e1] bg-[#00a8e1]/10 border border-[#00a8e1]/20 px-3.5 py-1.5 rounded-xl uppercase tracking-wider">Value ₹179</span>
+                                    <span class="text-xs font-black px-3.5 py-1.5 rounded-xl uppercase tracking-wider shrink-0" style="color: #00D3FF !important; background: rgba(0, 211, 255, 0.12); border: 1px solid rgba(0, 211, 255, 0.35);">Value ₹179</span>
                                 </div>
                             </div>
 
-                            <!-- How it works -->
-                            <div class="store-glass-card p-5 rounded-2xl border border-white/5 space-y-4">
-                                <div class="flex items-center gap-2 text-xs font-bold text-[#8a8a93] uppercase tracking-wider">
-                                    <span class="material-symbols-outlined text-sm">info</span>
-                                    <span>How it works</span>
+                            <!-- How it works (Fixed & Clean) -->
+                            <div class="store-glass-card p-5 rounded-2xl space-y-4">
+                                <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider" style="color: #94a3b8 !important;">
+                                    <span class="material-symbols-outlined text-sm font-bold" style="color: #caf300 !important;">help_outline</span>
+                                    <span style="color: #ffffff !important;">How It Works</span>
                                 </div>
-                                <div class="space-y-3 text-sm text-left">
+                                <div class="space-y-3.5 text-left">
                                     <div class="flex items-start gap-3">
-                                        <div class="w-6 h-6 rounded-full bg-[#8af30b]/10 border border-[#8af30b]/20 flex items-center justify-center shrink-0 mt-0.5">
-                                            <span class="material-symbols-outlined text-[#8af30b] text-[13px]">giftcard</span>
-                                        </div>
-                                        <p class="text-[#8a8a93]">Choose a reward and redeem using your SFX points.</p>
+                                        <div class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-xs font-black" style="background: rgba(202, 243, 0, 0.15); border: 1px solid rgba(202, 243, 0, 0.4); color: #caf300 !important;">1</div>
+                                        <p class="text-xs sm:text-sm" style="color: #cbd5e1 !important;">Choose your favorite reward and redeem using your earned SFX points.</p>
                                     </div>
                                     <div class="flex items-start gap-3">
-                                        <div class="w-6 h-6 rounded-full bg-[#8af30b]/10 border border-[#8af30b]/20 flex items-center justify-center shrink-0 mt-0.5">
-                                            <span class="material-symbols-outlined text-[#8af30b] text-[13px]">send</span>
-                                        </div>
-                                        <p class="text-[#8a8a93]">The reward code or deal will be sent to you instantly.</p>
+                                        <div class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-xs font-black" style="background: rgba(202, 243, 0, 0.15); border: 1px solid rgba(202, 243, 0, 0.4); color: #caf300 !important;">2</div>
+                                        <p class="text-xs sm:text-sm" style="color: #cbd5e1 !important;">Your voucher code or gift card details are delivered to your email instantly.</p>
                                     </div>
                                 </div>
                             </div>
@@ -1101,126 +1146,117 @@
                             <!-- Exclusive Brand Deals -->
                             <div class="space-y-3">
                                 <div class="flex items-center gap-2">
-                                    <span class="material-symbols-outlined text-[#8a8a93] text-sm">sell</span>
-                                    <h3 class="text-xs font-bold text-white uppercase tracking-wider">Exclusive Brand Deals</h3>
+                                    <span class="w-2.5 h-2.5 rounded-full" style="background: #caf300; box-shadow: 0 0 8px #caf300;"></span>
+                                    <h3 class="store-category-header">Exclusive Brand Deals</h3>
                                 </div>
                                 <div class="space-y-3">
                                     <!-- boAt deal -->
-                                    <div onclick="selectStoreReward('boAt 15% OFF Coupon', 100, 15, 'coupon')" class="store-glass-card p-4 rounded-2xl border border-white/5 hover:border-pink-500/20 transition-all flex items-center justify-between cursor-pointer select-none">
+                                    <div onclick="selectStoreReward('boAt 15% OFF Coupon', 100, 15, 'coupon')" class="store-glass-card p-4 rounded-2xl flex items-center justify-between cursor-pointer select-none transition-all active:scale-95" style="border: 1px solid rgba(255, 255, 255, 0.08) !important;">
                                         <div class="flex items-center gap-3">
-                                            <div class="w-10 h-10 rounded-full bg-[#ff3f6c]/10 border border-[#ff3f6c]/20 flex items-center justify-center shrink-0">
-                                                <span class="material-symbols-outlined text-[#ff3f6c] text-xl">headphones</span>
-                                            </div>
+                                            <img src="icons/boat.svg" alt="boAt" class="w-11 h-11 object-contain rounded-xl shrink-0 drop-shadow" />
                                             <div class="text-left">
-                                                <h4 class="font-bold text-xs text-white leading-none">15% Off</h4>
-                                                <p class="text-[10px] text-white font-bold mt-1">boAt Audio</p>
-                                                <p class="text-[9px] text-[#8a8a93] mt-0.5">No minimum order value</p>
+                                                <h4 class="font-black text-xs leading-none" style="color: #ffffff !important;">15% Off</h4>
+                                                <p class="text-[11px] font-bold mt-1" style="color: #e2e8f0 !important;">boAt Audio</p>
+                                                <p class="text-[9px] mt-0.5" style="color: #94a3b8 !important;">No minimum order</p>
                                             </div>
                                         </div>
                                         <div class="flex items-center gap-1.5 shrink-0">
-                                            <span class="font-stat-value text-xs text-[#8af30b] bg-[#8af30b]/10 px-2.5 py-1.5 rounded-xl border border-[#8af30b]/20">100 SFX</span>
-                                            <span class="material-symbols-outlined text-[#8a8a93] text-sm">chevron_right</span>
+                                            <span class="text-xs font-extrabold px-2.5 py-1.5 rounded-xl border" style="color: #caf300 !important; background: rgba(202, 243, 0, 0.12); border-color: rgba(202, 243, 0, 0.35);">⚡ 100 SFX</span>
+                                            <span class="material-symbols-outlined text-sm" style="color: #94a3b8 !important;">chevron_right</span>
                                         </div>
                                     </div>
 
                                     <!-- Myntra deal -->
-                                    <div onclick="selectStoreReward('Myntra ₹100 OFF Coupon', 150, 100, 'coupon')" class="store-glass-card p-4 rounded-2xl border border-white/5 hover:border-orange-500/20 transition-all flex items-center justify-between cursor-pointer select-none">
+                                    <div onclick="selectStoreReward('Myntra ₹100 OFF Coupon', 150, 100, 'coupon')" class="store-glass-card p-4 rounded-2xl flex items-center justify-between cursor-pointer select-none transition-all active:scale-95" style="border: 1px solid rgba(255, 255, 255, 0.08) !important;">
                                         <div class="flex items-center gap-3">
-                                            <div class="w-10 h-10 rounded-full bg-orange-500/10 border border-orange-500/20 flex items-center justify-center shrink-0">
-                                                <img src="icons/myntra.svg" alt="Myntra" class="w-6 h-6 object-contain rounded" />
-                                            </div>
+                                            <img src="icons/myntra.svg" alt="Myntra" class="w-11 h-11 object-contain rounded-xl shrink-0 drop-shadow" />
                                             <div class="text-left">
-                                                <h4 class="font-bold text-xs text-white leading-none">₹100 Off</h4>
-                                                <p class="text-[10px] text-white font-bold mt-1">Myntra Store</p>
-                                                <p class="text-[9px] text-[#8a8a93] mt-0.5">Min purchase ₹699</p>
+                                                <h4 class="font-black text-xs leading-none" style="color: #ffffff !important;">₹100 Off</h4>
+                                                <p class="text-[11px] font-bold mt-1" style="color: #e2e8f0 !important;">Myntra Store</p>
+                                                <p class="text-[9px] mt-0.5" style="color: #94a3b8 !important;">Min purchase ₹699</p>
                                             </div>
                                         </div>
                                         <div class="flex items-center gap-1.5 shrink-0">
-                                            <span class="font-stat-value text-xs text-[#8af30b] bg-[#8af30b]/10 px-2.5 py-1.5 rounded-xl border border-[#8af30b]/20">150 SFX</span>
-                                            <span class="material-symbols-outlined text-[#8a8a93] text-sm">chevron_right</span>
+                                            <span class="text-xs font-extrabold px-2.5 py-1.5 rounded-xl border" style="color: #caf300 !important; background: rgba(202, 243, 0, 0.12); border-color: rgba(202, 243, 0, 0.35);">⚡ 150 SFX</span>
+                                            <span class="material-symbols-outlined text-sm" style="color: #94a3b8 !important;">chevron_right</span>
                                         </div>
                                     </div>
 
                                     <!-- Ajio deal -->
-                                    <div onclick="selectStoreReward('Ajio 10% OFF Coupon', 100, 10, 'coupon')" class="store-glass-card p-4 rounded-2xl border border-white/5 hover:border-white/20 transition-all flex items-center justify-between cursor-pointer select-none">
+                                    <div onclick="selectStoreReward('Ajio 10% OFF Coupon', 100, 10, 'coupon')" class="store-glass-card p-4 rounded-2xl flex items-center justify-between cursor-pointer select-none transition-all active:scale-95" style="border: 1px solid rgba(255, 255, 255, 0.08) !important;">
                                         <div class="flex items-center gap-3">
-                                            <div class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center shrink-0 font-black text-[9px] font-mono text-white">AJIO</div>
+                                            <img src="icons/ajio.svg" alt="AJIO" class="w-11 h-11 object-contain rounded-xl shrink-0 drop-shadow" />
                                             <div class="text-left">
-                                                <h4 class="font-bold text-xs text-white leading-none">10% Off</h4>
-                                                <p class="text-[10px] text-white font-bold mt-1">Ajio Store</p>
-                                                <p class="text-[9px] text-[#8a8a93] mt-0.5">On select styles</p>
+                                                <h4 class="font-black text-xs leading-none" style="color: #ffffff !important;">10% Off</h4>
+                                                <p class="text-[11px] font-bold mt-1" style="color: #e2e8f0 !important;">Ajio Fashion</p>
+                                                <p class="text-[9px] mt-0.5" style="color: #94a3b8 !important;">On select styles</p>
                                             </div>
                                         </div>
                                         <div class="flex items-center gap-1.5 shrink-0">
-                                            <span class="font-stat-value text-xs text-[#8af30b] bg-[#8af30b]/10 px-2.5 py-1.5 rounded-xl border border-[#8af30b]/20">100 SFX</span>
-                                            <span class="material-symbols-outlined text-[#8a8a93] text-sm">chevron_right</span>
+                                            <span class="text-xs font-extrabold px-2.5 py-1.5 rounded-xl border" style="color: #caf300 !important; background: rgba(202, 243, 0, 0.12); border-color: rgba(202, 243, 0, 0.35);">⚡ 100 SFX</span>
+                                            <span class="material-symbols-outlined text-sm" style="color: #94a3b8 !important;">chevron_right</span>
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Promo callout banner -->
-                            <div class="promo-banner p-6 rounded-3xl flex flex-col gap-6 text-left relative overflow-hidden select-none">
+                            <div class="promo-banner p-6 rounded-3xl flex flex-col gap-6 text-left relative overflow-hidden select-none" style="background: linear-gradient(135deg, rgba(16, 23, 33, 0.95) 0%, rgba(9, 13, 20, 0.98) 100%) !important; border: 1px solid rgba(202, 243, 0, 0.25) !important;">
                                 <div>
-                                    <h4 class="font-black text-xl text-white tracking-tight uppercase leading-none">More Rewards.</h4>
-                                    <h4 class="font-black text-xl text-[#8af30b] tracking-tight uppercase mt-1">More Benefits.</h4>
+                                    <h4 class="font-black text-xl tracking-tight uppercase leading-none" style="color: #ffffff !important; font-family: 'Montserrat', sans-serif;">More Rewards.</h4>
+                                    <h4 class="font-black text-xl tracking-tight uppercase mt-1" style="color: #caf300 !important; font-family: 'Montserrat', sans-serif;">More Benefits.</h4>
                                 </div>
                                 
                                 <div class="space-y-4">
                                     <div class="flex items-start gap-3">
-                                        <div class="w-8 h-8 rounded-full bg-[#8af30b]/10 flex items-center justify-center shrink-0 mt-0.5">
-                                            <span class="material-symbols-outlined text-[#8af30b] text-base font-bold">bolt</span>
+                                        <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5" style="background: rgba(202, 243, 0, 0.15); border: 1px solid rgba(202, 243, 0, 0.3);">
+                                            <span class="material-symbols-outlined text-base font-bold" style="color: #caf300 !important;">bolt</span>
                                         </div>
                                         <div class="text-left">
-                                            <h5 class="font-bold text-xs text-white leading-none">Instant Delivery</h5>
-                                            <p class="text-[10px] text-[#8a8a93] mt-1 leading-snug">Rewards delivered instantly to your email.</p>
+                                            <h5 class="font-bold text-xs leading-none" style="color: #ffffff !important;">Instant Delivery</h5>
+                                            <p class="text-[10px] mt-1 leading-snug" style="color: #94a3b8 !important;">Rewards delivered instantly to your email.</p>
                                         </div>
                                     </div>
 
                                     <div class="flex items-start gap-3">
-                                        <div class="w-8 h-8 rounded-full bg-[#8af30b]/10 flex items-center justify-center shrink-0 mt-0.5">
-                                            <span class="material-symbols-outlined text-[#8af30b] text-base font-bold">shield</span>
+                                        <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5" style="background: rgba(202, 243, 0, 0.15); border: 1px solid rgba(202, 243, 0, 0.3);">
+                                            <span class="material-symbols-outlined text-base font-bold" style="color: #caf300 !important;">verified_user</span>
                                         </div>
                                         <div class="text-left">
-                                            <h5 class="font-bold text-xs text-white leading-none">Secure & Trusted</h5>
-                                            <p class="text-[10px] text-[#8a8a93] mt-1 leading-snug">100% safe and secure transactions.</p>
+                                            <h5 class="font-bold text-xs leading-none" style="color: #ffffff !important;">Secure & Trusted</h5>
+                                            <p class="text-[10px] mt-1 leading-snug" style="color: #94a3b8 !important;">100% verified authentic merchant codes.</p>
                                         </div>
                                     </div>
 
                                     <div class="flex items-start gap-3">
-                                        <div class="w-8 h-8 rounded-full bg-[#8af30b]/10 flex items-center justify-center shrink-0 mt-0.5">
-                                            <span class="material-symbols-outlined text-[#8af30b] text-base font-bold">redeem</span>
+                                        <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5" style="background: rgba(202, 243, 0, 0.15); border: 1px solid rgba(202, 243, 0, 0.3);">
+                                            <span class="material-symbols-outlined text-base font-bold" style="color: #caf300 !important;">redeem</span>
                                         </div>
                                         <div class="text-left">
-                                            <h5 class="font-bold text-xs text-white leading-none">Wide Variety</h5>
-                                            <p class="text-[10px] text-[#8a8a93] mt-1 leading-snug">Choose from 100+ rewards and deals.</p>
+                                            <h5 class="font-bold text-xs leading-none" style="color: #ffffff !important;">Wide Variety</h5>
+                                            <p class="text-[10px] mt-1 leading-snug" style="color: #94a3b8 !important;">Choose from top shopping, dining & gaming brands.</p>
                                         </div>
                                     </div>
                                 </div>
 
                                 <!-- Animated Green Chest illustration -->
-                                <div class="relative w-full h-40 flex items-center justify-center overflow-hidden rounded-2xl bg-black/40 border border-[#8af30b]/10">
-                                    <!-- Glowing particles -->
+                                <div class="relative w-full h-36 flex items-center justify-center overflow-hidden rounded-2xl bg-black/40 border border-[#caf300]/15">
                                     <div class="absolute inset-0 bg-radial-glowing opacity-60"></div>
-                                    <div class="floating-item item-pct text-xs font-bold text-[#8af30b] border border-[#8af30b]/30 bg-[#8af30b]/10 px-2 py-0.5 rounded-lg select-none">%</div>
-                                    <div class="floating-item item-gift text-[#8af30b] select-none">
+                                    <div class="floating-item item-pct text-xs font-bold text-[#caf300] border border-[#caf300]/30 bg-[#caf300]/10 px-2 py-0.5 rounded-lg select-none">%</div>
+                                    <div class="floating-item item-gift text-[#caf300] select-none">
                                         <span class="material-symbols-outlined text-lg">redeem</span>
                                     </div>
-                                    <div class="floating-item item-ticket text-[#8af30b] select-none">
+                                    <div class="floating-item item-ticket text-[#caf300] select-none">
                                         <span class="material-symbols-outlined text-lg">local_activity</span>
                                     </div>
                                     
                                     <!-- SVG Chest -->
                                     <svg class="w-24 h-24 relative z-10 animate-hover" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                      <!-- Open chest base -->
-                                      <path d="M15 50h70v30a5 5 0 01-5 5H20a5 5 0 01-5-5V50z" fill="#080c05" stroke="#8af30b" stroke-width="2.5"/>
-                                      <!-- Chest metal trims -->
-                                      <path d="M25 50v35M75 50v35" stroke="#8af30b" stroke-width="2" stroke-linecap="round"/>
-                                      <!-- Chest lid (open, angled back) -->
-                                      <path d="M15 50C15 35 30 25 50 25s35 10 35 25" stroke="#8af30b" stroke-width="2.5" stroke-linecap="round"/>
-                                      <!-- Inside Chest glow radiating out -->
-                                      <circle cx="50" cy="48" r="16" fill="#8af30b" fill-opacity="0.25" class="animate-pulse-glow"/>
-                                      <path d="M45 42l5-5 5 5M50 37v14" stroke="#8af30b" stroke-width="2" stroke-linecap="round"/>
+                                      <path d="M15 50h70v30a5 5 0 01-5 5H20a5 5 0 01-5-5V50z" fill="#0b1019" stroke="#caf300" stroke-width="2.5"/>
+                                      <path d="M25 50v35M75 50v35" stroke="#caf300" stroke-width="2" stroke-linecap="round"/>
+                                      <path d="M15 50C15 35 30 25 50 25s35 10 35 25" stroke="#caf300" stroke-width="2.5" stroke-linecap="round"/>
+                                      <circle cx="50" cy="48" r="16" fill="#caf300" fill-opacity="0.25" class="animate-pulse-glow"/>
+                                      <path d="M45 42l5-5 5 5M50 37v14" stroke="#caf300" stroke-width="2" stroke-linecap="round"/>
                                     </svg>
                                 </div>
                             </div>
@@ -1284,30 +1320,31 @@
             }
 
             const modal = document.createElement('div');
+            modal.id = 'claim-modal';
             modal.className = 'fixed inset-0 z-[200] flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-md px-container-margin transition-all duration-300 opacity-0';
 
             modal.innerHTML = `
-                <div class="bg-surface-container-high border border-white/10 p-6 rounded-t-2xl sm:rounded-2xl w-full max-w-md flex flex-col gap-5 scale-95 translate-y-10 sm:translate-y-0 transition-all duration-300 shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+                <div class="store-modal-container p-6 rounded-t-3xl sm:rounded-3xl w-full max-w-md flex flex-col gap-5 scale-95 translate-y-10 sm:translate-y-0 transition-all duration-300 shadow-[0_25px_60px_rgba(0,0,0,0.8)] border border-white/10" style="color: #ffffff !important;">
                     <div class="flex justify-between items-center">
                         <div class="flex items-center gap-3">
-                            <span class="material-symbols-outlined text-primary-fixed text-3xl">${iconName}</span>
-                            <h2 class="font-headline-md text-xl font-bold uppercase tracking-tight text-on-surface">Claim ${rewardName}</h2>
+                            <span class="material-symbols-outlined text-3xl font-bold" style="color: #caf300 !important;">${iconName}</span>
+                            <h2 class="font-headline-md text-xl font-black uppercase tracking-tight" style="color: #ffffff !important; font-family: 'Montserrat', sans-serif;">Claim ${rewardName}</h2>
                         </div>
-                        <button id="close-claim-modal" class="text-on-surface-variant hover:text-white p-1">
-                            <span class="material-symbols-outlined text-2xl">close</span>
+                        <button id="close-claim-modal" class="w-9 h-9 rounded-full flex items-center justify-center transition-all active:scale-95" style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); color: #ffffff;" aria-label="Close Claim">
+                            <span class="material-symbols-outlined text-xl">close</span>
                         </button>
                     </div>
 
-                    <div class="bg-surface-container p-4 rounded-xl flex items-center justify-between border border-white/5">
-                        <span class="font-label-bold text-on-surface-variant text-[12px] uppercase">Required Balance</span>
-                        <span class="font-stat-value text-primary-fixed text-lg">${sfxCost.toLocaleString()} SFX</span>
+                    <div class="p-4 rounded-xl flex items-center justify-between" style="background: rgba(202, 243, 0, 0.08); border: 1px solid rgba(202, 243, 0, 0.25);">
+                        <span class="font-label-bold text-xs uppercase font-extrabold tracking-wider" style="color: #94a3b8 !important;">Required Balance</span>
+                        <span class="font-stat-value text-lg font-black" style="color: #caf300 !important; font-family: 'Montserrat', sans-serif;">${sfxCost.toLocaleString()} SFX</span>
                     </div>
 
                     <!-- Input Payout Destination -->
                     <div class="flex flex-col gap-2">
-                        <label class="font-label-bold text-[12px] uppercase text-on-surface-variant">${labelText}</label>
+                        <label class="font-label-bold text-xs uppercase font-bold tracking-wider" style="color: #94a3b8 !important;">${labelText}</label>
                         <input type="email" id="payout-destination-input" placeholder="${inputPlaceholder}" 
-                            class="w-full bg-surface-container-low border border-white/10 rounded-xl px-4 py-3 text-on-surface font-body-md focus:border-primary-fixed focus:ring-1 focus:ring-primary-fixed outline-none transition-colors" />
+                            class="w-full rounded-xl px-4 py-3 font-body-md outline-none transition-colors" style="background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.15); color: #ffffff !important;" />
                     </div>
 
                     <!-- Status / Validation Messages -->

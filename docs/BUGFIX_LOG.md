@@ -97,3 +97,37 @@ This log documents notable issues, root causes, and resolutions implemented in t
   - Defined official composite indexes in `firestore.indexes.json` and hardened rules in `firestore.rules`.
 - **Files Modified**: `app/src/main/java/com/stepflux/app/bridge/WebAppInterface.java`, `firestore.indexes.json`, `firestore.rules`, `firebase.json`.
 
+---
+
+### Issue #11: Reward Store Dark-on-Dark Contrast Glitch & Missing Material Glyphs
+- **Symptom**: In the Rewards Store modal (`wallet_rewards/code.html`), card denomination amounts (`₹10`, `₹50`, etc.) were displayed in dark slate/blue text against dark obsidian cards, rendering them unreadable. Additionally, the "How It Works" section had missing Material Symbol ligatures where the word `"giftcard"` appeared as broken, overlapping raw plaintext.
+- **Root Cause**:
+  1. A global light-mode CSS rule (`#light-mode-styles .text-white { color: #0f172a !important; }`) leaked into dynamically injected modal markup, forcefully turning white text into dark navy.
+  2. The Google Material Symbols font failed to render the `giftcard` ligature in WebView/offline contexts, falling back to plaintext.
+  3. Cards used generic placeholder icons instead of brand-accurate vector assets.
+- **Resolution**:
+  1. Scoped the light-mode CSS override using `:not(#store-modal *):not(#claim-modal *)` so modal text remains high-contrast pure white (`#ffffff`).
+  2. Replaced fragile Material Symbol text ligatures with clean numbered badge circles (`1`, `2`) for step indicators.
+  3. Created 9 official branded vector SVG logos in `app/src/main/assets/wallet_rewards/icons/` (Google Play, Amazon Pay, Flipkart, Myntra, AJIO, INOX, Domino's, Prime, boAt) and restyled cards with the Stitch "Kinetic Pulse" design system (obsidian glassmorphism, luminous borders, neon lime SFX badges).
+  4. 100% of underlying JavaScript business logic, coin deduction math, and redemption handlers were strictly preserved.
+- **Files Modified**: `app/src/main/assets/wallet_rewards/code.html`, `app/src/main/assets/wallet_rewards/icons/*.svg`.
+
+---
+
+### Issue #12: Share Walking Stats Popup Text Contrast Glitch & Disjointed Solid White Buttons
+- **Symptom**: In the Activity History screen (`activity_history/code.html`), tapping "Share Activity" opened a popup where:
+  1. The modal title ("SHARE WALKING STATS") and Total Steps metric (`7,200 steps`) rendered in dark navy/slate text against dark obsidian background, making them almost invisible.
+  2. The 4 social share buttons (WhatsApp, Stories, Twitter, More) and "Copy Link" button appeared as stark, blinding solid white squares inside the dark AMOLED theme.
+  3. The weekly activity graph rendered as flat, lifeless 4px horizontal grey dashes.
+- **Root Cause**:
+  1. Global light-mode stylesheet rules (`.text-white`, `.text-on-surface`, `.bg-surface-container-high`) leaked into dynamically generated `#share-modal` elements.
+  2. `#share-mini-bars` lacked minimum height thresholds and day labels, causing bars to collapse when step session data was small.
+- **Resolution**:
+  1. Scoped light-mode CSS overrides in both `theme-preload-script` and `initThemeState()` to exclude `#share-modal` and `#notification-drawer` via `:not(#share-modal *):not(#notification-drawer *)`.
+  2. Applied Stitch "Kinetic Pulse" obsidian glassmorphism (`#090e18`) with pure white typography (`#ffffff !important`) and electric lime glowing accents.
+  3. Replaced stark white button squares with dark glassmorphic tiles (`rgba(255, 255, 255, 0.04)`) with brand-colored glowing halos (WhatsApp emerald, Stories pink gradient, Twitter/X sky blue, More neon lime).
+  4. Redesigned weekly activity bars as dynamic capsule pills with day abbreviations (`M`, `T`, `W`, `T`, `F`, `S`, `S`) and neon lime gradient highlights for active days.
+  5. 100% preserved all underlying JavaScript logic, `downloadShareCard()` Canvas 2D engine, `shareToPackage()` bridge routing, and clipboard copying.
+- **Files Modified**: `app/src/main/assets/activity_history/code.html`.
+
+

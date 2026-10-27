@@ -4,6 +4,48 @@ All notable changes to the **StepFlux** project are documented in this file.
 
 ---
 
+## [1.2.0] — 2026-10-27
+
+### Added & Enhanced
+- **Stitch Live Map Cockpit HUD Overhaul (`live_walking_tracker/code.html`)**:
+  - Redesigned the map tracking screen into a modern, high-contrast Cockpit HUD following Stitch specifications.
+  - Implemented Top Floating Island HUD capsule displaying live GPS pulse, real-time session duration counter, and animated FLUX Coin earnings badge.
+  - Integrated floating search bar with Nominatim autocomplete and horizontal scrolling POI category chips (Cafes, Hospitals, ATMs, Stores, Parks).
+  - Built an ergonomic right-hand floating control capsule with compass orientation sensor, 3D tilt toggle, elevation profile, and map layer switcher.
+  - Designed the Lower Floating Glass Cockpit HUD card with current tempo/speed readout, mini pace sparkline wave, 3 key data pods (Steps with circular arc tracker, Dist, Burn), and active reward streak banner.
+  - Added tactical bottom dock with tactile PAUSE/RESUME toggle button and glowing green SLIDE TO COMPLETE track with lock handle.
+  - **100% Zero-Logic-Break Guarantee**: Fully preserved all 34 JavaScript functions, all 28 DOM element IDs, Leaflet map engine, OSRM routing, geofenced coin pickups, anti-cheat limits, and all 14 `StepFlux.*` native Android bridge calls.
+- **Stitch Scandinavian Dashboard Redesign (`stepflux_dashboard/code.html`)**:
+  - Implemented the minimalist Scandinavian aesthetic featuring deep forest green accents, Plus Jakarta Sans typography, and frosted glass cards.
+  - Integrated interactive Lottie walking animation and high-contrast metric pods.
+  - Preserved all 27 DOM IDs, 22 JavaScript functions, native bridge listeners, and data privacy policies.
+
+---
+
+## [1.1.2] — 2026-10-26
+
+### Added & Enhanced
+- **Rewards Store Visual Overhaul (Stitch Kinetic Pulse)**:
+  - Redesigned reward cards with deep obsidian glassmorphism, luminous gradient borders, and high-contrast styling.
+  - Added official, authentic vector SVG logos for **Google Play**, **Amazon Pay**, **Flipkart**, **Myntra**, **AJIO**, **INOX Cinemas**, **Domino's Pizza**, **Amazon Prime**, and **boAt Lifestyle**.
+  - Replaced flat buttons with glowing neon-lime SFX price badges (`⚡ 1,000 SFX`).
+  - Fixed light-mode stylesheet leakage (`.text-white` override) that rendered denomination amounts (`₹10`, `₹50`, etc.) in illegible dark navy text.
+  - Fixed broken `giftcard` font ligature in the "How It Works" section, replacing it with sleek numeric step badges (`1`, `2`).
+  - Preserved 100% of underlying business logic, price points, and redemption claim handlers.
+- **Share Walking Stats Modal Redesign (Stitch Kinetic Pulse)**:
+  - Scoped light-mode CSS rules (`:not(#share-modal *)`) to prevent dark navy text bleeding into dark cards and stark white button overrides.
+  - Redesigned `#share-card` with deep obsidian glassmorphism, glowing neon lime milestone badges, high-contrast typography, and cybernetic QR badge.
+  - Upgraded 7-day mini activity trace from flat lines into capsule pills with dynamic heights, glowing neon lime active day, and day labels (`M`, `T`, `W`, `T`, `F`, `S`, `S`).
+  - Replaced solid white channel squares with dark glassmorphic tiles featuring brand-colored icon halos (WhatsApp, Stories, Twitter/X, More).
+  - Styled "Copy Link" with sleek frosted glass and "Download Card" with vibrant electric lime CTA.
+  - 100% preserved all native bridge sharing calls, Canvas 2D HD card generation, and event handlers.
+- **Google Play Console Release & Compliance**:
+  - Configured foreground service declarations for `FOREGROUND_SERVICE_HEALTH` and `FOREGROUND_SERVICE_LOCATION` with demonstration walkthroughs.
+  - Completed Advertising ID declaration for Google AdMob SDK.
+  - Acknowledged reCAPTCHA Enterprise SDK deprecation with 90-day upgrade window.
+
+---
+
 ## [1.1.0] — 2026-10-21
 
 ### Added
