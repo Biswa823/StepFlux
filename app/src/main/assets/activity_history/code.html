@@ -1068,7 +1068,7 @@ html.light #copy-text {
                 const bar = document.getElementById(`bar-${i}`);
                 let hVal = defaultHeights[i];
                 if (bar && bar.style.height && bar.style.height.includes('%')) {
-                    const parsed = parseInt(bar.style.height);
+                    const parsed = Number.parseInt(bar.style.height, 10);
                     if (parsed >= 18) hVal = parsed;
                 }
                 const isToday = bar ? bar.className.includes('bg-primary-container') : (i === 6);

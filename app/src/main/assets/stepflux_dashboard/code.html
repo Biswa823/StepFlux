@@ -26,7 +26,7 @@
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 
     <!-- Font Awesome Icons for high-fidelity icons -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer"/>
 
     <!-- Google Fonts: Space Grotesk + Plus Jakarta Sans for Scandinavian editorial precision -->
     <link href="https://fonts.googleapis.com" rel="preconnect"/>
@@ -227,7 +227,7 @@
     <!-- BEGIN: UserGreetingAndWallet -->
     <section class="px-5 mt-4 flex items-end justify-between" data-purpose="user-summary">
         <div>
-            <div id="streak-badge" onclick="openStreakModal()" class="cursor-pointer inline-flex items-center gap-1.5 text-[11px] font-bold text-brand-700 dark:text-brand-300 bg-brand-100/90 dark:bg-brand-900/30 border border-brand-200/60 dark:border-brand-500/20 px-2.5 py-1 rounded-full mb-1.5 shadow-sm active:scale-95 transition">
+            <div id="streak-badge" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openStreakModal()" onclick="openStreakModal()" class="cursor-pointer inline-flex items-center gap-1.5 text-[11px] font-bold text-brand-700 dark:text-brand-300 bg-brand-100/90 dark:bg-brand-900/30 border border-brand-200/60 dark:border-brand-500/20 px-2.5 py-1 rounded-full mb-1.5 shadow-sm active:scale-95 transition">
                 <i class="fa-solid fa-fire-flame-curved text-amber-500 text-xs"></i>
                 <span id="streak-badge-text">5 Day Streak</span>
                 <span class="w-1 h-1 rounded-full bg-brand-700/40"></span>
@@ -417,7 +417,7 @@
             <!-- Realistic Voucher Cards Preview Grid -->
             <div class="flex items-center gap-2.5 mt-4 overflow-x-auto no-scrollbar py-1">
                 <!-- Amazon Voucher -->
-                <div onclick="location.href='../wallet_rewards/code.html'" class="cursor-pointer bg-white/95 dark:bg-slate-800/80 rounded-2xl p-2.5 border border-slate-200/80 dark:border-white/10 shadow-sm shrink-0 w-32 flex flex-col justify-between hover:-translate-y-0.5 transition">
+                <a href="../wallet_rewards/code.html" class="cursor-pointer bg-white/95 dark:bg-slate-800/80 rounded-2xl p-2.5 border border-slate-200/80 dark:border-white/10 shadow-sm shrink-0 w-32 flex flex-col justify-between hover:-translate-y-0.5 transition">
                     <div class="flex items-center justify-between mb-2">
                         <div class="w-7 h-7 rounded-lg bg-slate-900 text-white flex items-center justify-center text-xs">
                             <i class="fa-brands fa-amazon"></i>
@@ -428,10 +428,10 @@
                         <div class="text-[10px] text-slate-400 font-medium">Amazon Pay</div>
                         <div class="text-[11px] font-bold text-slate-800 dark:text-slate-200">100 Coins</div>
                     </div>
-                </div>
+                </a>
 
                 <!-- Apple Voucher -->
-                <div onclick="location.href='../wallet_rewards/code.html'" class="cursor-pointer bg-white/95 dark:bg-slate-800/80 rounded-2xl p-2.5 border border-slate-200/80 dark:border-white/10 shadow-sm shrink-0 w-32 flex flex-col justify-between hover:-translate-y-0.5 transition">
+                <a href="../wallet_rewards/code.html" class="cursor-pointer bg-white/95 dark:bg-slate-800/80 rounded-2xl p-2.5 border border-slate-200/80 dark:border-white/10 shadow-sm shrink-0 w-32 flex flex-col justify-between hover:-translate-y-0.5 transition">
                     <div class="flex items-center justify-between mb-2">
                         <div class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-900 dark:text-white flex items-center justify-center text-xs">
                             <i class="fa-brands fa-apple"></i>
@@ -442,10 +442,10 @@
                         <div class="text-[10px] text-slate-400 font-medium">Apple Pass</div>
                         <div class="text-[11px] font-bold text-slate-800 dark:text-slate-200">150 Coins</div>
                     </div>
-                </div>
+                </a>
 
                 <!-- Google Play Voucher -->
-                <div onclick="location.href='../wallet_rewards/code.html'" class="cursor-pointer bg-white/95 dark:bg-slate-800/80 rounded-2xl p-2.5 border border-slate-200/80 dark:border-white/10 shadow-sm shrink-0 w-32 flex flex-col justify-between hover:-translate-y-0.5 transition">
+                <a href="../wallet_rewards/code.html" class="cursor-pointer bg-white/95 dark:bg-slate-800/80 rounded-2xl p-2.5 border border-slate-200/80 dark:border-white/10 shadow-sm shrink-0 w-32 flex flex-col justify-between hover:-translate-y-0.5 transition">
                     <div class="flex items-center justify-between mb-2">
                         <div class="w-7 h-7 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xs">
                             <i class="fa-brands fa-google-play"></i>
@@ -456,7 +456,7 @@
                         <div class="text-[10px] text-slate-400 font-medium">Play Store</div>
                         <div class="text-[11px] font-bold text-slate-800 dark:text-slate-200">50 Coins</div>
                     </div>
-                </div>
+                </a>
             </div>
 
             <!-- Tier Progress Bar & Action -->
@@ -478,7 +478,7 @@
 
     <!-- BEGIN: Weekly Bonus Claim Card -->
     <section class="px-5 mt-4">
-        <div id="weekly-bonus-card" onclick="claimWeeklyBonus()" class="cursor-pointer relative overflow-hidden rounded-2xl p-4 bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-950/20 dark:to-orange-950/20 border border-amber-200/60 dark:border-amber-500/20 shadow-sm flex items-center justify-between group">
+        <div id="weekly-bonus-card" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')claimWeeklyBonus()" onclick="claimWeeklyBonus()" class="cursor-pointer relative overflow-hidden rounded-2xl p-4 bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-950/20 dark:to-orange-950/20 border border-amber-200/60 dark:border-amber-500/20 shadow-sm flex items-center justify-between group">
             <div id="weekly-claimed-overlay" class="absolute inset-0 bg-slate-900/60 backdrop-blur-[2px] hidden items-center justify-center text-white font-bold text-xs gap-1.5 z-10 [&.active]:flex">
                 <i class="fa-solid fa-check text-brand-400"></i> Weekly Bonus Claimed (+25 SFX)
             </div>
@@ -513,7 +513,7 @@
 
         <div class="space-y-2.5">
             <!-- Milestone 1: Step Target -->
-            <div onclick="openGoalsWithAd()" class="cursor-pointer bg-white/90 dark:bg-slate-900/80 frosted-glass rounded-2xl p-3.5 border border-slate-200/80 dark:border-white/10 shadow-scandi-sm flex flex-col gap-2.5 hover:border-brand-300 transition">
+            <div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openGoalsWithAd()" onclick="openGoalsWithAd()" class="cursor-pointer bg-white/90 dark:bg-slate-900/80 frosted-glass rounded-2xl p-3.5 border border-slate-200/80 dark:border-white/10 shadow-scandi-sm flex flex-col gap-2.5 hover:border-brand-300 transition">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2.5">
                         <div class="w-8 h-8 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-400 flex items-center justify-center text-xs font-bold border border-brand-100 dark:border-brand-500/20">
@@ -585,7 +585,7 @@
 
     <!-- Free Ad Reward Card -->
     <section class="px-5 mt-2">
-        <div id="ad-reward-card" onclick="if(window.StepFlux){StepFlux.triggerRewardedAd();}else{alert('AdMob Simulator: +5.0 SFX Added!');}" class="cursor-pointer bg-white/90 dark:bg-slate-900/80 frosted-glass rounded-2xl p-3.5 border border-slate-200/80 dark:border-white/10 shadow-scandi-sm flex items-center justify-between hover:border-brand-300 transition">
+        <div id="ad-reward-card" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){if(window.StepFlux){StepFlux.triggerRewardedAd();}else{alert('AdMob Simulator: +5.0 SFX Added!');}}" onclick="if(window.StepFlux){StepFlux.triggerRewardedAd();}else{alert('AdMob Simulator: +5.0 SFX Added!');}" class="cursor-pointer bg-white/90 dark:bg-slate-900/80 frosted-glass rounded-2xl p-3.5 border border-slate-200/80 dark:border-white/10 shadow-scandi-sm flex items-center justify-between hover:border-brand-300 transition">
             <div class="flex items-center gap-3">
                 <div class="w-9 h-9 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center text-sm">
                     <i class="fa-solid fa-play"></i>
@@ -606,7 +606,7 @@
 
     <!-- Recent Activity Quick Preview Card -->
     <section class="px-5 mt-3 mb-6">
-        <div id="recent-activity-card" onclick="location.href='../activity_history/code.html'" class="cursor-pointer bg-white/90 dark:bg-slate-900/80 frosted-glass rounded-2xl p-3.5 border border-slate-200/80 dark:border-white/10 shadow-scandi-sm flex items-center justify-between hover:border-slate-300 transition">
+        <a id="recent-activity-card" href="../activity_history/code.html" class="cursor-pointer bg-white/90 dark:bg-slate-900/80 frosted-glass rounded-2xl p-3.5 border border-slate-200/80 dark:border-white/10 shadow-scandi-sm flex items-center justify-between hover:border-slate-300 transition">
             <div class="flex items-center gap-3">
                 <div class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center text-sm">
                     <i class="fa-solid fa-clock-rotate-left"></i>
@@ -622,7 +622,7 @@
             <div class="w-8 h-8 rounded-full bg-slate-100 dark:bg-white/5 flex items-center justify-center text-slate-600 dark:text-slate-300">
                 <i class="fa-solid fa-chevron-right text-xs"></i>
             </div>
-        </div>
+        </a>
     </section>
 
     <!-- BEGIN: Floating Glass Tab Bar -->

@@ -15,6 +15,12 @@ All notable changes to the **StepFlux** project are documented in this file.
 - **Dynamic Wallet Balance Currency Sync (`stepflux_dashboard/code.html`)**:
   - Fixed hardcoded `$2.50` badge in Dashboard header pill to dynamically calculate and display equivalent USD value (`num * $0.10`) whenever wallet balance updates (e.g. 50 SFX now shows `$5.00` in sync with reward store exchange rates).
   - Registered `window.initDashboard` and `window.initWallet` bridge callbacks for real-time dashboard ledger refresh upon background claim events.
+- **SonarQube Quality Gate Hardening (16 Issues Resolved Across HTML/JS Templates)**:
+  - Fixed Reliability bug `Web:InputWithoutLabelCheck` by adding explicit `<label for="search-input">` and `aria-label` to live map search input.
+  - Resolved Security Vulnerability `Web:S5725` by injecting valid Subresource Integrity (`integrity` sha384/sha512 and `crossorigin="anonymous"`) for external CDN dependencies (`canvas-confetti`, `Font Awesome 6.5.1`).
+  - Added `rel="noopener noreferrer"` to merchant reward target links (`Web:S5147`).
+  - Upgraded non-native interactive div cards to semantic `<a>` anchors or added keyboard navigation accessibility (`role="button"`, `tabindex="0"`, `onkeydown` Enter/Space triggers) satisfying `Web:S6848`.
+  - Replaced legacy global `parseInt` and `parseFloat` with strict `Number.parseInt` and `Number.parseFloat` (`javascript:S7773`).
 
 ---
 

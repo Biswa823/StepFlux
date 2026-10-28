@@ -589,10 +589,10 @@
                     <span class="material-symbols-outlined text-[20px]">notifications</span>
                     <span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-primary-container ring-2 ring-background animate-pulse"></span>
                 </button>
-                <div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center shadow-sm cursor-pointer" onclick="location.href='../profile/code.html'">
+                <a href="../profile/code.html" aria-label="User Profile" class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center shadow-sm cursor-pointer">
                     <img id="user-profile-img" alt="User Profile" class="w-full h-full rounded-xl object-cover hidden" src="" onerror="this.classList.add('hidden')" onload="this.classList.remove('hidden')" />
                     <span class="material-symbols-outlined text-on-primary text-[19px]">person</span>
-                </div>
+                </a>
             </div>
         </div>
     </header>
@@ -700,7 +700,7 @@
             </section>
 
             <!-- Invite Friends Banner - Horizontal Stride Pass Ticket -->
-            <section onclick="openReferralModal()" class="relative w-full rounded-2xl bg-surface-container-lowest border border-surface-container shadow-sm overflow-hidden flex items-stretch cursor-pointer hover:opacity-95 transition-all">
+            <section role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openReferralModal()" onclick="openReferralModal()" class="relative w-full rounded-2xl bg-surface-container-lowest border border-surface-container shadow-sm overflow-hidden flex items-stretch cursor-pointer hover:opacity-95 transition-all">
                 <!-- Ticket Notch Left -->
                 <div class="absolute -left-2 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-background border-r border-surface-container z-20"></div>
                 <!-- Ticket Notch Right -->
@@ -2068,7 +2068,7 @@
 
                     <!-- Action Buttons -->
                     <div class="flex flex-col gap-3">
-                        <a href="${brandUrl}" target="_blank" class="w-full bg-primary-container text-on-primary-container font-label-bold py-4 rounded-xl flex items-center justify-center gap-2 active:scale-95 transition-all shadow-[0_4px_15px_rgba(202,243,0,0.15)] uppercase text-center font-bold tracking-wider font-bold">
+                        <a href="${brandUrl}" target="_blank" rel="noopener noreferrer" class="w-full bg-primary-container text-on-primary-container font-label-bold py-4 rounded-xl flex items-center justify-center gap-2 active:scale-95 transition-all shadow-[0_4px_15px_rgba(202,243,0,0.15)] uppercase text-center font-bold tracking-wider font-bold">
                             Redeem Now <span class="material-symbols-outlined text-md">open_in_new</span>
                         </a>
 

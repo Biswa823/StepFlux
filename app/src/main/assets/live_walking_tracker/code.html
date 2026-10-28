@@ -22,7 +22,7 @@
     <script src="https://cdn.jsdelivr.net/npm/leaflet-rotate@0.2.8/dist/leaflet-rotate.min.js" integrity="sha384-xDisC1Uz7bATMdVxA4/wYu/K6Ybnb+BZ01zEMaMHk45cuRcFCuIprr3ci6ywjdYU" crossorigin="anonymous"></script>
     
     <!-- Canvas Confetti -->
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js" integrity="sha384-xgNdoEQu0JeBEAN3/f7mrS+EPOsrmARCvhS7PEpk7QI2wvo4YOF3xY3EjQGKHAY9" crossorigin="anonymous"></script>
 
     <!-- Tailwind Custom Configuration -->
     <script>
@@ -164,11 +164,11 @@
             </div>
 
             <!-- FLUX Coin Counter Badge -->
-            <div class="flex items-center gap-1.5 bg-gradient-to-r from-amber-50 to-yellow-100 text-amber-900 px-2.5 py-1 rounded-full border border-amber-200 shadow-xs cursor-pointer active:scale-95 transition" onclick="location.href='../wallet_rewards/code.html'">
+            <a href="../wallet_rewards/code.html" class="flex items-center gap-1.5 bg-gradient-to-r from-amber-50 to-yellow-100 text-amber-900 px-2.5 py-1 rounded-full border border-amber-200 shadow-xs cursor-pointer active:scale-95 transition">
                 <div class="w-4 h-4 rounded-full bg-gradient-to-tr from-amber-400 to-yellow-300 flex items-center justify-center text-[9px] font-black text-amber-950 shadow-gold-glow">⚡</div>
                 <span class="text-xs font-black tracking-tight text-amber-900 leading-none"><span id="earn-val">0.00</span> FLUX</span>
                 <span class="text-[9px] font-bold text-amber-700" id="earn-usd">($0.00)</span>
-            </div>
+            </a>
         </div>
 
         <!-- Floating Direction / Navigation Search & POI Categories -->
@@ -179,7 +179,8 @@
                     <circle cx="11" cy="11" r="8"></circle>
                     <path d="m21 21-4.35-4.35" stroke-linecap="round" stroke-linejoin="round"></path>
                 </svg>
-                <input id="search-input" class="w-full bg-transparent text-xs font-semibold text-slate-800 placeholder-slate-400 focus:outline-none border-0 p-0" placeholder="Search destination, cafe, park..." type="text" autocomplete="off"/>
+                <label for="search-input" class="sr-only">Search destination</label>
+                <input id="search-input" aria-label="Search destination, cafe, park" class="w-full bg-transparent text-xs font-semibold text-slate-800 placeholder-slate-400 focus:outline-none border-0 p-0" placeholder="Search destination, cafe, park..." type="text" autocomplete="off"/>
                 <button id="search-clear-btn" class="text-slate-400 hover:text-slate-600 hidden">
                     <span class="material-symbols-outlined text-sm">close</span>
                 </button>
@@ -1532,7 +1533,7 @@
 
             const earnUsdEl = document.getElementById('earn-usd');
             if (earnUsdEl) {
-                const usd = (parseFloat(earnVal) * 0.1).toFixed(2);
+                const usd = (Number.parseFloat(earnVal) * 0.1).toFixed(2);
                 earnUsdEl.textContent = `($${usd})`;
             }
 
