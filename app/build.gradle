@@ -55,6 +55,9 @@ dependencies {
     // Google AdMob SDK
     implementation 'com.google.android.gms:play-services-ads:23.0.0'
 
+    // Google AdMob Unity Ads Mediation Adapter (Game ID: 800415899)
+    implementation 'com.google.ads.mediation:unity:4.12.5.0'
+
     // Google Play Billing
     implementation 'com.android.billingclient:billing:8.0.0'
 }
