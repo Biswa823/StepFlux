@@ -990,6 +990,18 @@
 
         // ==================== WEEKLY BONUS ====================
         function claimWeeklyBonus() {
+            const isLoggedIn = window.StepFlux ? StepFlux.isLoggedIn() : (localStorage.getItem('sim_logged_in') === 'true');
+            if (!isLoggedIn) {
+                localStorage.setItem('pending_weekly_claim', 'true');
+                if (window.StepFlux && typeof StepFlux.showToast === 'function') {
+                    StepFlux.showToast("Please sign in first to claim your Weekly Bonus! 🔐");
+                }
+                setTimeout(() => {
+                    location.href = '../stepflux_onboarding_login/code.html';
+                }, 300);
+                return;
+            }
+
             if (isWeeklyBonusClaimed) return;
             isWeeklyBonusClaimed = true;
             localStorage.setItem('weeklyBonusClaimed', 'true');
@@ -1099,6 +1111,17 @@
                 if (overlay) overlay.classList.add('active');
                 const card = document.getElementById('weekly-bonus-card');
                 if (card) { card.removeAttribute('onclick'); card.style.cursor = 'default'; }
+            }
+
+            // Auto-claim bonus if user just logged in from pending claim flow
+            const isLoggedInNow = window.StepFlux ? StepFlux.isLoggedIn() : (localStorage.getItem('sim_logged_in') === 'true');
+            if (isLoggedInNow && localStorage.getItem('pending_weekly_claim') === 'true') {
+                localStorage.removeItem('pending_weekly_claim');
+                if (!isWeeklyBonusClaimed) {
+                    setTimeout(() => {
+                        claimWeeklyBonus();
+                    }, 500);
+                }
             }
 
             const lastSessionRaw = window.StepFlux ? StepFlux.getLastWalkSession() : null;

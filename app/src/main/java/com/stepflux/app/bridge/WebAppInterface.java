@@ -766,17 +766,14 @@ public class WebAppInterface implements SensorEventListener {
         }
     }
 
-    // SECURITY: Check weekly bonus from SharedPreferences based on cooldown
+    // SECURITY: Check weekly bonus from SharedPreferences based on cooldown (only logged-in users have active accounts)
     @JavascriptInterface
     public boolean isWeeklyBonusClaimed() {
         FirebaseUser user = firebaseAuth.getCurrentUser();
-        String uid = (user != null) ? user.getUid() : "guest";
+        if (user == null)
+            return false;
         SharedPreferences prefs = activity.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        long lastClaimed = prefs.getLong("last_streak_claim_" + uid, 0);
-        if (lastClaimed == 0 && user != null) {
-            // Also check if claimed as guest before login
-            lastClaimed = prefs.getLong("last_streak_claim_guest", 0);
-        }
+        long lastClaimed = prefs.getLong("last_streak_claim_" + user.getUid(), 0);
         long now = System.currentTimeMillis();
         return (now - lastClaimed < 86400000L);
     }
@@ -836,8 +833,12 @@ public class WebAppInterface implements SensorEventListener {
     @JavascriptInterface
     public void claimStreakBonus() {
         FirebaseUser user = firebaseAuth.getCurrentUser();
-        // Allow guest to claim too, save under "guest" key
-        String uid = (user != null) ? user.getUid() : "guest";
+        if (user == null) {
+            activity.runOnUiThread(
+                    () -> Toast.makeText(activity, "Please sign in first to claim your Weekly Bonus! 🔐", Toast.LENGTH_SHORT).show());
+            return;
+        }
+        String uid = user.getUid();
 
         // Block manual clock manipulation and time-travel hacks
         if (!checkTimeTravelAndClockTampering()) {
@@ -853,9 +854,6 @@ public class WebAppInterface implements SensorEventListener {
 
         SharedPreferences prefs = activity.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
         long lastClaimed = prefs.getLong("last_streak_claim_" + uid, 0);
-        if (lastClaimed == 0 && user != null) {
-            lastClaimed = prefs.getLong("last_streak_claim_guest", 0);
-        }
         long now = System.currentTimeMillis();
 
         // Cooldown: 24 hours (86,400,000 milliseconds)
