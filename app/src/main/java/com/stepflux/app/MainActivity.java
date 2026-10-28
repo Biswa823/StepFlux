@@ -793,13 +793,17 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void showRewardedAd() {
+        showRewardedAd(5.0, "Free Ad Reward");
+    }
+
+    public void showRewardedAd(final double rewardAmount, final String rewardTitle) {
         if (rewardedAd != null) {
             runOnUiThread(() -> {
                 rewardedAd.setFullScreenContentCallback(new com.google.android.gms.ads.FullScreenContentCallback() {
                     @Override
                     public void onAdDismissedFullScreenContent() {
                         super.onAdDismissedFullScreenContent();
-                        Log.d("StepFlux_Ads", "Free reward ad dismissed.");
+                        Log.d("StepFlux_Ads", "Rewarded ad dismissed (" + rewardTitle + ").");
                         rewardedAd = null;
                         loadRewardedAd();
                     }
@@ -807,18 +811,17 @@ public class MainActivity extends AppCompatActivity {
                     @Override
                     public void onAdFailedToShowFullScreenContent(@NonNull com.google.android.gms.ads.AdError adError) {
                         super.onAdFailedToShowFullScreenContent(adError);
-                        Log.e("StepFlux_Ads", "Free reward ad failed to show: " + adError.getMessage());
+                        Log.e("StepFlux_Ads", "Rewarded ad failed to show (" + rewardTitle + "): " + adError.getMessage());
                         rewardedAd = null;
                         loadRewardedAd();
                     }
                 });
 
                 rewardedAd.show(MainActivity.this, rewardItem -> {
-                    double rewardAmount = 5.0; // 5.0 SFX Coins — ONLY given for user-initiated Free Ad Reward
-                    Log.d("StepFlux_Ads", "User clicked Free Ad Reward WATCH button. Rewarding: " + rewardAmount);
+                    Log.d("StepFlux_Ads", "User watched Rewarded Ad. Rewarding: " + rewardAmount + " (" + rewardTitle + ")");
                     if (webAppInterface != null) {
-                        webAppInterface.addEarningWithTitle(rewardAmount, "Free Ad Reward");
-                        Toast.makeText(MainActivity.this, "Free Ad Reward Claimed! +5.0 SFX! 💰", Toast.LENGTH_LONG)
+                        webAppInterface.addEarningWithTitle(rewardAmount, rewardTitle);
+                        Toast.makeText(MainActivity.this, rewardTitle + " Claimed! +" + rewardAmount + " SFX! 💰", Toast.LENGTH_LONG)
                                 .show();
 
                         // Force refresh the frontend dashboards & wallets
@@ -872,39 +875,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void showScreenRewardedAd(final String screenName) {
-        if (isPremium) {
-            Log.d("StepFlux_Ads", "User is premium. Skipping screen rewarded ad for: " + screenName);
-            return;
-        }
-        if (rewardedAd != null) {
-            runOnUiThread(() -> {
-                rewardedAd.setFullScreenContentCallback(new com.google.android.gms.ads.FullScreenContentCallback() {
-                    @Override
-                    public void onAdDismissedFullScreenContent() {
-                        super.onAdDismissedFullScreenContent();
-                        Log.d("StepFlux_Ads", "Screen rewarded ad dismissed: " + screenName);
-                        rewardedAd = null;
-                        loadRewardedAd();
-                    }
-
-                    @Override
-                    public void onAdFailedToShowFullScreenContent(@NonNull com.google.android.gms.ads.AdError adError) {
-                        super.onAdFailedToShowFullScreenContent(adError);
-                        Log.e("StepFlux_Ads", "Screen rewarded ad failed to show: " + adError.getMessage());
-                        rewardedAd = null;
-                        loadRewardedAd();
-                    }
-                });
-                
-                rewardedAd.show(MainActivity.this, rewardItem -> {
-                    // NO coin reward for screen transition ads — revenue only
-                    Log.d("StepFlux_Ads", "User watched screen rewarded ad (" + screenName + "). No coin reward (revenue only).");
-                });
-            });
-        } else {
-            Log.d("StepFlux_Ads", "Rewarded ad was not ready yet. Preloading now.");
-            loadRewardedAd();
-        }
+        // DEPRECATED for AdMob Policy Compliance: Rewarded Ads must be user opt-in with tangible rewards.
+        Log.d("StepFlux_Ads", "Screen open rewarded ad skipped for policy compliance: " + screenName);
     }
 
     public void showScreenInterstitialAd(final String screenName) {
@@ -986,34 +958,9 @@ public class MainActivity extends AppCompatActivity {
             webView.evaluateJavascript("proceedWithNavigation();", null);
             return;
         }
-        if ("rewarded".equals(type) && rewardedAd != null) {
-            runOnUiThread(() -> {
-                rewardedAd.setFullScreenContentCallback(new com.google.android.gms.ads.FullScreenContentCallback() {
-                    @Override
-                    public void onAdDismissedFullScreenContent() {
-                        super.onAdDismissedFullScreenContent();
-                        Log.d("StepFlux_Ads", "Back navigation rewarded ad dismissed.");
-                        rewardedAd = null;
-                        loadRewardedAd();
-                        webView.evaluateJavascript("proceedWithNavigation();", null);
-                    }
-
-                    @Override
-                    public void onAdFailedToShowFullScreenContent(@NonNull com.google.android.gms.ads.AdError adError) {
-                        super.onAdFailedToShowFullScreenContent(adError);
-                        Log.e("StepFlux_Ads", "Back navigation rewarded ad failed to show: " + adError.getMessage());
-                        rewardedAd = null;
-                        loadRewardedAd();
-                        webView.evaluateJavascript("proceedWithNavigation();", null);
-                    }
-                });
-                
-                rewardedAd.show(MainActivity.this, rewardItem -> {
-                    // NO coin reward for back navigation ads — revenue only
-                    Log.d("StepFlux_Ads", "User watched back navigation rewarded ad. No coin reward (revenue only).");
-                });
-            });
-        } else if ("interstitial".equals(type) && interstitialAd != null) {
+        // AdMob Policy compliance: Never show Rewarded Ads on navigation without user opt-in and reward.
+        // Interstitial ad only if available.
+        if (interstitialAd != null) {
             runOnUiThread(() -> {
                 interstitialAd.setFullScreenContentCallback(new com.google.android.gms.ads.FullScreenContentCallback() {
                     @Override
@@ -1038,12 +985,8 @@ public class MainActivity extends AppCompatActivity {
                 interstitialAd.show(MainActivity.this);
             });
         } else {
-            Log.d("StepFlux_Ads", "Back navigation ad not ready yet (" + type + "). Preloading and proceeding.");
-            if ("rewarded".equals(type)) {
-                loadRewardedAd();
-            } else {
-                loadInterstitialAd();
-            }
+            Log.d("StepFlux_Ads", "Back navigation interstitial not ready yet. Preloading and proceeding.");
+            loadInterstitialAd();
             webView.evaluateJavascript("proceedWithNavigation();", null);
         }
     }

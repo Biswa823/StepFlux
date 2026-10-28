@@ -1594,6 +1594,15 @@ public class WebAppInterface implements SensorEventListener {
     }
 
     @JavascriptInterface
+    public void triggerRewardedAdWithReward(final double amount, final String rewardTitle) {
+        activity.runOnUiThread(() -> {
+            double safeAmount = Math.min(Math.max(amount, 0.1), 10.0);
+            String safeTitle = (rewardTitle != null && !rewardTitle.trim().isEmpty()) ? rewardTitle.trim() : "Ad Bonus";
+            activity.showRewardedAd(safeAmount, safeTitle);
+        });
+    }
+
+    @JavascriptInterface
     public void triggerInterstitialAd() {
         activity.runOnUiThread(() -> {
             activity.showInterstitialAd();
@@ -2184,45 +2193,8 @@ public class WebAppInterface implements SensorEventListener {
 
     @JavascriptInterface
     public void showScreenRewardedAd(final String screenName) {
-        activity.runOnUiThread(() -> {
-            long now = System.currentTimeMillis();
-            if (now - lastAdShownTimestamp < AD_COOLDOWN_MS) {
-                Log.d("StepFlux_Ads", "Ad skipped due to anti-spam cooldown (" + screenName + ")");
-                return;
-            }
-
-            if ("wallet".equals(screenName)) {
-                // Check daily limit (5 per day)
-                java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("yyyyMMdd", java.util.Locale.US);
-                String today = sdf.format(new java.util.Date());
-                if (!today.equals(walletAdDate)) {
-                    walletAdDate = today;
-                    walletAdCountToday = 0;
-                }
-
-                if (walletAdCountToday >= 5) {
-                    Log.d("StepFlux_Ads", "Wallet daily ad limit reached.");
-                    Toast.makeText(activity, "Daily limit reached for free rewards!", Toast.LENGTH_SHORT).show();
-                    return;
-                }
-
-                walletAdCountToday++;
-                lastAdShownTimestamp = now;
-                activity.showScreenRewardedAd(screenName);
-            } else if ("map".equals(screenName)) {
-                // 50% rate, not consecutive
-                int opens = screenOpenCounts.containsKey(screenName) ? screenOpenCounts.get(screenName) : 0;
-                opens++;
-                screenOpenCounts.put(screenName, opens);
-
-                if (opens % 2 == 1) { // Every other open
-                    lastAdShownTimestamp = now;
-                    activity.showScreenRewardedAd(screenName);
-                } else {
-                    Log.d("StepFlux_Ads", "Map open ad skipped (50% frequency rule)");
-                }
-            }
-        });
+        // Disabled for AdMob policy compliance: Rewarded ads must be opt-in, not screen open.
+        Log.d("StepFlux_Ads", "showScreenRewardedAd disabled for compliance (" + screenName + ")");
     }
 
     @JavascriptInterface
@@ -2269,16 +2241,11 @@ public class WebAppInterface implements SensorEventListener {
                 return;
             }
 
-            // 50% rate (every other back navigation)
+            // 50% rate (every other back navigation) - Interstitial ONLY, NEVER rewarded
             lastBackAdIndex++;
             if (lastBackAdIndex % 2 == 1) {
                 lastAdShownTimestamp = now;
-                // Alternate between rewarded and interstitial
-                if (lastBackAdIndex % 4 == 1) {
-                    activity.showBackNavigationAd("rewarded");
-                } else {
-                    activity.showBackNavigationAd("interstitial");
-                }
+                activity.showBackNavigationAd("interstitial");
             } else {
                 Log.d("StepFlux_Ads", "Back navigation ad skipped (50% rate)");
                 activity.executeJavaScript("proceedWithNavigation();");

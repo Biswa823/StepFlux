@@ -4,6 +4,22 @@ All notable changes to the **StepFlux** project are documented in this file.
 
 ---
 
+## [1.3.3] — 2026-10-29
+
+### Fixed & Policy Compliance (Google AdMob)
+- **Resolved AdMob Rewarded Ad Policy Violation**:
+  - Removed auto-trigger rewarded ads on screen navigation (Wallet and Map screen open) which previously displayed full-screen ads with 0 coin rewards.
+  - Decommissioned rewarded ads on back navigation (`showBackNavigationAd`), ensuring back transitions only display occasional standard interstitial ads.
+  - Ensured 100% adherence to Google AdMob Rewarded Ad guidelines requiring mandatory user opt-in and guaranteed tangible reward payouts.
+
+### Added
+- **Opt-In Daily Video Bonus Card (`wallet_rewards/code.html`)**:
+  - Added dedicated, stylish opt-in card in the StepFlux Wallet: *"Daily Video Bonus: Watch sponsor video & get instant coins (+1.0 SFX)"*.
+  - Configured daily limit of 5 rewarded videos per user per day with live counter and completion status.
+  - Added overloaded `showRewardedAd(amount, title)` in `MainActivity.java` and `triggerRewardedAdWithReward(amount, title)` in `WebAppInterface.java` for secure coin crediting and instant UI wallet refresh.
+
+---
+
 ## [1.3.2] — 2026-10-28
 
 ### Added

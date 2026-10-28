@@ -731,6 +731,28 @@
                 </div>
             </section>
 
+            <!-- Daily Ad Bonus: Watch & Earn SFX (AdMob Policy Compliant Opt-In Card) -->
+            <section class="relative w-full rounded-2xl bg-surface-container-lowest border border-surface-container shadow-sm overflow-hidden p-4 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-tertiary-container/20 border border-tertiary-container/30 flex items-center justify-center text-tertiary-fixed shadow-xs">
+                            <span class="material-symbols-outlined text-[24px]">smart_display</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <div class="flex items-center gap-2">
+                                <span class="font-headline-sm text-sm font-bold text-on-surface">Daily Video Bonus</span>
+                                <span class="px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-yellow-300 text-amber-950 font-label-mono text-[10px] font-black uppercase tracking-wider shadow-xs">+1.0 SFX</span>
+                            </div>
+                            <span class="font-body-sm text-[12px] text-secondary mt-0.5" id="ad-bonus-limit-desc">Watch a sponsor video &amp; get instant coins (<span id="ad-bonus-count-text">5</span>/5 left today)</span>
+                        </div>
+                    </div>
+                </div>
+                <button id="watchDailyAdBtn" onclick="watchDailyAdBonus()" class="w-full py-2.5 px-4 rounded-xl bg-surface-container-high hover:bg-primary-container hover:text-on-primary-fixed active:scale-[0.98] transition-all text-on-surface font-label-mono text-xs font-bold flex items-center justify-center gap-2 shadow-xs cursor-pointer">
+                    <span class="material-symbols-outlined text-[18px]">play_circle</span>
+                    <span id="watchDailyAdBtnText">WATCH SPONSOR AD (+1 SFX)</span>
+                </button>
+            </section>
+
             <!-- Daily Challenges: Interactive Progress Cards / Metric Dials -->
             <section class="flex flex-col gap-2.5 w-full">
                 <div class="flex items-center justify-between px-1">
@@ -1031,6 +1053,9 @@
             // 3. Render Daily Challenges based on real steps
             updateChallengesUI();
 
+            // 4. Render Daily Video Bonus Opt-in Card
+            updateDailyAdBonusUI();
+
             // Check if user just logged in while having a pending store claim
             const isLoggedInNow = window.StepFlux ? StepFlux.isLoggedIn() : (localStorage.getItem('sim_logged_in') === 'true');
             if (isLoggedInNow && window.pendingStoreClaim) {
@@ -1197,6 +1222,80 @@
         }
 
         // ==================== CASH OUT / REDEEM MODALS ====================
+
+        
+        // ==================== DAILY AD BONUS (ADMOB COMPLIANT OPT-IN) ====================
+        function getTodayDateStr() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function getDailyAdBonusData() {
+            const today = getTodayDateStr();
+            const stored = localStorage.getItem('stepflux_daily_ad_bonus');
+            if (stored) {
+                try {
+                    const parsed = JSON.parse(stored);
+                    if (parsed.date === today) return parsed;
+                } catch(e) {}
+            }
+            return { date: today, count: 0 };
+        }
+
+        function updateDailyAdBonusUI() {
+            const data = getDailyAdBonusData();
+            const maxAds = 5;
+            const remaining = Math.max(0, maxAds - data.count);
+            const countEl = document.getElementById('ad-bonus-count-text');
+            const descEl = document.getElementById('ad-bonus-limit-desc');
+            const btn = document.getElementById('watchDailyAdBtn');
+            const btnText = document.getElementById('watchDailyAdBtnText');
+
+            if (countEl) countEl.textContent = remaining;
+            if (remaining <= 0) {
+                if (descEl) descEl.innerHTML = '<span class="text-emerald-500 font-bold">All 5 bonuses claimed for today! Come back tomorrow 🎉</span>';
+                if (btn) {
+                    btn.disabled = true;
+                    btn.classList.add('opacity-50', 'cursor-not-allowed');
+                    if (btnText) btnText.textContent = 'COMPLETED FOR TODAY 🎉';
+                }
+            } else {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-50', 'cursor-not-allowed');
+                    if (btnText) btnText.textContent = `WATCH SPONSOR AD (+1 SFX) [${remaining} LEFT]`;
+                }
+            }
+        }
+
+        function watchDailyAdBonus() {
+            const data = getDailyAdBonusData();
+            if (data.count >= 5) {
+                if (window.StepFlux && StepFlux.showToast) {
+                    StepFlux.showToast("Daily video limit reached! Come back tomorrow 🎉");
+                } else {
+                    alert("Daily video limit reached! (5/5)");
+                }
+                return;
+            }
+
+            if (window.StepFlux) {
+                if (typeof StepFlux.triggerRewardedAdWithReward === 'function') {
+                    StepFlux.triggerRewardedAdWithReward(1.0, "Daily Ad Bonus");
+                } else if (typeof StepFlux.triggerRewardedAd === 'function') {
+                    StepFlux.triggerRewardedAd();
+                }
+                data.count += 1;
+                localStorage.setItem('stepflux_daily_ad_bonus', JSON.stringify(data));
+                updateDailyAdBonusUI();
+            } else {
+                // Simulator / Browser preview
+                data.count += 1;
+                localStorage.setItem('stepflux_daily_ad_bonus', JSON.stringify(data));
+                updateDailyAdBonusUI();
+                alert("AdMob Simulator: +1.0 SFX Added to Wallet!");
+            }
+        }
 
         function openRedeemModal() {
             const modal = document.createElement('div');
@@ -2172,10 +2271,7 @@
             initWallet();
             setupPremiumFeatures();
 
-            // Screen Rewarded Ad on Open (max 5/day check handles in native bridge)
-            if (window.StepFlux) {
-                StepFlux.showScreenRewardedAd('wallet');
-            }
+            // Screen-open auto rewarded ad removed for AdMob policy compliance (opt-in only)
 
             // Universal Back/Navigation Ad Interception
             let pendingNavigationUrl = null;

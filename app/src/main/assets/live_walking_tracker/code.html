@@ -1457,9 +1457,7 @@
 
         // Initialize with Native Bridge if available
         if (window.StepFlux) {
-            // Trigger Map Rewarded Ad on Open (50% frequency rule in native bridge)
-            StepFlux.showScreenRewardedAd('map');
-
+            // Screen-open auto rewarded ad removed for AdMob policy compliance (opt-in only)
             stepsBeforeSession = StepFlux.getStepCount();
             StepFlux.startGPS();
             StepFlux.resetSteps();
