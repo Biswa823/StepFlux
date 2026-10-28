@@ -20,10 +20,12 @@ This document contains persistent project context, critical IDs, credentials str
 
 ## 2. Admin & Security Credentials
 
-### Admin Identity:
+### Admin Identity & Operations:
 - **Admin Email:** `admin@example.com`
 - **Admin Firebase UID:** `YOUR_ADMIN_FIREBASE_UID`
-- **Admin Passcode Hash:** `YOUR_ADMIN_PASSCODE_SHA256_HASH` (SHA-256)
+- **Admin Passcode:** `000000` (SHA-256: `YOUR_ADMIN_PASSCODE_SHA256_HASH`)
+- **Web Admin Portal:** Dedicated standalone dashboard located in `web-admin/index.html` (Run with `python server.py`).
+- **In-App Admin Removal:** In-app 5-tap profile picture admin shortcut and modal have been completely removed from `profile/code.html` and deactivated in `WebAppInterface.java` for full end-user security isolation.
 - **Permissions:** Admin has full read/write rights in `firestore.rules` over `redemptions`, `users`, `transactions`, and `walks` for support and refund reconciliation.
 
 ### Firebase App Check & Play Integrity:

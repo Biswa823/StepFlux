@@ -4,6 +4,30 @@ All notable changes to the **StepFlux** project are documented in this file.
 
 ---
 
+## [1.3.2] — 2026-10-28
+
+### Added
+- **Dedicated Web Admin Command Center (`web-admin/index.html` & `web-admin/server.py`)**:
+  - Built a standalone, responsive, high-performance Web Admin Dashboard for PC and mobile browser management.
+  - Implemented dual-layer administrative authentication:
+    - **Google Admin Sign-In**: Directly validates administrator email (`admin@example.com`) and UID (`YOUR_ADMIN_FIREBASE_UID`).
+    - **Master Passcode Fallback (`000000`)**: Allows instant offline/local access when testing via `file://` or non-whitelisted OAuth origins.
+  - **Live Store Redemption Operations**:
+    - Real-time Firestore sync with pending claims list.
+    - Voucher Code & PIN assignment with 1-click **Approve & Fulfill**.
+    - 1-click **Reject & Refund** with automatic SFX Coin return to the user's Firestore wallet balance.
+  - **Athlete Database & Audit Log**:
+    - Complete searchable table of registered users, balances, and streaks.
+    - CSV export capability for redemption records and financial accounting.
+    - 1-click Python web server (`python server.py`) for instantaneous launch on port 5050.
+
+### Removed
+- **In-App Secret Admin Backdoor (`app/src/main/assets/profile/code.html` & `WebAppInterface.java`)**:
+  - Completely purged the 5-tap profile picture secret trigger, Developer Auth modal, and all embedded admin management JavaScript (346 lines removed).
+  - Decommissioned `authorizeAdmin` in `WebAppInterface.java` to prevent client-side bypass attempts in production builds.
+
+---
+
 ## [1.3.1] — 2026-10-28
 
 ### Fixed

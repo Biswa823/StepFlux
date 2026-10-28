@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StepFlux — Admin Command Operations</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            volt: '#D4FF00',
+                            voltHover: '#BCE600',
+                            dark: '#0A0E17',
+                            card: '#111827',
+                            surface: '#1F2937',
+                            border: '#374151',
+                            muted: '#9CA3AF'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['Space Mono', 'monospace']
+                    }
+                }
+            }
+        };
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+          integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Firebase SDK (Compat) -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <style>
+        body {
+            background-color: #0A0E17;
+            color: #F3F4F6;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .glow-volt {
+            box-shadow: 0 0 25px rgba(212, 255, 0, 0.15);
+        }
+        .glow-volt-sm {
+            box-shadow: 0 0 10px rgba(212, 255, 0, 0.3);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0E17;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1F2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #374151;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-brand-dark antialiased">
+
+    <!-- ==================== AUTH GATE (LOGIN SCREEN) ==================== -->
+    <div id="auth-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark">
+        <div class="relative w-full max-w-md p-8 bg-brand-card rounded-2xl border border-brand-border glow-volt shadow-2xl flex flex-col items-center text-center">
+            <!-- App Icon / Badge -->
+            <div class="w-16 h-16 rounded-2xl bg-brand-volt/10 border border-brand-volt/30 flex items-center justify-center mb-4 text-brand-volt text-2xl font-black">
+                <i class="fa-solid fa-person-walking"></i>
+            </div>
+            
+            <h1 class="text-2xl font-extrabold tracking-tight text-white mb-1">StepFlux Admin Portal</h1>
+            <p class="text-sm text-brand-muted mb-6">Restricted administrative access for StepFlux Operations</p>
+
+            <!-- Error banner -->
+            <div id="auth-error-banner" class="hidden w-full mb-4 p-3 rounded-xl bg-red-950/50 border border-red-500/40 text-red-300 text-xs text-left flex items-start gap-2">
+                <i class="fa-solid fa-triangle-exclamation text-red-400 mt-0.5"></i>
+                <span id="auth-error-text">Authentication failed.</span>
+            </div>
+
+            <!-- Google Sign-in Button -->
+            <button id="btn-google-login" onclick="loginWithGoogle()" class="w-full py-3.5 px-4 bg-white hover:bg-gray-100 text-gray-900 rounded-xl font-bold flex items-center justify-center gap-3 transition-all transform active:scale-95 shadow-md mb-4">
+                <svg class="w-5 h-5" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                </svg>
+                <span>Sign in with Google Admin</span>
+            </button>
+
+            <!-- Divider -->
+            <div class="w-full flex items-center my-3">
+                <div class="flex-grow border-t border-brand-border"></div>
+                <span class="px-3 text-xs uppercase tracking-wider text-brand-muted font-mono">Or Passcode</span>
+                <div class="flex-grow border-t border-brand-border"></div>
+            </div>
+
+            <!-- Passcode Form -->
+            <div class="w-full flex flex-col gap-2">
+                <label for="admin-passcode-input" class="text-xs text-brand-muted text-left font-mono">Master Security Passcode</label>
+                <div class="relative">
+                    <input type="password" id="admin-passcode-input" maxlength="10" placeholder="••••••"
+                           class="w-full bg-brand-surface border border-brand-border rounded-xl px-4 py-3 text-center text-lg tracking-widest text-white focus:outline-none focus:border-brand-volt font-mono"
+                           onkeydown="if(event.key === 'Enter') loginWithPasscode()">
+                </div>
+                <button onclick="loginWithPasscode()" class="w-full mt-2 py-3 bg-brand-volt hover:bg-brand-voltHover text-brand-dark rounded-xl font-bold uppercase tracking-wide text-xs transition-all active:scale-95 glow-volt-sm">
+                    Verify & Access
+                </button>
+            </div>
+
+            <p class="text-[11px] text-gray-500 mt-6">
+                Authorized Admin: <span class="font-mono text-gray-400">admin@example.com</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN DASHBOARD LAYOUT ==================== -->
+    <div id="dashboard-app" class="hidden min-h-screen flex flex-col">
+        <!-- Top Navigation Bar -->
+        <header class="sticky top-0 z-40 bg-brand-card/90 backdrop-blur-md border-b border-brand-border px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-xl bg-brand-volt/10 border border-brand-volt/40 flex items-center justify-center text-brand-volt text-lg font-bold">
+                    <i class="fa-solid fa-person-walking"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-lg font-extrabold text-white tracking-tight">StepFlux</span>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-brand-volt/20 text-brand-volt border border-brand-volt/30">ADMIN V2.0</span>
+                    </div>
+                    <p class="text-xs text-brand-muted">Walk-to-Earn Store Redemptions & Operations</p>
+                </div>
+            </div>
+
+            <!-- Right Controls: Status & User Info -->
+            <div class="flex items-center gap-4">
+                <button onclick="refreshData()" class="p-2.5 rounded-xl bg-brand-surface hover:bg-gray-700 text-gray-300 hover:text-white transition-all text-sm" title="Refresh Live Data" aria-label="Refresh Data">
+                    <i id="refresh-icon" class="fa-solid fa-arrows-rotate"></i>
+                </button>
+
+                <div class="h-6 w-px bg-brand-border hidden sm:block"></div>
+
+                <!-- Admin Profile Card -->
+                <div class="flex items-center gap-3 bg-brand-surface/60 border border-brand-border px-3 py-1.5 rounded-xl">
+                    <div class="w-8 h-8 rounded-full bg-brand-volt/20 border border-brand-volt text-brand-volt flex items-center justify-center font-bold text-xs" id="admin-avatar-initials">
+                        A
+                    </div>
+                    <div class="text-left hidden md:block">
+                        <p class="text-xs font-bold text-white truncate max-w-[150px]" id="admin-display-name">Admin</p>
+                        <p class="text-[10px] font-mono text-brand-muted truncate max-w-[150px]" id="admin-email-text">admin@example.com</p>
+                    </div>
+                </div>
+
+                <!-- Logout Button -->
+                <button onclick="handleLogout()" class="px-3.5 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-400 text-xs font-bold flex items-center gap-2 transition-all">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span class="hidden sm:inline">Logout</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="flex-grow p-6 max-w-7xl w-full mx-auto flex flex-col gap-6">
+
+            <!-- KPI Metric Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Pending Claims Card -->
+                <div class="bg-brand-card p-5 rounded-2xl border border-brand-border relative overflow-hidden flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs uppercase font-mono tracking-wider text-brand-muted">Pending Claims</span>
+                        <div class="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-baseline gap-2">
+                            <span id="kpi-pending-count" class="text-3xl font-extrabold text-amber-400 font-mono">0</span>
+                            <span class="text-xs text-brand-muted">waiting approval</span>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 h-1 bg-amber-500"></div>
+                </div>
+
+                <!-- Completed Redemptions -->
+                <div class="bg-brand-card p-5 rounded-2xl border border-brand-border relative overflow-hidden flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs uppercase font-mono tracking-wider text-brand-muted">Completed Claims</span>
+                        <div class="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-baseline gap-2">
+                            <span id="kpi-completed-count" class="text-3xl font-extrabold text-emerald-400 font-mono">0</span>
+                            <span class="text-xs text-brand-muted">delivered</span>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 h-1 bg-emerald-500"></div>
+                </div>
+
+                <!-- Total Registered Users -->
+                <div class="bg-brand-card p-5 rounded-2xl border border-brand-border relative overflow-hidden flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs uppercase font-mono tracking-wider text-brand-muted">Registered Walkers</span>
+                        <div class="w-8 h-8 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-baseline gap-2">
+                            <span id="kpi-users-count" class="text-3xl font-extrabold text-blue-400 font-mono">0</span>
+                            <span class="text-xs text-brand-muted">athletes</span>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 h-1 bg-blue-500"></div>
+                </div>
+
+                <!-- Total Walks / Volume -->
+                <div class="bg-brand-card p-5 rounded-2xl border border-brand-border relative overflow-hidden flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs uppercase font-mono tracking-wider text-brand-muted">Total Walks Logged</span>
+                        <div class="w-8 h-8 rounded-xl bg-brand-volt/10 text-brand-volt flex items-center justify-center">
+                            <i class="fa-solid fa-route"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-baseline gap-2">
+                            <span id="kpi-walks-count" class="text-3xl font-extrabold text-brand-volt font-mono">0</span>
+                            <span class="text-xs text-brand-muted">sessions</span>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 h-1 bg-brand-volt"></div>
+                </div>
+            </div>
+
+            <!-- Tab Navigation & Action Toolbar -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-brand-border pb-4">
+                <div class="flex items-center gap-2 bg-brand-card p-1.5 rounded-xl border border-brand-border">
+                    <button id="tab-btn-pending" onclick="switchTab('pending')" class="px-4 py-2 rounded-lg text-xs font-bold uppercase transition-all bg-brand-volt text-brand-dark flex items-center gap-2">
+                        <i class="fa-solid fa-bell"></i>
+                        <span>Pending Claims</span>
+                        <span id="tab-badge-pending" class="px-1.5 py-0.2 rounded-full text-[10px] bg-black text-brand-volt font-mono">0</span>
+                    </button>
+                    <button id="tab-btn-history" onclick="switchTab('history')" class="px-4 py-2 rounded-lg text-xs font-bold uppercase transition-all text-brand-muted hover:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-list-check"></i>
+                        <span>Redemption History</span>
+                    </button>
+                    <button id="tab-btn-users" onclick="switchTab('users')" class="px-4 py-2 rounded-lg text-xs font-bold uppercase transition-all text-brand-muted hover:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-user-group"></i>
+                        <span>User Database</span>
+                    </button>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative w-full sm:w-72">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 text-xs"></i>
+                    <input type="text" id="global-search-input" placeholder="Search user email or reward..."
+                           class="w-full bg-brand-card border border-brand-border rounded-xl pl-9 pr-4 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-brand-volt font-sans"
+                           oninput="filterRecords()">
+                </div>
+            </div>
+
+            <!-- ==================== TAB 1: PENDING REDEMPTIONS ==================== -->
+            <section id="tab-content-pending" class="flex flex-col gap-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                        Awaiting Voucher Fulfillment
+                    </h2>
+                    <span class="text-xs text-brand-muted font-mono" id="pending-items-summary">0 requests</span>
+                </div>
+
+                <!-- Empty State -->
+                <div id="pending-empty-state" class="hidden py-16 flex flex-col items-center justify-center bg-brand-card rounded-2xl border border-brand-border text-center">
+                    <div class="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-2xl mb-3">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-white">All Caught Up!</h3>
+                    <p class="text-xs text-brand-muted max-w-sm mt-1">There are no pending voucher requests. Walkers will appear here as soon as they claim gift cards.</p>
+                </div>
+
+                <!-- Grid of Pending Cards -->
+                <div id="pending-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Cards will be injected by JavaScript -->
+                </div>
+            </section>
+
+            <!-- ==================== TAB 2: REDEMPTION HISTORY ==================== -->
+            <section id="tab-content-history" class="hidden flex flex-col gap-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-sm font-bold uppercase tracking-wider text-white">All Audit Records</h2>
+                    <button onclick="exportRedemptionsCSV()" class="px-3 py-1.5 rounded-lg bg-brand-surface hover:bg-gray-700 text-xs text-gray-300 hover:text-white flex items-center gap-2 font-mono">
+                        <i class="fa-solid fa-file-csv"></i>
+                        <span>Export CSV</span>
+                    </button>
+                </div>
+
+                <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-brand-surface/60 text-brand-muted uppercase font-mono border-b border-brand-border">
+                                <tr>
+                                    <th class="px-4 py-3">Date</th>
+                                    <th class="px-4 py-3">User Email</th>
+                                    <th class="px-4 py-3">Reward Item</th>
+                                    <th class="px-4 py-3">SFX Cost</th>
+                                    <th class="px-4 py-3">Status</th>
+                                    <th class="px-4 py-3">Voucher Code</th>
+                                    <th class="px-4 py-3">PIN</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-table-body" class="divide-y divide-brand-border">
+                                <!-- Rows injected by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 3: USER DATABASE ==================== -->
+            <section id="tab-content-users" class="hidden flex flex-col gap-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-sm font-bold uppercase tracking-wider text-white">StepFlux Athletes</h2>
+                    <span class="text-xs text-brand-muted font-mono" id="users-count-summary">0 users</span>
+                </div>
+
+                <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-brand-surface/60 text-brand-muted uppercase font-mono border-b border-brand-border">
+                                <tr>
+                                    <th class="px-4 py-3">Walker</th>
+                                    <th class="px-4 py-3">Email</th>
+                                    <th class="px-4 py-3">Wallet Balance</th>
+                                    <th class="px-4 py-3">Streak</th>
+                                    <th class="px-4 py-3">Total Steps</th>
+                                    <th class="px-4 py-3">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-table-body" class="divide-y divide-brand-border">
+                                <!-- Users injected by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-auto border-t border-brand-border py-4 px-6 text-center text-xs text-gray-500 font-mono">
+            StepFlux Admin Command Center • Direct Cloud Firestore Realtime Sync • Project ID: <span class="text-gray-400">your-stepflux-project-id</span>
+        </footer>
+    </div>
+
+    <!-- ==================== LOGIC / FIREBASE CONTROLLER ==================== -->
+    <script>
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "YOUR_FIREBASE_WEB_API_KEY",
+            authDomain: "your-stepflux-project-id.firebaseapp.com",
+            projectId: "your-stepflux-project-id",
+            storageBucket: "your-stepflux-project-id.firebasestorage.app",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "1:YOUR_SENDER_ID:web:stepflux-admin-v2"
+        };
+
+        // Initialize Firebase
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        // Admin Security Specs
+        const ADMIN_EMAIL = "admin@example.com";
+        const ADMIN_UID = "YOUR_ADMIN_FIREBASE_UID";
+        const ADMIN_PASSCODE = "000000";
+
+        // Global State
+        let currentAdminUser = null;
+        let isPasscodeSession = false;
+        let redemptionsList = [];
+        let usersList = [];
+        let walksList = [];
+        let activeTab = 'pending';
+
+        // Check if session exists in sessionStorage
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedSession = sessionStorage.getItem('stepflux_admin_auth');
+            if (savedSession === 'passcode_verified') {
+                isPasscodeSession = true;
+                grantAdminAccess({ displayName: "Admin Master", email: ADMIN_EMAIL });
+                initDashboardSync();
+            } else {
+                auth.onAuthStateChanged((user) => {
+                    if (user) {
+                        if (user.email === ADMIN_EMAIL || user.uid === ADMIN_UID) {
+                            grantAdminAccess(user);
+                            initDashboardSync();
+                        } else {
+                            showAuthError(`Access Denied: ${user.email} is not authorized.`);
+                            auth.signOut();
+                        }
+                    }
+                });
+            }
+        });
+
+        // 1. Google Login
+        function loginWithGoogle() {
+            clearAuthError();
+            const provider = new firebase.auth.GoogleAuthProvider();
+            auth.signInWithPopup(provider)
+                .then((result) => {
+                    const user = result.user;
+                    if (user.email === ADMIN_EMAIL || user.uid === ADMIN_UID) {
+                        grantAdminAccess(user);
+                        initDashboardSync();
+                    } else {
+                        showAuthError(`Access Denied: ${user.email} is not the StepFlux Admin.`);
+                        auth.signOut();
+                    }
+                })
+                .catch((error) => {
+                    console.error("Google Login Error:", error);
+                    showAuthError(error.message || "Google sign-in was cancelled or failed.");
+                });
+        }
+
+        // 2. Passcode Fallback Login
+        function loginWithPasscode() {
+            clearAuthError();
+            const input = document.getElementById('admin-passcode-input').value.trim();
+            if (input === ADMIN_PASSCODE) {
+                isPasscodeSession = true;
+                sessionStorage.setItem('stepflux_admin_auth', 'passcode_verified');
+                grantAdminAccess({ displayName: "Admin Operations", email: ADMIN_EMAIL });
+                initDashboardSync();
+            } else {
+                showAuthError("Incorrect Admin Security Passcode! ❌");
+            }
+        }
+
+        function showAuthError(msg) {
+            const banner = document.getElementById('auth-error-banner');
+            const text = document.getElementById('auth-error-text');
+            text.innerText = msg;
+            banner.classList.remove('hidden');
+        }
+
+        function clearAuthError() {
+            document.getElementById('auth-error-banner').classList.add('hidden');
+        }
+
+        function grantAdminAccess(user) {
+            currentAdminUser = user;
+            document.getElementById('auth-screen').classList.add('hidden');
+            document.getElementById('dashboard-app').classList.remove('hidden');
+
+            document.getElementById('admin-display-name').innerText = user.displayName || "Admin";
+            document.getElementById('admin-email-text').innerText = user.email || ADMIN_EMAIL;
+            const initials = (user.displayName || "A").charAt(0).toUpperCase();
+            document.getElementById('admin-avatar-initials').innerText = initials;
+        }
+
+        function handleLogout() {
+            sessionStorage.removeItem('stepflux_admin_auth');
+            isPasscodeSession = false;
+            auth.signOut().then(() => {
+                location.reload();
+            });
+        }
+
+        // ==================== FIRESTORE REALTIME SYNC ====================
+        function initDashboardSync() {
+            // Listen to Redemptions
+            db.collection('redemptions')
+                .onSnapshot((snapshot) => {
+                    redemptionsList = [];
+                    snapshot.forEach((doc) => {
+                        redemptionsList.push({ id: doc.id, ...doc.data() });
+                    });
+
+                    // Sort by timestamp descending
+                    redemptionsList.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+                    renderKPIs();
+                    renderRedemptions();
+                }, (error) => {
+                    console.warn("Redemptions snapshot note:", error);
+                    // Fallback to one-time get if rules require
+                    db.collection('redemptions').limit(100).get().then(snap => {
+                        redemptionsList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                        renderKPIs();
+                        renderRedemptions();
+                    }).catch(e => console.error("Redemptions fetch error:", e));
+                });
+
+            // Listen to Users
+            db.collection('users')
+                .limit(100)
+                .onSnapshot((snapshot) => {
+                    usersList = [];
+                    snapshot.forEach((doc) => {
+                        usersList.push({ id: doc.id, ...doc.data() });
+                    });
+                    renderUsers();
+                    renderKPIs();
+                }, (error) => {
+                    console.warn("Users snapshot note:", error);
+                });
+
+            // Count walks
+            db.collection('walks')
+                .limit(200)
+                .get()
+                .then(snap => {
+                    walksList = snap.docs.map(d => d.data());
+                    document.getElementById('kpi-walks-count').innerText = walksList.length;
+                }).catch(e => console.warn("Walks count note:", e));
+        }
+
+        function refreshData() {
+            const icon = document.getElementById('refresh-icon');
+            icon.classList.add('fa-spin');
+            setTimeout(() => {
+                icon.classList.remove('fa-spin');
+            }, 800);
+            initDashboardSync();
+        }
+
+        // ==================== RENDERING LOGIC ====================
+        function renderKPIs() {
+            const pendingCount = redemptionsList.filter(r => r.status === 'pending').length;
+            const completedCount = redemptionsList.filter(r => r.status === 'completed').length;
+
+            document.getElementById('kpi-pending-count').innerText = pendingCount;
+            document.getElementById('kpi-completed-count').innerText = completedCount;
+            document.getElementById('tab-badge-pending').innerText = pendingCount;
+            document.getElementById('kpi-users-count').innerText = usersList.length;
+        }
+
+        function renderRedemptions() {
+            const pendingContainer = document.getElementById('pending-cards-grid');
+            const emptyState = document.getElementById('pending-empty-state');
+            const historyBody = document.getElementById('history-table-body');
+            const searchVal = document.getElementById('global-search-input').value.toLowerCase();
+
+            pendingContainer.innerHTML = '';
+            historyBody.innerHTML = '';
+
+            const pending = redemptionsList.filter(r => {
+                const matchStatus = (r.status === 'pending');
+                const matchSearch = !searchVal || 
+                    (r.userEmail && r.userEmail.toLowerCase().includes(searchVal)) ||
+                    (r.rewardName && r.rewardName.toLowerCase().includes(searchVal));
+                return matchStatus && matchSearch;
+            });
+
+            document.getElementById('pending-items-summary').innerText = `${pending.length} requests`;
+
+            if (pending.length === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                pending.forEach(item => {
+                    pendingContainer.appendChild(createPendingCard(item));
+                });
+            }
+
+            // Render History Table
+            const historyItems = redemptionsList.filter(r => {
+                return !searchVal || 
+                    (r.userEmail && r.userEmail.toLowerCase().includes(searchVal)) ||
+                    (r.rewardName && r.rewardName.toLowerCase().includes(searchVal)) ||
+                    (r.giftCode && r.giftCode.toLowerCase().includes(searchVal));
+            });
+
+            historyItems.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-brand-surface/40 transition-colors";
+                const dateStr = item.timestamp ? new Date(item.timestamp).toLocaleString() : 'N/A';
+                
+                let badgeClass = "bg-gray-800 text-gray-400";
+                if (item.status === 'completed') badgeClass = "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30";
+                if (item.status === 'pending') badgeClass = "bg-amber-500/20 text-amber-400 border border-amber-500/30";
+                if (item.status === 'rejected') badgeClass = "bg-red-500/20 text-red-400 border border-red-500/30";
+
+                tr.innerHTML = `
+                    <td class="px-4 py-3 font-mono text-gray-400 text-[11px]">${dateStr}</td>
+                    <td class="px-4 py-3 font-medium text-white">${escapeHtml(item.userEmail || item.userId || 'Guest')}</td>
+                    <td class="px-4 py-3 text-white font-semibold flex items-center gap-2">
+                        ${getBrandIcon(item.rewardName || '')}
+                        ${escapeHtml(item.rewardName || 'Reward')}
+                    </td>
+                    <td class="px-4 py-3 font-mono text-brand-volt">${item.sfxCost || 0} SFX</td>
+                    <td class="px-4 py-3">
+                        <span class="px-2 py-0.5 rounded text-[10px] font-mono uppercase font-bold ${badgeClass}">
+                            ${item.status || 'unknown'}
+                        </span>
+                    </td>
+                    <td class="px-4 py-3 font-mono text-white select-all">${item.giftCode ? escapeHtml(item.giftCode) : '-'}</td>
+                    <td class="px-4 py-3 font-mono text-gray-400 select-all">${item.pin ? escapeHtml(item.pin) : '-'}</td>
+                `;
+                historyBody.appendChild(tr);
+            });
+        }
+
+        function createPendingCard(item) {
+            const card = document.createElement('div');
+            card.className = "bg-brand-card border border-brand-border rounded-2xl p-5 flex flex-col justify-between shadow-lg hover:border-brand-volt/50 transition-all";
+            const dateStr = item.timestamp ? new Date(item.timestamp).toLocaleString() : 'Just now';
+
+            card.innerHTML = `
+                <div>
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-brand-surface flex items-center justify-center text-lg">
+                                ${getBrandIcon(item.rewardName || '')}
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-extrabold text-white">${escapeHtml(item.rewardName || 'Gift Card')}</h3>
+                                <p class="text-[11px] text-brand-muted font-mono">${dateStr}</p>
+                            </div>
+                        </div>
+                        <span class="px-2 py-1 rounded bg-brand-volt/10 border border-brand-volt/30 text-brand-volt font-mono text-xs font-bold">
+                            ${item.sfxCost || 0} SFX
+                        </span>
+                    </div>
+
+                    <div class="p-3 bg-brand-surface/70 rounded-xl border border-brand-border/60 flex flex-col gap-1 mb-4 text-xs font-mono">
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Claimant:</span>
+                            <span class="text-white truncate max-w-[180px]">${escapeHtml(item.userEmail || item.userId || 'User')}</span>
+                        </div>
+                        ${item.destination ? `
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Phone/UPI:</span>
+                            <span class="text-brand-volt">${escapeHtml(item.destination)}</span>
+                        </div>` : ''}
+                    </div>
+
+                    <!-- Fulfill Inputs -->
+                    <div class="flex flex-col gap-2 mb-4">
+                        <div>
+                            <label for="code-input-${item.id}" class="text-[10px] uppercase font-mono tracking-wider text-brand-muted block mb-1">Voucher / Card Code</label>
+                            <input type="text" id="code-input-${item.id}" placeholder="e.g. AMZN-9021-X489"
+                                   class="w-full bg-brand-surface border border-brand-border rounded-lg px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-brand-volt">
+                        </div>
+                        <div>
+                            <label for="pin-input-${item.id}" class="text-[10px] uppercase font-mono tracking-wider text-brand-muted block mb-1">Card PIN (Optional)</label>
+                            <input type="text" id="pin-input-${item.id}" placeholder="e.g. 4819"
+                                   class="w-full bg-brand-surface border border-brand-border rounded-lg px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-brand-volt">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-2 pt-2 border-t border-brand-border">
+                    <button onclick="approveClaim('${item.id}', '${item.userId}')" class="flex-1 py-2.5 bg-brand-volt hover:bg-brand-voltHover text-brand-dark rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all active:scale-95 shadow-sm">
+                        <i class="fa-solid fa-check"></i>
+                        <span>Fulfill & Send</span>
+                    </button>
+                    <button onclick="rejectClaim('${item.id}', '${item.userId}', ${item.sfxCost || 0})" class="px-3.5 py-2.5 bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-400 rounded-xl text-xs font-bold uppercase transition-all active:scale-95" title="Reject & Refund Coins">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            `;
+            return card;
+        }
+
+        function renderUsers() {
+            const body = document.getElementById('users-table-body');
+            body.innerHTML = '';
+            document.getElementById('users-count-summary').innerText = `${usersList.length} users`;
+
+            usersList.forEach(u => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-brand-surface/40 transition-colors";
+                const initial = (u.displayName || u.email || 'U').charAt(0).toUpperCase();
+
+                tr.innerHTML = `
+                    <td class="px-4 py-3 flex items-center gap-2">
+                        <div class="w-7 h-7 rounded-full bg-brand-surface flex items-center justify-center text-xs font-bold text-brand-volt">
+                            ${initial}
+                        </div>
+                        <span class="font-bold text-white">${escapeHtml(u.displayName || 'Walker')}</span>
+                    </td>
+                    <td class="px-4 py-3 font-mono text-gray-400 text-xs">${escapeHtml(u.email || u.id || '-')}</td>
+                    <td class="px-4 py-3 font-mono text-brand-volt font-bold">${u.walletBalance || 0} SFX</td>
+                    <td class="px-4 py-3 font-mono text-amber-400 font-bold">${u.currentStreak || 0} 🔥</td>
+                    <td class="px-4 py-3 font-mono text-gray-300">${(u.totalSteps || 0).toLocaleString()}</td>
+                    <td class="px-4 py-3">
+                        <button onclick="manualCreditPrompt('${u.id}', '${escapeHtml(u.email || 'User')}')" class="px-2.5 py-1 rounded-lg bg-brand-surface hover:bg-gray-700 text-[11px] font-mono text-gray-300">
+                            + Credit SFX
+                        </button>
+                    </td>
+                `;
+                body.appendChild(tr);
+            });
+        }
+
+        // ==================== ACTIONS: APPROVE / REJECT ====================
+        function approveClaim(redemptionId, userId) {
+            const codeEl = document.getElementById(`code-input-${redemptionId}`);
+            const pinEl = document.getElementById(`pin-input-${redemptionId}`);
+            const code = codeEl ? codeEl.value.trim() : '';
+            const pin = pinEl ? pinEl.value.trim() : '';
+
+            if (!code) {
+                alert("Please enter the Gift Card Voucher Code before approving!");
+                return;
+            }
+
+            if (!confirm(`Are you sure you want to approve this claim with code:
+${code}?`)) {
+                return;
+            }
+
+            const updates = {
+                status: 'completed',
+                giftCode: code,
+                pin: pin,
+                completedAt: Date.now(),
+                approvedBy: currentAdminUser ? (currentAdminUser.email || 'admin') : 'master_passcode'
+            };
+
+            db.collection('redemptions').document(redemptionId).update(updates)
+                .then(() => {
+                    alert("✔ Claim Successfully Approved & Gift Code Assigned!");
+                })
+                .catch((error) => {
+                    console.error("Error approving claim:", error);
+                    alert("Failed to update Firestore: " + error.message);
+                });
+        }
+
+        function rejectClaim(redemptionId, userId, sfxCost) {
+            const reason = prompt("Enter reason for rejection (optional):", "Invalid phone number or duplicate claim");
+            if (reason === null) return; // User cancelled
+
+            const updates = {
+                status: 'rejected',
+                rejectionReason: reason,
+                rejectedAt: Date.now()
+            };
+
+            db.collection('redemptions').document(redemptionId).update(updates)
+                .then(() => {
+                    // Refund SFX to user wallet if userId exists
+                    if (userId && sfxCost > 0) {
+                        const userRef = db.collection('users').document(userId);
+                        userRef.update({
+                            walletBalance: firebase.firestore.FieldValue.increment(sfxCost)
+                        }).catch(e => console.warn("Refund balance update note:", e));
+                    }
+                    alert("Claim rejected and coins refunded.");
+                })
+                .catch((error) => {
+                    console.error("Error rejecting claim:", error);
+                    alert("Failed to reject: " + error.message);
+                });
+        }
+
+        function manualCreditPrompt(userId, userEmail) {
+            const amtStr = prompt(`Enter SFX coins to credit to ${userEmail}:`, "50");
+            if (!amtStr) return;
+            const amt = parseFloat(amtStr);
+            if (isNaN(amt) || amt <= 0) {
+                alert("Invalid amount.");
+                return;
+            }
+            db.collection('users').document(userId).update({
+                walletBalance: firebase.firestore.FieldValue.increment(amt)
+            }).then(() => {
+                alert(`Successfully credited +${amt} SFX to ${userEmail}!`);
+            }).catch(e => alert("Error: " + e.message));
+        }
+
+        // ==================== NAVIGATION TABS ====================
+        function switchTab(tab) {
+            activeTab = tab;
+            const tabPending = document.getElementById('tab-btn-pending');
+            const tabHistory = document.getElementById('tab-btn-history');
+            const tabUsers = document.getElementById('tab-btn-users');
+
+            const contentPending = document.getElementById('tab-content-pending');
+            const contentHistory = document.getElementById('tab-content-history');
+            const contentUsers = document.getElementById('tab-content-users');
+
+            // Reset classes
+            const inactiveClass = "px-4 py-2 rounded-lg text-xs font-bold uppercase transition-all text-brand-muted hover:text-white flex items-center gap-2";
+            const activeClass = "px-4 py-2 rounded-lg text-xs font-bold uppercase transition-all bg-brand-volt text-brand-dark flex items-center gap-2";
+
+            tabPending.className = inactiveClass;
+            tabHistory.className = inactiveClass;
+            tabUsers.className = inactiveClass;
+
+            contentPending.classList.add('hidden');
+            contentHistory.classList.add('hidden');
+            contentUsers.classList.add('hidden');
+
+            if (tab === 'pending') {
+                tabPending.className = activeClass;
+                contentPending.classList.remove('hidden');
+            } else if (tab === 'history') {
+                tabHistory.className = activeClass;
+                contentHistory.classList.remove('hidden');
+            } else if (tab === 'users') {
+                tabUsers.className = activeClass;
+                contentUsers.classList.remove('hidden');
+            }
+        }
+
+        function filterRecords() {
+            renderRedemptions();
+        }
+
+        function exportRedemptionsCSV() {
+            if (!redemptionsList.length) {
+                alert("No records to export.");
+                return;
+            }
+            const headers = ["ID", "Date", "User Email", "Reward Name", "SFX Cost", "Status", "Gift Code", "PIN"];
+            const rows = redemptionsList.map(r => [
+                r.id,
+                r.timestamp ? new Date(r.timestamp).toISOString() : '',
+                `"${r.userEmail || r.userId || ''}"`,
+                `"${r.rewardName || ''}"`,
+                r.sfxCost || 0,
+                r.status || '',
+                `"${r.giftCode || ''}"`,
+                `"${r.pin || ''}"`
+            ]);
+
+            const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map(e => e.join(","))].join("\n");
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `stepflux_redemptions_${Date.now()}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+        }
+
+        // ==================== HELPERS ====================
+        function getBrandIcon(name) {
+            const lower = name.toLowerCase();
+            if (lower.includes('amazon')) return '<i class="fa-brands fa-amazon text-amber-400"></i>';
+            if (lower.includes('apple')) return '<i class="fa-brands fa-apple text-gray-200"></i>';
+            if (lower.includes('google') || lower.includes('play')) return '<i class="fa-brands fa-google-play text-blue-400"></i>';
+            if (lower.includes('flipkart')) return '<i class="fa-solid fa-bag-shopping text-yellow-400"></i>';
+            return '<i class="fa-solid fa-gift text-brand-volt"></i>';
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+    </script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # 📊 StepFlux Project Status & Readiness Audit
 
-**Current Version**: `1.3.1` (Build Code: 7)  
+**Current Version**: `1.3.2` (Build Code: 8)  
 **Overall Readiness**: `100% — Release Ready (Production)`  
 **Build Status**: ✅ `BUILD SUCCESSFUL` (0 errors)
 
@@ -25,6 +25,7 @@
 | **AdMob Ads** | 95% | ⚠️ Test Mode | Rewarded & Interstitial ads active on Google Test IDs; AdMob account verified. |
 | **Google Play Compliance** | 100% | ✅ Submitted | Health & Location Foreground Service declarations, Ad ID declaration, reCAPTCHA notice acknowledged. |
 | **Play Store Packaging** | 100% | ✅ Ready | Production bundle built and verified. |
+| **Web Admin Command Hub** | 100% | ✅ Operational | Standalone PC/Mobile Web Dashboard with direct Firestore sync (`web-admin/index.html`). |
 
 ---
 

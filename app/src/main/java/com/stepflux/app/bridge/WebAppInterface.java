@@ -1252,13 +1252,8 @@ public class WebAppInterface implements SensorEventListener {
 
     @JavascriptInterface
     public boolean authorizeAdmin(String pin) {
-        if (pin == null) return false;
-        String hashedInput = sha256(pin);
-        if ("YOUR_ADMIN_PASSCODE_SHA256_HASH".equalsIgnoreCase(hashedInput)) {
-            isAdminAuthorized = true;
-            Log.d(TAG, "Admin authorized successfully.");
-            return true;
-        }
+        // Admin system migrated to dedicated Web Admin Dashboard (Option 2)
+        Log.w(TAG, "In-app admin access has been decommissioned. Use StepFlux Web Admin Dashboard.");
         return false;
     }
 
