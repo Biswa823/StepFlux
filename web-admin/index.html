@@ -168,11 +168,7 @@
                     <span>Firebase Console Firestore Rule Update Recommended</span>
                 </div>
                 <p>Firestore returned <code class="bg-black/40 px-1 py-0.5 rounded font-mono text-amber-300">Missing or insufficient permissions</code> for collection queries. To view and approve all user redemptions from the web, ensure your Firestore rules in Firebase Console allow your Google Account:</p>
-                <pre class="bg-black/60 p-3 rounded-xl font-mono text-[11px] text-gray-300 overflow-x-auto select-all">function isAdmin() {
-  return request.auth != null &amp;&amp; (
-    request.auth.token.email in ["admin@example.com", "maintainer@example.com"]
-  );
-}</pre>
+                <p class="font-mono text-gray-400">Please verify your Firestore Security Rules in Firebase Console allow administrative access.</p>
             </div>
 
             <!-- KPI Metric Cards Grid -->
