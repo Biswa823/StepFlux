@@ -36,7 +36,7 @@ graph TD
     subgraph External_Cloud ["Cloud & External Services"]
         FirebaseAuth["Firebase Authentication (Google OAuth)"]
         Firestore["Cloud Firestore (NoSQL Database)"]
-        AdMob["Google AdMob SDK (Rewarded & Interstitial)"]
+        AdMob["Google AdMob SDK & Unity Ads Mediation\n(Rewarded, Interstitial, Banner)"]
         PlayBilling["Google Play In-App Billing (Subscriptions)"]
         OSMTiles["OpenStreetMap Tile Servers (Leaflet / osmdroid)"]
     end
@@ -131,3 +131,34 @@ sequenceDiagram
 1. **Guest Isolation**: When an unauthenticated user earns rewards, balances are preserved in local `SharedPreferences`. Once Google Sign-In is completed, `WebAppInterface.syncUserSessionWithFirestore()` automatically imports and merges the guest balance into the newly created Firestore user document.
 2. **UID-Partitioned Storage**: To prevent account leakage or balance poisoning on shared devices, all local keys are partitioned by UID (e.g., `wallet_balance_<uid>`, `daily_walk_earnings_sfx_<date>_<uid>`).
 3. **Anti-Clock Tampering**: When checking daily reward cooldowns and streak limits, the app verifies monotonic hardware uptime (`SystemClock.elapsedRealtime()`) against wall-clock time (`System.currentTimeMillis()`) to detect manual phone date manipulation.
+
+---
+
+## 4. Monetization & Mediation Architecture
+
+StepFlux implements an enterprise multi-network monetization pipeline leveraging **Google AdMob Mediation with Unity Ads**:
+
+```mermaid
+flowchart TD
+    App["StepFlux User Interaction"] --> AdController{"Ad Event Router"}
+    
+    AdController -->|User Click: Opt-In Reward| RewardedReq["Rewarded Video Request"]
+    AdController -->|Screen Open (50% Alternate)| InterstitialReq["Interstitial Request"]
+    AdController -->|Periodic Timer (2m-2m-4m)| InterstitialReq
+    AdController -->|Back Navigation (Occasional)| InterstitialReq
+    
+    RewardedReq --> MediationEngine["Google AdMob Mediation Core"]
+    InterstitialReq --> MediationEngine
+    
+    MediationEngine -->|Highest eCPM Bidding| AdMobNet["Google AdMob Network"]
+    MediationEngine -->|Highest eCPM Bidding / Fallback| UnityNet["Unity Ads Network (Game ID: YOUR_UNITY_GAME_ID)"]
+    
+    AdMobNet --> AdDisplay["Ad Display Surface"]
+    UnityNet --> AdDisplay
+    
+    AdDisplay -->|Completed Rewarded Video| CreditEngine["Native Coin Credit Engine (+1.0 / +5.0 SFX)"]
+    AdDisplay -->|Dismissed Interstitial| NavEngine["Proceed Screen Flow"]
+```
+
+- **Zero Unrewarded Rewarded Ads**: All Rewarded Ads are strictly opt-in and grant tangible SFX coins.
+- **Fail-Safe Mediation**: Unity Ads acts as both a competitive real-time bidder and a 100% fill-rate backstop.

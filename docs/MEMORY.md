@@ -87,3 +87,42 @@ This document contains persistent project context, critical IDs, credentials str
   - Strict zero-cookie policy on client devices.
   - Explicit DPDP Act 2023 opt-in checkbox on `stepflux_onboarding_login/code.html` required prior to Google OAuth login.
   - Device storage transparency badge displayed to all first-time visitors.
+
+---
+
+## 6. Advertising, Mediation & Monetization Identifiers
+
+### A. AdMob & Unity Ads Mediation Credentials:
+| Provider | Parameter | Value | Description |
+| :--- | :--- | :--- | :--- |
+| **Unity Ads** | Android Game ID | `YOUR_UNITY_GAME_ID` | Configured in Unity Cloud Dashboard (`StepFlux`) |
+| **Unity Ads** | Organization Core ID | `YOUR_UNITY_ORG_ID` | Account `Biswa8260` |
+| **Unity Ads** | Rewarded Placement | `BP_Rewarded_Android` | Opt-in Rewarded Video Placement |
+| **Unity Ads** | Interstitial Placement | `BP_Interstitial_Android` | Full-Screen Interstitial Placement |
+| **Unity Ads** | Banner Placement | `BP_Banner_Android` | 320x50 Banner Placement |
+| **Google AdMob** | Rewarded Ad Unit | `ca-app-pub-3940256099942544/5224354917` | Production unit (Test: `.../5224354917`) |
+| **Google AdMob** | Interstitial Ad Unit | `ca-app-pub-3940256099942544/1033173712` | Production unit (Test: `.../1033173712`) |
+| **Google AdMob** | Banner Ad Unit | `ca-app-pub-3940256099942544/6300978111` | Production unit (Test: `.../6300978111`) |
+| **Adapter Lib** | Google-Unity Adapter | `com.google.ads.mediation:unity:4.12.5.0` | Integrated in `app/build.gradle` |
+
+### B. Ad Serving Rules & Policies:
+1. **Opt-in Rewarded Ads (100% Policy Compliant):**
+   - Home Dashboard: Free Ad Reward card (+5.0 SFX).
+   - Wallet Screen: Daily Video Bonus card (+1.0 SFX, max 5 videos/day).
+   - Profile Screen: Cloud Backup Sync reward.
+   - Live Map: Optional 2X session steps coin boost.
+2. **Alternate Screen-Open Interstitial Rule (`opens % 2 == 1`):**
+   - Active across: `map`, `wallet`, `history`, `profile`.
+   - 1st open: Interstitial Ad shown.
+   - 2nd open: Interstitial Ad skipped.
+   - 3rd open: Interstitial Ad shown...
+   - Protected by 30-second anti-spam cooldown (`AD_COOLDOWN_MS = 30000`).
+3. **Occasional Back Navigation Ads:**
+   - 50% rate (`lastBackAdIndex % 2 == 1`) showing Interstitial Ad only with 30s cooldown.
+4. **Dynamic Periodic Ad Timer (2m -> 2m -> 4m Cadence):**
+   - Trigger 1: 2 minutes after launch.
+   - Trigger 2: 2 minutes after Trigger 1.
+   - Trigger 3: 4 minutes break after Trigger 2.
+   - Cycle continuously repeats during active app usage.
+5. **Premium Bypass:**
+   - `isPremium == true` suppresses 100% of all ads throughout the app.

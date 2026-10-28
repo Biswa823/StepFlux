@@ -89,3 +89,10 @@ gantt
 1. [ ] Replace AdMob test IDs with live production AdMob Ad Unit IDs in `app/src/main/res/values/strings.xml`.
 2. [ ] Generate signed release Android App Bundle (`./gradlew bundleRelease`).
 3. [ ] Upload `.aab` to Google Play Console Production track.
+
+### Sprint 9: Monetization, AdMob Policy & Unity Mediation (Completed: 2026-10-29)
+- [x] **AdMob Rewarded Ad Policy Fix**: Removed unauthorized automatic rewarded ads on screen transitions and back navigation.
+- [x] **Wallet Opt-in Daily Bonus**: Added "Daily Video Bonus" card (+1.0 SFX, max 5/day) with live countdown in `wallet_rewards/code.html`.
+- [x] **Alternate Screen-Open Interstitial Rule**: Configured 50% alternate open rule (`opens % 2 == 1`) across `map`, `wallet`, `history`, `profile`.
+- [x] **Dynamic Periodic Timer**: Upgraded static 6m timer to repeating 2m -> 2m -> 4m cadence.
+- [x] **Unity Ads Mediation Integration**: Added official adapter `com.google.ads.mediation:unity:4.12.5.0`, ProGuard keep rules, and registered Game ID `YOUR_UNITY_GAME_ID` with placements `BP_Rewarded_Android`, `BP_Interstitial_Android`, `BP_Banner_Android`.
