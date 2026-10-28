@@ -18,23 +18,16 @@ This starts a local server on `http://localhost:5050` and automatically opens yo
 npx serve web-admin -p 5050
 ```
 
-### Option C: Direct File Open
-Double click `index.html` to open directly in Google Chrome, Microsoft Edge, or any modern browser.
-
 ---
 
 ## 🔐 Authentication & Access Control
 
-Admin access is strictly gated via two layers:
+Admin access is strictly gated via **Firebase Authentication & Cloud Firestore Security Rules**:
 
 1. **Google Sign-In**:
-   - Authorized Admin Email: `admin@example.com`
-   - Authorized Admin UID: `YOUR_ADMIN_FIREBASE_UID`
-   - Any non-admin account is immediately rejected by Firebase rules and client gate.
-
-2. **Master Security Passcode**:
-   - Fallback Passcode: `000000`
-   - Used for quick local access or testing when OAuth domain redirect is not pre-whitelisted.
+   - Only the authenticated Administrator Google account is granted access.
+   - Any non-admin account is rejected at the Firestore server layer (`permission-denied`).
+   - Zero credentials, passwords, or emails are stored or hardcoded in frontend client code.
 
 ---
 
