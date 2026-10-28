@@ -29,6 +29,20 @@
 
 ---
 
+
+## 1.1 AdMob & Unity Ads Mediation Configuration
+
+| Provider | Parameter | Value |
+| :--- | :--- | :--- |
+| **Unity Ads** | Android Game ID | `YOUR_UNITY_GAME_ID` |
+| **Unity Ads** | Organization Core ID | `YOUR_UNITY_ORG_ID` |
+| **Unity Ads** | Rewarded Placement | `BP_Rewarded_Android` |
+| **Unity Ads** | Interstitial Placement | `BP_Interstitial_Android` |
+| **Unity Ads** | Banner Placement | `BP_Banner_Android` |
+| **Google AdMob** | Rewarded Ad Unit | `ca-app-pub-3940256099942544/5224354917` |
+| **Google AdMob** | Interstitial Ad Unit | `ca-app-pub-3940256099942544/1033173712` |
+| **Google AdMob** | Banner Ad Unit | `ca-app-pub-3940256099942544/6300978111` |
+
 ## 2. Verified Workflows
 
 1. **New User Onboarding**:
