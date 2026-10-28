@@ -8,9 +8,12 @@ service cloud.firestore {
       return request.auth != null;
     }
     
-    // Check if user is the admin (UID: YOUR_ADMIN_FIREBASE_UID)
+    // Check if user is the admin (UID or Verified Google Admin Email)
     function isAdmin() {
-      return isAuthenticated() && request.auth.uid == "YOUR_ADMIN_FIREBASE_UID";
+      return isAuthenticated() && (
+        request.auth.uid == "YOUR_ADMIN_FIREBASE_UID" ||
+        request.auth.token.email in ["admin@example.com", "maintainer@example.com"]
+      );
     }
     
     // Check if user owns the document

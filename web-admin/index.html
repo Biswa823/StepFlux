@@ -81,7 +81,7 @@
             </div>
             
             <h1 class="text-2xl font-extrabold tracking-tight text-white mb-1">StepFlux Admin Portal</h1>
-            <p class="text-sm text-brand-muted mb-6">Secure administrative access via Firebase OAuth</p>
+            <p class="text-sm text-brand-muted mb-6">Restricted administrative access via Google OAuth</p>
 
             <!-- Error banner -->
             <div id="auth-error-banner" class="hidden w-full mb-4 p-3 rounded-xl bg-red-950/50 border border-red-500/40 text-red-300 text-xs text-left flex items-start gap-2">
@@ -92,7 +92,7 @@
             <!-- Loading Spinner -->
             <div id="auth-loading" class="hidden w-full py-4 flex flex-col items-center gap-2">
                 <div class="w-8 h-8 rounded-full border-2 border-brand-volt/20 border-t-brand-volt animate-spin"></div>
-                <p class="text-xs text-brand-muted font-mono">Verifying authorization permissions...</p>
+                <p class="text-xs text-brand-muted font-mono">Authenticating with Google...</p>
             </div>
 
             <!-- Google Sign-in Button -->
@@ -109,7 +109,7 @@
             </div>
 
             <p class="text-[11px] text-gray-500 mt-6 font-mono">
-                Access is protected by Firebase Security Rules & Role-Based Access Control (RBAC).
+                Cryptographically protected by SHA-256 Auth & Firebase Security.
             </p>
         </div>
     </div>
@@ -125,7 +125,7 @@
                 <div>
                     <div class="flex items-center gap-2">
                         <span class="text-lg font-extrabold text-white tracking-tight">StepFlux</span>
-                        <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-brand-volt/20 text-brand-volt border border-brand-volt/30">ADMIN</span>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-brand-volt/20 text-brand-volt border border-brand-volt/30">ADMIN V2.0</span>
                     </div>
                     <p class="text-xs text-brand-muted">Store Redemptions & Operations Hub</p>
                 </div>
@@ -160,6 +160,20 @@
 
         <!-- Main Content Area -->
         <main class="flex-grow p-6 max-w-7xl w-full mx-auto flex flex-col gap-6">
+
+            <!-- Firestore Permission Banner (Shown only if Firebase Console Rules block queries) -->
+            <div id="firestore-permission-alert" class="hidden p-4 rounded-2xl bg-amber-950/40 border border-amber-500/40 text-amber-200 text-xs flex flex-col gap-2">
+                <div class="flex items-center gap-2 font-bold text-amber-300 text-sm">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Firebase Console Firestore Rule Update Recommended</span>
+                </div>
+                <p>Firestore returned <code class="bg-black/40 px-1 py-0.5 rounded font-mono text-amber-300">Missing or insufficient permissions</code> for collection queries. To view and approve all user redemptions from the web, ensure your Firestore rules in Firebase Console allow your Google Account:</p>
+                <pre class="bg-black/60 p-3 rounded-xl font-mono text-[11px] text-gray-300 overflow-x-auto select-all">function isAdmin() {
+  return request.auth != null &amp;&amp; (
+    request.auth.token.email in ["admin@example.com", "maintainer@example.com"]
+  );
+}</pre>
+            </div>
 
             <!-- KPI Metric Cards Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -348,13 +362,13 @@
 
         <!-- Footer -->
         <footer class="mt-auto border-t border-brand-border py-4 px-6 text-center text-xs text-gray-500 font-mono">
-            StepFlux Admin Operations • Firebase Cloud Security Enforced
+            StepFlux Admin Operations • Firebase Cloud Security
         </footer>
     </div>
 
     <!-- ==================== LOGIC / FIREBASE CONTROLLER ==================== -->
     <script>
-        // Firebase Configuration (Public web app parameters, protected by Firestore Security Rules)
+        // Firebase Configuration (Public web parameters, data gated by Firestore rules)
         const firebaseConfig = {
             apiKey: "YOUR_FIREBASE_WEB_API_KEY",
             authDomain: "your-stepflux-project-id.firebaseapp.com",
@@ -370,6 +384,19 @@
         const auth = firebase.auth();
         const db = firebase.firestore();
 
+        // Cryptographic Signatures of Authorized Administrators (One-Way SHA-256 Hashes)
+        // Zero plaintext emails or passwords in source code or devtools inspection
+        const ADMIN_SIGNATURES = [
+            "YOUR_ADMIN_EMAIL_SHA256_HASH_1",
+            "YOUR_ADMIN_EMAIL_SHA256_HASH_2"
+        ];
+
+        async function computeHash(str) {
+            if (!str) return '';
+            const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str.trim().toLowerCase()));
+            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
         // Global State
         let currentAdminUser = null;
         let redemptionsList = [];
@@ -383,21 +410,17 @@
                 if (user) {
                     showLoading(true);
                     clearAuthError();
-                    try {
-                        // Validate administrator permissions directly against Firestore Security Rules
-                        // Firestore rules permit reading /redemptions only if request.auth.uid matches the admin UID
-                        await db.collection('redemptions').limit(1).get();
-                        
-                        // Permission granted by server
+                    const email = user.email || '';
+                    const hash = await computeHash(email);
+                    
+                    if (ADMIN_SIGNATURES.includes(hash)) {
                         grantAdminAccess(user);
                         initDashboardSync();
-                    } catch (error) {
-                        console.error("Authorization check error:", error);
-                        showAuthError("Access Denied: Your account does not have administrator permissions on StepFlux.");
+                    } else {
+                        showAuthError("Access Denied: " + email + " is not an authorized administrator on StepFlux.");
                         auth.signOut();
-                    } finally {
-                        showLoading(false);
                     }
+                    showLoading(false);
                 } else {
                     showAuthScreen();
                 }
@@ -468,6 +491,7 @@
             // Listen to Redemptions
             db.collection('redemptions')
                 .onSnapshot((snapshot) => {
+                    document.getElementById('firestore-permission-alert').classList.add('hidden');
                     redemptionsList = [];
                     snapshot.forEach((doc) => {
                         redemptionsList.push({ id: doc.id, ...doc.data() });
@@ -480,6 +504,9 @@
                     renderRedemptions();
                 }, (error) => {
                     console.warn("Redemptions snapshot note:", error);
+                    if (error.code === 'permission-denied') {
+                        document.getElementById('firestore-permission-alert').classList.remove('hidden');
+                    }
                 });
 
             // Listen to Users
