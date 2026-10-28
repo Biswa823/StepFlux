@@ -17,6 +17,13 @@ All notable changes to the **StepFlux** project are documented in this file.
   - Added dedicated, stylish opt-in card in the StepFlux Wallet: *"Daily Video Bonus: Watch sponsor video & get instant coins (+1.0 SFX)"*.
   - Configured daily limit of 5 rewarded videos per user per day with live counter and completion status.
   - Added overloaded `showRewardedAd(amount, title)` in `MainActivity.java` and `triggerRewardedAdWithReward(amount, title)` in `WebAppInterface.java` for secure coin crediting and instant UI wallet refresh.
+- **Alternate Screen-Open Interstitial Ad Rule (Map, Wallet, History, Profile)**:
+  - Implemented 50% alternate screen-open rule (`opens % 2 == 1`):
+    - 1st open: Interstitial Ad shown.
+    - 2nd open: Interstitial Ad skipped.
+    - 3rd open: Interstitial Ad shown...
+  - Supported across all major screens (`wallet`, `map`, `history`, `profile`) with 30-second anti-spam cooldown protection.
+  - Configured occasional interstitial ads on back navigation (`lastBackAdIndex % 2 == 1`) without affecting smooth page transitions.
 
 ---
 

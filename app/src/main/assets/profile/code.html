@@ -1345,6 +1345,11 @@
             loadUserProfile();
             setupPremiumFeatures();
             initThemeState();
+
+            // Screen-open alternate Interstitial ad (1st open = ad, 2nd open = skip, 3rd open = ad...)
+            if (window.StepFlux && typeof StepFlux.showScreenInterstitialAd === 'function') {
+                StepFlux.showScreenInterstitialAd('profile');
+            }
         </script>
 </body>
 

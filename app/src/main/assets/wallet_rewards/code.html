@@ -2271,7 +2271,10 @@
             initWallet();
             setupPremiumFeatures();
 
-            // Screen-open auto rewarded ad removed for AdMob policy compliance (opt-in only)
+            // Screen-open alternate Interstitial ad (1st open = ad, 2nd open = skip, 3rd open = ad...)
+            if (window.StepFlux && typeof StepFlux.showScreenInterstitialAd === 'function') {
+                StepFlux.showScreenInterstitialAd('wallet');
+            }
 
             // Universal Back/Navigation Ad Interception
             let pendingNavigationUrl = null;

@@ -2206,18 +2206,18 @@ public class WebAppInterface implements SensorEventListener {
                 return;
             }
 
-            if ("history".equals(screenName)) {
-                // 50% rate, not consecutive
-                int opens = screenOpenCounts.containsKey(screenName) ? screenOpenCounts.get(screenName) : 0;
-                opens++;
-                screenOpenCounts.put(screenName, opens);
+            String safeName = (screenName != null && !screenName.trim().isEmpty()) ? screenName.trim() : "general";
+            int opens = screenOpenCounts.containsKey(safeName) ? screenOpenCounts.get(safeName) : 0;
+            opens++;
+            screenOpenCounts.put(safeName, opens);
 
-                if (opens % 2 == 1) { // Every other open
-                    lastAdShownTimestamp = now;
-                    activity.showScreenInterstitialAd(screenName);
-                } else {
-                    Log.d("StepFlux_Ads", "History open ad skipped (50% frequency rule)");
-                }
+            // Alternate open rule: 1st open = Ad, 2nd open = Skip, 3rd open = Ad, 4th open = Skip...
+            if (opens % 2 == 1) {
+                lastAdShownTimestamp = now;
+                activity.showScreenInterstitialAd(safeName);
+                Log.d("StepFlux_Ads", safeName + " screen open #" + opens + " -> Showing Interstitial Ad");
+            } else {
+                Log.d("StepFlux_Ads", safeName + " screen open #" + opens + " -> Skipped (alternate open rule)");
             }
         });
     }

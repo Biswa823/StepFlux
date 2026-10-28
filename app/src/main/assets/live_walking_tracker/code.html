@@ -1457,7 +1457,10 @@
 
         // Initialize with Native Bridge if available
         if (window.StepFlux) {
-            // Screen-open auto rewarded ad removed for AdMob policy compliance (opt-in only)
+            // Screen-open alternate Interstitial ad (1st open = ad, 2nd open = skip, 3rd open = ad...)
+            if (typeof StepFlux.showScreenInterstitialAd === 'function') {
+                StepFlux.showScreenInterstitialAd('map');
+            }
             stepsBeforeSession = StepFlux.getStepCount();
             StepFlux.startGPS();
             StepFlux.resetSteps();
