@@ -880,8 +880,7 @@
                         let currentBalance = Number.parseFloat(localStorage.getItem('wallet_balance_sim') || '0');
                         let bonus = milestone.steps === 5000 ? 50 : 100;
                         localStorage.setItem('wallet_balance_sim', (currentBalance + bonus).toString());
-                        const balanceVal = document.getElementById('wallet-balance');
-                        if (balanceVal) balanceVal.textContent = Math.round(currentBalance + bonus).toLocaleString();
+                        updateWalletDisplay(currentBalance + bonus);
                     }
                     modal.style.opacity = '0';
                     setTimeout(() => modal.remove(), 400);
@@ -975,11 +974,26 @@
             });
         }
 
+        // ==================== WALLET & BALANCE HELPER ====================
+        function updateWalletDisplay(balance) {
+            const balanceVal = document.getElementById('wallet-balance');
+            const currencyVal = document.getElementById('wallet-currency');
+            const num = Number.parseFloat(balance) || 0;
+            if (balanceVal) {
+                balanceVal.textContent = Math.round(num).toLocaleString('en-IN');
+            }
+            if (currencyVal) {
+                // Dynamically sync USD conversion (1 coin = $0.10)
+                currencyVal.textContent = `$${(num * 0.10).toFixed(2)}`;
+            }
+        }
+
         // ==================== WEEKLY BONUS ====================
         function claimWeeklyBonus() {
             if (isWeeklyBonusClaimed) return;
             isWeeklyBonusClaimed = true;
             localStorage.setItem('weeklyBonusClaimed', 'true');
+            localStorage.setItem('weeklyBonusClaimedTime', Date.now().toString());
 
             const balanceVal = document.getElementById('wallet-balance');
             let currentBalance = 0;
@@ -1025,7 +1039,7 @@
                 start += 5;
                 if (start >= targetBalance) { start = targetBalance; clearInterval(timer); }
                 if (counterText) counterText.textContent = Math.round(start).toLocaleString();
-                if (balanceVal) balanceVal.textContent = Math.round(start).toLocaleString();
+                updateWalletDisplay(start);
             }, 20);
 
             const overlay = document.getElementById('weekly-claimed-overlay');
@@ -1059,18 +1073,20 @@
                 name = nativeName.split(" ")[0];
 
                 const nativeBalance = StepFlux.getWalletBalance();
-                const balanceVal = document.getElementById('wallet-balance');
-                if (balanceVal) {
-                    balanceVal.textContent = Number.parseFloat(nativeBalance).toLocaleString('en-IN', { maximumFractionDigits: 0 });
-                }
+                updateWalletDisplay(nativeBalance);
             } else {
-                isWeeklyBonusClaimed = localStorage.getItem('weeklyBonusClaimed') === 'true';
+                const claimedTime = Number.parseInt(localStorage.getItem('weeklyBonusClaimedTime') || '0');
+                const now = Date.now();
+                if (claimedTime > 0 && (now - claimedTime < 86400000)) {
+                    isWeeklyBonusClaimed = true;
+                } else {
+                    isWeeklyBonusClaimed = localStorage.getItem('weeklyBonusClaimed') === 'true';
+                }
                 const isSimLoggedIn = localStorage.getItem('sim_logged_in') === 'true';
                 if (isSimLoggedIn) {
                     name = "Sim";
                     const simBalance = Number.parseFloat(localStorage.getItem('wallet_balance_sim') || '0');
-                    const balanceVal = document.getElementById('wallet-balance');
-                    if (balanceVal) balanceVal.textContent = Math.round(simBalance).toLocaleString();
+                    updateWalletDisplay(simBalance);
                 }
             }
 
@@ -1328,8 +1344,7 @@
             let balance = Number.parseFloat(localStorage.getItem('wallet_balance_sim') || '0');
             balance += amount;
             localStorage.setItem('wallet_balance_sim', balance);
-            const balanceVal = document.getElementById('wallet-balance');
-            if (balanceVal) balanceVal.textContent = Math.round(balance).toLocaleString();
+            updateWalletDisplay(balance);
             showToast(`Simulator: Added +${amount} SFX!`);
         }
 
@@ -1863,6 +1878,8 @@
         // ==================== INITIALIZATION ====================
         document.addEventListener('DOMContentLoaded', () => {
             window.syncProfileData = initDashboard;
+            window.initDashboard = initDashboard;
+            window.initWallet = initDashboard;
             initDashboard();
             setupPremiumFeatures();
             getStreakData();

@@ -4,6 +4,20 @@ All notable changes to the **StepFlux** project are documented in this file.
 
 ---
 
+## [1.3.1] — 2026-10-28
+
+### Fixed
+- **Guest Weekly Bonus Cooldown & State Persistence (`WebAppInterface.java` & `stepflux_dashboard/code.html`)**:
+  - Fixed a critical state bug where guest/unauthenticated users claiming the Weekly Bonus gift (+25 SFX) saw the "Claim" button re-appear upon navigating across screens or reopening the app.
+  - Corrected `WebAppInterface.isWeeklyBonusClaimed()` to check cooldown against `"guest"` SharedPreferences key (`last_streak_claim_guest`) when Firebase user is null, ensuring state persistence across activity lifecycles.
+  - Added seamless migration check so bonuses claimed as guest are preserved if the user logs in immediately afterward within the cooldown window.
+  - Synchronized browser fallback localStorage cooldown timestamp (`weeklyBonusClaimedTime`).
+- **Dynamic Wallet Balance Currency Sync (`stepflux_dashboard/code.html`)**:
+  - Fixed hardcoded `$2.50` badge in Dashboard header pill to dynamically calculate and display equivalent USD value (`num * $0.10`) whenever wallet balance updates (e.g. 50 SFX now shows `$5.00` in sync with reward store exchange rates).
+  - Registered `window.initDashboard` and `window.initWallet` bridge callbacks for real-time dashboard ledger refresh upon background claim events.
+
+---
+
 ## [1.3.0] — 2026-10-28
 
 ### Added & Enhanced

@@ -770,10 +770,13 @@ public class WebAppInterface implements SensorEventListener {
     @JavascriptInterface
     public boolean isWeeklyBonusClaimed() {
         FirebaseUser user = firebaseAuth.getCurrentUser();
-        if (user == null)
-            return false;
+        String uid = (user != null) ? user.getUid() : "guest";
         SharedPreferences prefs = activity.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        long lastClaimed = prefs.getLong("last_streak_claim_" + user.getUid(), 0);
+        long lastClaimed = prefs.getLong("last_streak_claim_" + uid, 0);
+        if (lastClaimed == 0 && user != null) {
+            // Also check if claimed as guest before login
+            lastClaimed = prefs.getLong("last_streak_claim_guest", 0);
+        }
         long now = System.currentTimeMillis();
         return (now - lastClaimed < 86400000L);
     }
@@ -850,6 +853,9 @@ public class WebAppInterface implements SensorEventListener {
 
         SharedPreferences prefs = activity.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
         long lastClaimed = prefs.getLong("last_streak_claim_" + uid, 0);
+        if (lastClaimed == 0 && user != null) {
+            lastClaimed = prefs.getLong("last_streak_claim_guest", 0);
+        }
         long now = System.currentTimeMillis();
 
         // Cooldown: 24 hours (86,400,000 milliseconds)
