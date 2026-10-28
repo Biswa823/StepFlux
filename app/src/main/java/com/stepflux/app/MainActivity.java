@@ -102,7 +102,13 @@ public class MainActivity extends AppCompatActivity {
             : "ca-app-pub-3940256099942544/6300978111"; // Real Banner
 
     private Handler adHandler = new Handler(Looper.getMainLooper());
-    private static final long AD_INTERVAL_MS = 360000; // Trigger ad every 6 minutes (between 5 and 7)
+    // Dynamic Periodic Ad Intervals: 2min -> 2min -> 4min cadence (repeating)
+    private static final long[] PERIODIC_AD_INTERVALS_MS = {
+            120000L, // 2 minutes (1st ad)
+            120000L, // 2 minutes (2nd ad)
+            240000L  // 4 minutes break, then repeat 2m -> 2m -> 4m...
+    };
+    private int periodicAdIndex = 0;
 
     // Google Play Billing
     private BillingClient billingClient;
@@ -133,13 +139,19 @@ public class MainActivity extends AppCompatActivity {
         public void run() {
             if (isPremium) {
                 Log.d("StepFlux_Ads", "User is premium. Skipping periodic interstitial ad.");
-                adHandler.postDelayed(this, AD_INTERVAL_MS);
+                long nextInterval = PERIODIC_AD_INTERVALS_MS[periodicAdIndex % PERIODIC_AD_INTERVALS_MS.length];
+                periodicAdIndex++;
+                adHandler.postDelayed(this, nextInterval);
                 return;
             }
-            Log.d("StepFlux_Ads", "Periodic ad interval triggered. Showing interstitial (no coin reward).");
+            Log.d("StepFlux_Ads", "Periodic ad interval triggered (step: " + periodicAdIndex + "). Showing interstitial (no coin reward).");
             showInterstitialAd();
-            // Schedule next periodic ad check
-            adHandler.postDelayed(this, AD_INTERVAL_MS);
+
+            // Schedule next periodic ad based on 2m -> 2m -> 4m cycle
+            long nextInterval = PERIODIC_AD_INTERVALS_MS[periodicAdIndex % PERIODIC_AD_INTERVALS_MS.length];
+            periodicAdIndex++;
+            adHandler.postDelayed(this, nextInterval);
+            Log.d("StepFlux_Ads", "Next periodic ad scheduled in: " + (nextInterval / 60000) + " minutes.");
         }
     };
 
@@ -993,13 +1005,16 @@ public class MainActivity extends AppCompatActivity {
 
     private void startAdTimer() {
         stopAdTimer();
+        periodicAdIndex = 0;
         // Pre-load ads so they are ready when timer triggers
         loadRewardedAd();
         if (!isPremium) {
             loadInterstitialAd();
-            // Schedule first check after 6 minutes
-            adHandler.postDelayed(adRunnable, AD_INTERVAL_MS);
-            Log.d("StepFlux_Ads", "Periodic interstitial ad timer started (no coin rewards).");
+            // Schedule first periodic check after 2 minutes (120,000 ms)
+            long firstInterval = PERIODIC_AD_INTERVALS_MS[0]; // 2 minutes
+            periodicAdIndex = 1;
+            adHandler.postDelayed(adRunnable, firstInterval);
+            Log.d("StepFlux_Ads", "Periodic interstitial ad timer started. First ad in: " + (firstInterval / 60000) + " minutes (2m-2m-4m cycle).");
         } else {
             Log.d("StepFlux_Ads", "User is premium. Skipping interstitial preloading and timer.");
         }
@@ -1007,7 +1022,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void stopAdTimer() {
         adHandler.removeCallbacks(adRunnable);
-        Log.d("StepFlux_Ads", "Periodic rewarded ad timer stopped.");
+        Log.d("StepFlux_Ads", "Periodic interstitial ad timer stopped.");
     }
 
     public void loadInterstitialAd() {

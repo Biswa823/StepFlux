@@ -24,6 +24,12 @@ All notable changes to the **StepFlux** project are documented in this file.
     - 3rd open: Interstitial Ad shown...
   - Supported across all major screens (`wallet`, `map`, `history`, `profile`) with 30-second anti-spam cooldown protection.
   - Configured occasional interstitial ads on back navigation (`lastBackAdIndex % 2 == 1`) without affecting smooth page transitions.
+- **Dynamic Periodic Interstitial Timer (2m -> 2m -> 4m Cadence)**:
+  - Replaced the static 6-minute timer with a repeating dynamic cadence:
+    - 2 minutes after launch: Ad #1
+    - 2 minutes later: Ad #2
+    - 4 minutes break: Ad #3
+    - Repeats 2m -> 2m -> 4m cycle continuously during active app sessions.
 
 ---
 
