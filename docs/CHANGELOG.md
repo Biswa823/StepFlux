@@ -4,6 +4,24 @@ All notable changes to the **StepFlux** project are documented in this file.
 
 ---
 
+## [1.4.0] — 2026-11-04
+
+### Removed (AdMob Rewarded Ads Permanently Decommissioned)
+- **Complete Rewarded Ad Codebase Removal**:
+  - Removed all `RewardedAd` imports, fields, loaders, and listeners from `MainActivity.java` (`loadRewardedAd`, `showRewardedAd`, `showRewardedAdForMultiplier`, `showBackupRewardedAd`).
+  - Removed rewarded ad JavaScript interfaces from `WebAppInterface.java` (`triggerRewardedAd`, `triggerRewardedAdWithReward`, `triggerRewardedAdForMultiplier`, `showBackupRewardedAd`, `showScreenRewardedAd`).
+  - Removed Daily Video Bonus Opt-In Card and associated JS logic from `wallet_rewards/code.html`.
+  - Removed Free Ad Reward Card and `openGoalsWithAd()` rewarded ad trigger from `stepflux_dashboard/code.html`.
+  - Removed backup rewarded ad trigger from `profile/code.html` (now completes backup directly without ad interruption).
+  - Updated `privacy_policy/code.html` to reflect AdMob usage strictly for Banner and Interstitial placements.
+- **Maintained Clean Interstitial & Banner Ad Experience**:
+  - Alternate screen-open interstitial ads (50% cadence, 30s cooldown).
+  - Dynamic periodic interstitial cadence (2m -> 2m -> 4m).
+  - Standard top banner ad.
+  - Premium users continue to experience zero ads across all screens.
+
+---
+
 ## [1.3.3] — 2026-10-29
 
 ### Fixed & Policy Compliance (Google AdMob)

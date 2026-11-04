@@ -37,8 +37,6 @@ import com.google.android.gms.ads.LoadAdError;
 import com.google.android.gms.ads.MobileAds;
 import com.google.android.gms.ads.interstitial.InterstitialAd;
 import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback;
-import com.google.android.gms.ads.rewarded.RewardedAd;
-import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback;
 import android.widget.FrameLayout;
 import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
@@ -86,11 +84,6 @@ public class MainActivity extends AppCompatActivity {
     private static final boolean USE_TEST_ADS = true;
 
     // Google AdMob Integration - Real vs Test Ad Unit IDs
-    private RewardedAd rewardedAd;
-    private static final String AD_UNIT_ID = USE_TEST_ADS
-            ? "ca-app-pub-3940256099942544/5224354917" // Test Rewarded
-            : "ca-app-pub-3940256099942544/5224354917"; // Real Rewarded
-
     private InterstitialAd interstitialAd;
     private static final String INTERSTITIAL_AD_UNIT_ID = USE_TEST_ADS
             ? "ca-app-pub-3940256099942544/1033173712" // Test Interstitial
@@ -256,7 +249,6 @@ public class MainActivity extends AppCompatActivity {
                 Log.d("StepFlux_Ads", "AdMob SDK Initialized in MainActivity.");
                 runOnUiThread(() -> {
                     loadInterstitialAd();
-                    loadRewardedAd();
                     loadBannerAd();
                 });
             });
@@ -288,7 +280,6 @@ public class MainActivity extends AppCompatActivity {
                         Log.d("StepFlux_Ads", "AdMob SDK Initialized in MainActivity.");
                         runOnUiThread(() -> {
                             loadInterstitialAd();
-                            loadRewardedAd();
                             loadBannerAd();
                         });
                     });
@@ -785,111 +776,7 @@ public class MainActivity extends AppCompatActivity {
 
     // ==================== Google AdMob Implementation ====================
 
-    public void loadRewardedAd() {
-        AdRequest adRequest = new AdRequest.Builder().build();
-        RewardedAd.load(this, AD_UNIT_ID, adRequest, new RewardedAdLoadCallback() {
-            @Override
-            public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
-                super.onAdFailedToLoad(loadAdError);
-                rewardedAd = null;
-                Log.d("StepFlux_Ads", "Rewarded ad failed to load: " + loadAdError.getMessage());
-            }
 
-            @Override
-            public void onAdLoaded(@NonNull RewardedAd ad) {
-                super.onAdLoaded(ad);
-                rewardedAd = ad;
-                Log.d("StepFlux_Ads", "Rewarded ad loaded successfully.");
-            }
-        });
-    }
-
-    public void showRewardedAd() {
-        showRewardedAd(5.0, "Free Ad Reward");
-    }
-
-    public void showRewardedAd(final double rewardAmount, final String rewardTitle) {
-        if (rewardedAd != null) {
-            runOnUiThread(() -> {
-                rewardedAd.setFullScreenContentCallback(new com.google.android.gms.ads.FullScreenContentCallback() {
-                    @Override
-                    public void onAdDismissedFullScreenContent() {
-                        super.onAdDismissedFullScreenContent();
-                        Log.d("StepFlux_Ads", "Rewarded ad dismissed (" + rewardTitle + ").");
-                        rewardedAd = null;
-                        loadRewardedAd();
-                    }
-
-                    @Override
-                    public void onAdFailedToShowFullScreenContent(@NonNull com.google.android.gms.ads.AdError adError) {
-                        super.onAdFailedToShowFullScreenContent(adError);
-                        Log.e("StepFlux_Ads", "Rewarded ad failed to show (" + rewardTitle + "): " + adError.getMessage());
-                        rewardedAd = null;
-                        loadRewardedAd();
-                    }
-                });
-
-                rewardedAd.show(MainActivity.this, rewardItem -> {
-                    Log.d("StepFlux_Ads", "User watched Rewarded Ad. Rewarding: " + rewardAmount + " (" + rewardTitle + ")");
-                    if (webAppInterface != null) {
-                        webAppInterface.addEarningWithTitle(rewardAmount, rewardTitle);
-                        Toast.makeText(MainActivity.this, rewardTitle + " Claimed! +" + rewardAmount + " SFX! 💰", Toast.LENGTH_LONG)
-                                .show();
-
-                        // Force refresh the frontend dashboards & wallets
-                        webView.evaluateJavascript("if(window.syncProfileData) { window.syncProfileData(); }", null);
-                        webView.evaluateJavascript("if(window.loadWalletData) { window.loadWalletData(); }", null);
-                    }
-                });
-            });
-        } else {
-            Log.d("StepFlux_Ads", "Rewarded ad was not ready yet. Preloading now.");
-            runOnUiThread(() -> Toast.makeText(MainActivity.this, "Ad is loading, please try again in a few seconds... ⏳", Toast.LENGTH_SHORT).show());
-            loadRewardedAd();
-        }
-    }
-
-    public void showRewardedAdForMultiplier() {
-        if (rewardedAd != null) {
-            runOnUiThread(() -> {
-                rewardedAd.setFullScreenContentCallback(new com.google.android.gms.ads.FullScreenContentCallback() {
-                    @Override
-                    public void onAdDismissedFullScreenContent() {
-                        super.onAdDismissedFullScreenContent();
-                        Log.d("StepFlux_Ads", "Multiplier rewarded ad dismissed.");
-                        rewardedAd = null;
-                        loadRewardedAd();
-                    }
-
-                    @Override
-                    public void onAdFailedToShowFullScreenContent(@NonNull com.google.android.gms.ads.AdError adError) {
-                        super.onAdFailedToShowFullScreenContent(adError);
-                        Log.e("StepFlux_Ads", "Multiplier rewarded ad failed to show: " + adError.getMessage());
-                        rewardedAd = null;
-                        loadRewardedAd();
-                    }
-                });
-
-                rewardedAd.show(MainActivity.this, rewardItem -> {
-                    Log.d("StepFlux_Ads", "User watched multiplier ad successfully.");
-                    if (webAppInterface != null) {
-                        webAppInterface.setSessionMultiplier(2.0);
-                        Toast.makeText(MainActivity.this, "2X Earnings Activated! 🚀", Toast.LENGTH_LONG).show();
-                        webView.evaluateJavascript("if (window.onMultiplierAdCompleted) { window.onMultiplierAdCompleted(2.0); }", null);
-                    }
-                });
-            });
-        } else {
-            Log.d("StepFlux_Ads", "Rewarded ad not ready for multiplier. Preloading.");
-            loadRewardedAd();
-            Toast.makeText(MainActivity.this, "Ad not ready yet. Please try again in a few seconds.", Toast.LENGTH_SHORT).show();
-        }
-    }
-
-    public void showScreenRewardedAd(final String screenName) {
-        // DEPRECATED for AdMob Policy Compliance: Rewarded Ads must be user opt-in with tangible rewards.
-        Log.d("StepFlux_Ads", "Screen open rewarded ad skipped for policy compliance: " + screenName);
-    }
 
     public void showScreenInterstitialAd(final String screenName) {
         if (isPremium) {
@@ -921,46 +808,6 @@ public class MainActivity extends AppCompatActivity {
         } else {
             Log.d("StepFlux_Ads", "Interstitial ad was not ready yet. Preloading now.");
             loadInterstitialAd();
-        }
-    }
-
-    public void showBackupRewardedAd() {
-        if (isPremium) {
-            Log.d("StepFlux_Ads", "User is premium. Skipping backup ad.");
-            webView.evaluateJavascript("if (window.onBackupAdCompleted) { window.onBackupAdCompleted(); }", null);
-            return;
-        }
-        if (rewardedAd != null) {
-            runOnUiThread(() -> {
-                rewardedAd.setFullScreenContentCallback(new com.google.android.gms.ads.FullScreenContentCallback() {
-                    @Override
-                    public void onAdDismissedFullScreenContent() {
-                        super.onAdDismissedFullScreenContent();
-                        Log.d("StepFlux_Ads", "Backup rewarded ad dismissed.");
-                        rewardedAd = null;
-                        loadRewardedAd();
-                        webView.evaluateJavascript("if (window.onBackupAdCompleted) { window.onBackupAdCompleted(); }", null);
-                    }
-
-                    @Override
-                    public void onAdFailedToShowFullScreenContent(@NonNull com.google.android.gms.ads.AdError adError) {
-                        super.onAdFailedToShowFullScreenContent(adError);
-                        Log.e("StepFlux_Ads", "Backup rewarded ad failed to show: " + adError.getMessage());
-                        rewardedAd = null;
-                        loadRewardedAd();
-                        webView.evaluateJavascript("if (window.onBackupAdCompleted) { window.onBackupAdCompleted(); }", null);
-                    }
-                });
-                
-                rewardedAd.show(MainActivity.this, rewardItem -> {
-                    // NO coin reward for backup ads — revenue only
-                    Log.d("StepFlux_Ads", "User watched backup rewarded ad. No coin reward (revenue only).");
-                });
-            });
-        } else {
-            Log.d("StepFlux_Ads", "Backup rewarded ad was not ready yet. Preloading and proceeding anyway.");
-            loadRewardedAd();
-            webView.evaluateJavascript("if (window.onBackupAdCompleted) { window.onBackupAdCompleted(); }", null);
         }
     }
 
@@ -1006,8 +853,6 @@ public class MainActivity extends AppCompatActivity {
     private void startAdTimer() {
         stopAdTimer();
         periodicAdIndex = 0;
-        // Pre-load ads so they are ready when timer triggers
-        loadRewardedAd();
         if (!isPremium) {
             loadInterstitialAd();
             // Schedule first periodic check after 2 minutes (120,000 ms)

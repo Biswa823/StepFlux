@@ -583,27 +583,6 @@
     </section>
     <!-- END: Target Milestones List -->
 
-    <!-- Free Ad Reward Card -->
-    <section class="px-5 mt-2">
-        <div id="ad-reward-card" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){if(window.StepFlux){StepFlux.triggerRewardedAd();}else{alert('AdMob Simulator: +5.0 SFX Added!');}}" onclick="if(window.StepFlux){StepFlux.triggerRewardedAd();}else{alert('AdMob Simulator: +5.0 SFX Added!');}" class="cursor-pointer bg-white/90 dark:bg-slate-900/80 frosted-glass rounded-2xl p-3.5 border border-slate-200/80 dark:border-white/10 shadow-scandi-sm flex items-center justify-between hover:border-brand-300 transition">
-            <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center text-sm">
-                    <i class="fa-solid fa-play"></i>
-                </div>
-                <div>
-                    <div class="flex items-center gap-2">
-                        <span class="text-xs font-bold text-slate-900 dark:text-white">Daily Ad Bonus</span>
-                        <span id="ad-claim-badge" class="text-[10px] font-extrabold text-brand-700 bg-brand-100 dark:bg-brand-900/50 dark:text-brand-300 px-1.5 py-0.2 rounded-full">+10 Coins</span>
-                    </div>
-                    <p id="ad-timer-text" class="text-[11px] text-slate-400 font-medium">Watch short clip to earn instant coins</p>
-                </div>
-            </div>
-            <div class="w-8 h-8 rounded-full bg-slate-100 dark:bg-white/5 flex items-center justify-center text-slate-600 dark:text-slate-300">
-                <i class="fa-solid fa-chevron-right text-xs"></i>
-            </div>
-        </div>
-    </section>
-
     <!-- Recent Activity Quick Preview Card -->
     <section class="px-5 mt-3 mb-6">
         <a id="recent-activity-card" href="../activity_history/code.html" class="cursor-pointer bg-white/90 dark:bg-slate-900/80 frosted-glass rounded-2xl p-3.5 border border-slate-200/80 dark:border-white/10 shadow-scandi-sm flex items-center justify-between hover:border-slate-300 transition">
@@ -714,13 +693,7 @@
         }
 
         function openGoalsWithAd() {
-            if (window.StepFlux) {
-                try {
-                    StepFlux.triggerRewardedAd();
-                } catch(e) {
-                    console.log('Rewarded ad error on goals:', e);
-                }
-            }
+            // Rewarded ads removed permanently
             openGoalsCustomizer();
         }
 

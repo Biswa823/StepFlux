@@ -1,6 +1,6 @@
 # 📊 StepFlux Project Status & Readiness Audit
 
-**Current Version**: `1.3.3` (Build Code: 9)  
+**Current Version**: `1.4.0` (Build Code: 10)  
 **Overall Readiness**: `100% — Release Ready (Production)`  
 **Build Status**: ✅ `BUILD SUCCESSFUL` (0 errors)
 
@@ -22,7 +22,7 @@
 | **Activity Report Downloader** | 100% | ✅ Tested | Printable HTML report saved to `Downloads/StepFlux/`. |
 | **Social Share & HD Card** | 100% | ✅ Tested | 1080x1080 Canvas card saved to Gallery; WhatsApp & system share active. |
 | **Dynamic Notifications** | 100% | ✅ Tested | Contextual alerts for walks, streak, goal progress with clear action. |
-| **AdMob Ads** | 100% | ✅ Policy Compliant | Rewarded ads 100% opt-in with user rewards; auto screen-open violations removed; Interstitial at natural walk completion. |
+| **AdMob Ads** | 100% | ✅ Policy Compliant | Rewarded ads permanently decommissioned; Clean Banner & Interstitial ads active with alternate open cadence & cooldown. |
 | **Google Play Compliance** | 100% | ✅ Submitted | Health & Location Foreground Service declarations, Ad ID declaration, reCAPTCHA notice acknowledged. |
 | **Play Store Packaging** | 100% | ✅ Ready | Production bundle built and verified. |
 | **Web Admin Command Hub** | 100% | ✅ Operational | Standalone PC/Mobile Web Dashboard with direct Firestore sync (`web-admin/index.html`). |

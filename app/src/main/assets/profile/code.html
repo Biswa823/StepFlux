@@ -1044,10 +1044,8 @@
                     }
                 };
 
-                // Show backup video ad (always, every click)
-                if (window.StepFlux) {
-                    StepFlux.showBackupRewardedAd();
-                } else {
+                // Proceed directly (rewarded ads removed)
+                if (window.onBackupAdCompleted) {
                     window.onBackupAdCompleted();
                 }
             };

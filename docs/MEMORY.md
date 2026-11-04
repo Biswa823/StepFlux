@@ -126,3 +126,9 @@ This document contains persistent project context, critical IDs, credentials str
    - Cycle continuously repeats during active app usage.
 5. **Premium Bypass:**
    - `isPremium == true` suppresses 100% of all ads throughout the app.
+
+### 4. AdMob & Monetization Policy (v1.4.0 Update)
+- **Rewarded Ads**: Permanently removed across the entire app (MainActivity, WebAppInterface, Wallet, Dashboard, Profile).
+- **Active Formats**: Banner Ads (top HUD) and Interstitial Ads (alternate 50% screen opens + periodic 2m-2m-4m cadence + back navigation).
+- **Anti-Spam Cooldown**: 30-second cooldown (`AD_COOLDOWN_MS = 30000`) protects all interstitial triggers.
+- **Premium Exemption**: `isPremium == true` completely suppresses all Banner and Interstitial ads.

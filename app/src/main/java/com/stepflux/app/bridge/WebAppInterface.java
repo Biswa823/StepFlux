@@ -1568,39 +1568,9 @@ public class WebAppInterface implements SensorEventListener {
 
     // ==================== UTILITY ====================
 
-    // Native only: called securely by MainActivity when rewarded ad is watched
-    public void setSessionMultiplier(double multiplier) {
-        if (multiplier == 1.0 || multiplier == 2.0) {
-            this.sessionMultiplier = multiplier;
-            Log.d(TAG, "Session multiplier set to: " + multiplier);
-        } else {
-            Log.w(TAG, "Invalid session multiplier attempted: " + multiplier + ". Capping to 1.0.");
-            this.sessionMultiplier = 1.0;
-        }
-    }
+    // Session multiplier locked to 1.0x (rewarded ad multiplier removed in v1.4.0)
 
-    @JavascriptInterface
-    public void triggerRewardedAdForMultiplier() {
-        activity.runOnUiThread(() -> {
-            activity.showRewardedAdForMultiplier();
-        });
-    }
-
-    @JavascriptInterface
-    public void triggerRewardedAd() {
-        activity.runOnUiThread(() -> {
-            activity.showRewardedAd();
-        });
-    }
-
-    @JavascriptInterface
-    public void triggerRewardedAdWithReward(final double amount, final String rewardTitle) {
-        activity.runOnUiThread(() -> {
-            double safeAmount = Math.min(Math.max(amount, 0.1), 10.0);
-            String safeTitle = (rewardTitle != null && !rewardTitle.trim().isEmpty()) ? rewardTitle.trim() : "Ad Bonus";
-            activity.showRewardedAd(safeAmount, safeTitle);
-        });
-    }
+    // Rewarded ads removed permanently (v1.4.0)
 
     @JavascriptInterface
     public void triggerInterstitialAd() {
@@ -2191,11 +2161,7 @@ public class WebAppInterface implements SensorEventListener {
     private int lastBackAdIndex = 0;
     private static final long AD_COOLDOWN_MS = 30000; // 30 seconds cooldown between ads
 
-    @JavascriptInterface
-    public void showScreenRewardedAd(final String screenName) {
-        // Disabled for AdMob policy compliance: Rewarded ads must be opt-in, not screen open.
-        Log.d("StepFlux_Ads", "showScreenRewardedAd disabled for compliance (" + screenName + ")");
-    }
+
 
     @JavascriptInterface
     public void showScreenInterstitialAd(final String screenName) {
@@ -2222,13 +2188,7 @@ public class WebAppInterface implements SensorEventListener {
         });
     }
 
-    @JavascriptInterface
-    public void showBackupRewardedAd() {
-        activity.runOnUiThread(() -> {
-            // Always shows, no frequency cap or cooldown!
-            activity.showBackupRewardedAd();
-        });
-    }
+
 
     @JavascriptInterface
     public void triggerBackNavigationAd() {
