@@ -4,6 +4,28 @@ All notable changes to the **StepFlux** project are documented in this file.
 
 ---
 
+## [1.4.1] — 2026-11-05
+
+### Added & UI Overhaul (Activity History Screen)
+- **Cybernetic Telemetry HUD & Dual Chrono-Gauges (`activity_history/code.html`)**:
+  - Implemented high-contrast, futuristic cockpit UI matching new design specifications.
+  - Added Dual Chrono-Gauges:
+    - **Total Distance Velocity Gauge**: Dynamic SVG circular arc tracking distance (km) and elapsed duration.
+    - **Active Burn Gauge**: Dynamic SVG circular arc tracking active calories (kcal) and SFX coin yield.
+  - **Temporal Scope Filtering**: Interactive `DAILY`, `WEEKLY`, and `MONTHLY` filter modes that dynamically recalculate metrics and filter walk sessions.
+  - **Velocity Spectrum 7-Day Horizon**: Mon-Sun step distribution bars dynamically rendered from hardware pedometer (`StepFlux.getStepCount()`) and historical session data, featuring active day accent glow and 10K threshold overlay.
+  - **Interactive Stride Ledger**:
+    - Holographic empty state pod with direct `START WALK NOW` ignition button.
+    - Dynamic session cards displaying walk index, distance, duration, burn, and SFX earned with `HISTORY ARCHIVE` expand/collapse toggle.
+  - **Full Activity Report Downloader (`downloadReport()`)**:
+    - Standalone printable HTML report with branded header, metric stats grid, session table, and direct download via `StepFlux.downloadReport()` or browser fallback.
+  - **Social Milestone Canvas Share Card (`shareActivity()` & `downloadShareCard()`)**:
+    - 1080x1080 HD graphic generator with gradient neon glow, milestone badges, distance, calories, steps, and direct WhatsApp, Instagram, X (Twitter), and System share bindings.
+  - **Safe AdMob Navigation**:
+    - Connected header back button to `navigateBack()` ensuring 50% alternate interstitial ad cadence and smooth page transitions.
+
+---
+
 ## [1.4.0] — 2026-11-04
 
 ### Removed (AdMob Rewarded Ads Permanently Decommissioned)

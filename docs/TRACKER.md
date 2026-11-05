@@ -12,7 +12,9 @@ This document tracks completed versions, feature statuses, and upcoming producti
 | **v1.0.4** | 5 | Jun 2026 | Play Console compliance updates, AdMob reward multipliers | Released |
 | **v1.0.6** | 7 | Jun 2026 | Foreground service doze stabilization, Google Play Billing | Released |
 | **v1.1.0** | 9 | Oct 2026 | Canvas 1080x1080 share card generator, MediaStore PDF reports | Staged |
-| **v1.1.1** | 11 | Oct 2026 | Play Integrity App Check, Firestore caching & .limit() scale | **Active Production** |
+| **v1.1.1** | 10 | Oct 2026 | Play Integrity App Check, Firestore caching & .limit() scale | Released |
+| **v1.4.1** | 11 | Nov 2026 | Activity History HUD overhaul: Dual Chrono-Gauges, 7-day velocity horizon, HD share card | **Active Production** |
+
 
 ---
 

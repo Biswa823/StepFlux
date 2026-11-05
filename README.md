@@ -19,6 +19,7 @@ The application combines a high-performance **Android Native Shell** (Sensors, F
 ## ✨ Core Features
 
 - 🚶 **Hardware Step Telemetry**: Direct sensor integration with `Sensor.TYPE_STEP_COUNTER` and `Sensor.TYPE_STEP_DETECTOR` fallback.
+- 📊 **Cybernetic Activity HUD**: Dual Chrono-Gauge telemetry meters, 7-day velocity horizon, printable HTML activity reports, and 1080x1080 HD milestone canvas share cards.
 - 🗺️ **Live GPS Route Mapping**: Powered by OpenStreetMap (`osmdroid`) with real-time polyline tracking, live speedometer, and search destination routing.
 - 🛡️ **Military-Grade Anti-Cheat**:
   - Pacing cadence limiter: Rejects unnatural frequencies (> 5 steps/sec).
@@ -29,7 +30,7 @@ The application combines a high-performance **Android Native Shell** (Sensors, F
 - 💰 **Gamified Reward Store**: Redeem SFX for Google Play Codes (₹10–₹250), Amazon Pay, Flipkart, Myntra, Ajio, Domino's, and instant brand coupons.
 - 💎 **Monetization & Mediation Engine**:
   - **Google AdMob + Unity Ads Mediation**: Dual ad network pipeline for 100% fill rate and maximized eCPM.
-  - **Opt-in Rewarded Ads**: Policy-compliant daily video bonus (+1.0 SFX in Wallet, +5.0 SFX on Dashboard).
+  - **Clean Monetization Experience**: Rewarded ads decommissioned for optimal user experience; non-intrusive top banner and alternate screen-open interstitial ads with 30s anti-spam protection.
   - **Alternate Screen-Open Interstitial Rule**: 50% frequency (1st open ad, 2nd open skip, 3rd open ad...) across Map, Wallet, History, and Profile.
   - **Dynamic Periodic Timer**: 2m ➔ 2m ➔ 4m cadence for non-intrusive session monetization.
   - **Google Play In-App Billing**: Pro/Premium ad-free subscription bypass.

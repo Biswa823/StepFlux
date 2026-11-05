@@ -1,6 +1,6 @@
 # 📊 StepFlux Project Status & Readiness Audit
 
-**Current Version**: `1.4.0` (Build Code: 10)  
+**Current Version**: `1.4.1` (Build Code: 11)  
 **Overall Readiness**: `100% — Release Ready (Production)`  
 **Build Status**: ✅ `BUILD SUCCESSFUL` (0 errors)
 
@@ -19,7 +19,7 @@
 | **Anti-Cheat Engine** | 100% | ✅ Tested | Cadence limiter, shaker filter, mock GPS blocker active. |
 | **Wallet & Rewards (Stitch)** | 100% | ✅ Tested | Stitch Speedometer Arc Dial HUD, Telemetry Pods, 100 SFX Pass Ticket, 3-Tier Store, zero logic changes. |
 | **Firestore Cloud Sync** | 100% | ✅ Tested | `users`, `walks`, `transactions`, `redemptions` active with offline cache. |
-| **Activity Report Downloader** | 100% | ✅ Tested | Printable HTML report saved to `Downloads/StepFlux/`. |
+| **Activity History & HUD** | 100% | ✅ Tested | Cybernetic Telemetry HUD, Dual Chrono-Gauges, 7-Day Velocity Spectrum, Stride Ledger, HD Share Card, HTML Report Downloader. |
 | **Social Share & HD Card** | 100% | ✅ Tested | 1080x1080 Canvas card saved to Gallery; WhatsApp & system share active. |
 | **Dynamic Notifications** | 100% | ✅ Tested | Contextual alerts for walks, streak, goal progress with clear action. |
 | **AdMob Ads** | 100% | ✅ Policy Compliant | Rewarded ads permanently decommissioned; Clean Banner & Interstitial ads active with alternate open cadence & cooldown. |

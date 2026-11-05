@@ -132,3 +132,9 @@ This document contains persistent project context, critical IDs, credentials str
 - **Active Formats**: Banner Ads (top HUD) and Interstitial Ads (alternate 50% screen opens + periodic 2m-2m-4m cadence + back navigation).
 - **Anti-Spam Cooldown**: 30-second cooldown (`AD_COOLDOWN_MS = 30000`) protects all interstitial triggers.
 - **Premium Exemption**: `isPremium == true` completely suppresses all Banner and Interstitial ads.
+
+### 5. Activity History Architecture (`activity_history/code.html` - v1.4.1)
+- **Dual Chrono-Gauge HUD**: Left dial tracks Total Distance (km) + time elapsed; Right dial tracks Active Burn (kcal) + SFX yield. Both use animated SVG circle tracks (`circumference: 251.2`).
+- **Temporal Filtering**: `Daily` (last 24h), `Weekly` (last 7d), `Monthly` (last 30d).
+- **7-Day Horizon**: Live sync with `StepFlux.getStepCount()` for today's active bar, calculating efficiency against daily 10K threshold.
+- **Reporting & Sharing**: Built-in 1080x1080 Canvas HD Share Card generator (`StepFlux.saveImageToGallery()`) and printable HTML report (`StepFlux.downloadReport()`).
