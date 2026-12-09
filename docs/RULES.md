@@ -25,7 +25,7 @@ These rules govern all code modifications, refactorings, and feature additions i
 2. **Immutable Price Whitelist:**
    - All reward costs (e.g., Amazon ₹50 = 500 SFX) are declared in `WebAppInterface.validateRewardPrice(...)`. Client-side values are treated as hints only.
 3. **Admin Privilege Verification:**
-   - Admin routes and Firestore operations must verify against both the admin passcode SHA-256 hash in Java AND the Admin UID (`YOUR_ADMIN_FIREBASE_UID`) in `firestore.rules`.
+   - Admin routes and Firestore operations must verify against both the SHA-256 signature verification AND the Admin UID in `firestore.rules`.
 
 ---
 

@@ -3,6 +3,16 @@ plugins {
     id 'com.google.gms.google-services'
 }
 
+def localProps = new Properties()
+def localPropsFile = rootProject.file("local.properties")
+if (localPropsFile.exists()) {
+    localProps.load(new FileInputStream(localPropsFile))
+}
+
+def getLocalProp = { String key, String fallback ->
+    return localProps.getProperty(key, fallback)
+}
+
 android {
     namespace 'com.stepflux.app'
     compileSdk 36
@@ -13,6 +23,10 @@ android {
         targetSdk 36
         versionCode 12
         versionName "1.1.2"
+
+        buildConfigField "String", "ADMOB_INTERSTITIAL_ID", "\"${getLocalProp('ADMOB_INTERSTITIAL_ID', 'ca-app-pub-3940256099942544/1033173712')}\""
+        buildConfigField "String", "ADMOB_BANNER_ID", "\"${getLocalProp('ADMOB_BANNER_ID', 'ca-app-pub-3940256099942544/6300978111')}\""
+        buildConfigField "String", "GOOGLE_WEB_CLIENT_ID", "\"${getLocalProp('GOOGLE_WEB_CLIENT_ID', 'YOUR_OAUTH_WEB_CLIENT_ID.apps.googleusercontent.com')}\""
     }
 
     buildTypes {
@@ -55,7 +69,7 @@ dependencies {
     // Google AdMob SDK
     implementation 'com.google.android.gms:play-services-ads:23.0.0'
 
-    // Google AdMob Unity Ads Mediation Adapter (Game ID: 800415899)
+    // Google AdMob Unity Ads Mediation Adapter
     implementation 'com.google.ads.mediation:unity:4.12.5.0'
 
     // Google Play Billing

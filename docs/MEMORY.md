@@ -6,29 +6,30 @@ This document contains persistent project context, critical IDs, credentials str
 
 ## 1. Application & Environment Identifiers
 
-| Parameter | Value | Notes |
-| :--- | :--- | :--- |
-| **App Name** | StepFlux | Move-to-Earn GPS Fitness App |
-| **Package Name** | `com.stepflux.app` | Target application ID |
-| **Version Code** | `11` | Current active code in `app/build.gradle` |
-| **Version Name** | `"1.1.1"` | Current semantic version |
-| **Target SDK** | `36` (Android 16 compliant) | Google Play Store requirements |
-| **Min SDK** | `24` (Android 7.0 Nougat) | Covers 98%+ active devices |
-| **Firebase Project** | `stepflux` | Firebase Console project ID |
+| Parameter            | Value                       | Notes                                     |
+| :------------------- | :-------------------------- | :---------------------------------------- |
+| **App Name**         | StepFlux                    | Move-to-Earn GPS Fitness App              |
+| **Package Name**     | `com.stepflux.app`          | Target application ID                     |
+| **Version Code**     | `11`                        | Current active code in `app/build.gradle` |
+| **Version Name**     | `"1.1.1"`                   | Current semantic version                  |
+| **Target SDK**       | `36` (Android 16 compliant) | Google Play Store requirements            |
+| **Min SDK**          | `24` (Android 7.0 Nougat)   | Covers 98%+ active devices                |
+| **Firebase Project** | `stepflux`                  | Firebase Console project ID               |
 
 ---
 
 ## 2. Admin & Security Credentials
 
 ### Admin Identity & Operations:
-- **Admin Email:** `admin@example.com`
-- **Admin Firebase UID:** `YOUR_ADMIN_FIREBASE_UID`
-- **Admin Passcode:** `000000` (SHA-256: `YOUR_ADMIN_PASSCODE_SHA256_HASH`)
+
+- **Admin Identity:** Verified via Google OAuth & SHA-256 signature list in gitignored `web-admin/firebase-config.js`
+- **Admin Firebase UID:** `YOUR_ADMIN_FIREBASE_UID` (configured locally in `firestore.rules`)
 - **Web Admin Portal:** Dedicated standalone dashboard located in `web-admin/index.html` (Run with `python server.py`).
 - **In-App Admin Removal:** In-app 5-tap profile picture admin shortcut and modal have been completely removed from `profile/code.html` and deactivated in `WebAppInterface.java` for full end-user security isolation.
 - **Permissions:** Admin has full read/write rights in `firestore.rules` over `redemptions`, `users`, `transactions`, and `walks` for support and refund reconciliation.
 
 ### Firebase App Check & Play Integrity:
+
 - **Provider:** Google Play Integrity API
 - **Console Status:** `✔ Registered`
 - **Debug Keystore SHA-256:**
@@ -55,15 +56,18 @@ This document contains persistent project context, critical IDs, credentials str
 ## 4. Key Architectural Patterns & Gotchas
 
 ### A. Hybrid Bridge Architecture (`WebAppInterface.java`)
+
 - The app uses an Android WebView loading local assets (`file:///android_asset/.../code.html`).
 - **Never rename or change `@JavascriptInterface` method signatures** without verifying all asset files (`stepflux_dashboard`, `live_walking_tracker`, `wallet_rewards`, `activity_history`, `profile`).
 - All JavaScript execution from Java must run on UI thread via `activity.runOnUiThread(() -> activity.executeJavaScript(...))`.
 
 ### B. Background Step Tracking (`StepCounterService.java`)
+
 - Doze mode kills standard background threads. Step counting MUST run in the Android Foreground Service with `step_counter_channel` and wake lock.
 - Local daily steps are stored in `SharedPreferences` under `today_accumulated_steps` and isolated by date `yyyy-MM-dd`.
 
 ### C. Reward Pricing Invariance
+
 - Never allow client JavaScript to declare reward coin costs.
 - Always use `WebAppInterface.validateRewardPrice(rewardName, claimedCost)` which references an immutable whitelist before calling Firestore.
 
@@ -93,19 +97,20 @@ This document contains persistent project context, critical IDs, credentials str
 ## 6. Advertising, Mediation & Monetization Identifiers
 
 ### A. AdMob & Unity Ads Mediation Credentials:
-| Provider | Parameter | Value | Description |
-| :--- | :--- | :--- | :--- |
-| **Unity Ads** | Android Game ID | `YOUR_UNITY_GAME_ID` | Configured in Unity Cloud Dashboard (`StepFlux`) |
-| **Unity Ads** | Organization Core ID | `YOUR_UNITY_ORG_ID` | Account `Biswa8260` |
-| **Unity Ads** | Rewarded Placement | `BP_Rewarded_Android` | Opt-in Rewarded Video Placement |
-| **Unity Ads** | Interstitial Placement | `BP_Interstitial_Android` | Full-Screen Interstitial Placement |
-| **Unity Ads** | Banner Placement | `BP_Banner_Android` | 320x50 Banner Placement |
-| **Google AdMob** | Rewarded Ad Unit | `ca-app-pub-3940256099942544/5224354917` | Production unit (Test: `.../5224354917`) |
-| **Google AdMob** | Interstitial Ad Unit | `ca-app-pub-3940256099942544/1033173712` | Production unit (Test: `.../1033173712`) |
-| **Google AdMob** | Banner Ad Unit | `ca-app-pub-3940256099942544/6300978111` | Production unit (Test: `.../6300978111`) |
-| **Adapter Lib** | Google-Unity Adapter | `com.google.ads.mediation:unity:4.12.5.0` | Integrated in `app/build.gradle` |
+
+| Provider         | Parameter              | Value                                     | Description                                      |
+| :--------------- | :--------------------- | :---------------------------------------- | :----------------------------------------------- |
+| **Unity Ads**    | Android Game ID        | `YOUR_UNITY_GAME_ID`                      | Configured in Unity Cloud Dashboard (`StepFlux`) |
+| **Unity Ads**    | Organization Core ID   | `YOUR_UNITY_ORG_ID`                       | Configured in Unity Cloud Dashboard              |
+| **Unity Ads**    | Rewarded Placement     | `BP_Rewarded_Android`                     | Legacy placement (decommissioned in v1.4.0)      |
+| **Unity Ads**    | Interstitial Placement | `BP_Interstitial_Android`                 | Full-Screen Interstitial Placement               |
+| **Unity Ads**    | Banner Placement       | `BP_Banner_Android`                       | 320x50 Banner Placement                          |
+| **Google AdMob** | Interstitial Ad Unit   | `BuildConfig.ADMOB_INTERSTITIAL_ID`       | Configured via `local.properties` (Test: `ca-app-pub-3940256099942544/1033173712`) |
+| **Google AdMob** | Banner Ad Unit         | `BuildConfig.ADMOB_BANNER_ID`             | Configured via `local.properties` (Test: `ca-app-pub-3940256099942544/6300978111`) |
+| **Adapter Lib**  | Google-Unity Adapter   | `com.google.ads.mediation:unity:4.12.5.0` | Integrated in `app/build.gradle`                 |
 
 ### B. Ad Serving Rules & Policies:
+
 1. **Opt-in Rewarded Ads (100% Policy Compliant):**
    - Home Dashboard: Free Ad Reward card (+5.0 SFX).
    - Wallet Screen: Daily Video Bonus card (+1.0 SFX, max 5 videos/day).
@@ -128,12 +133,14 @@ This document contains persistent project context, critical IDs, credentials str
    - `isPremium == true` suppresses 100% of all ads throughout the app.
 
 ### 4. AdMob & Monetization Policy (v1.4.0 Update)
+
 - **Rewarded Ads**: Permanently removed across the entire app (MainActivity, WebAppInterface, Wallet, Dashboard, Profile).
 - **Active Formats**: Banner Ads (top HUD) and Interstitial Ads (alternate 50% screen opens + periodic 2m-2m-4m cadence + back navigation).
 - **Anti-Spam Cooldown**: 30-second cooldown (`AD_COOLDOWN_MS = 30000`) protects all interstitial triggers.
 - **Premium Exemption**: `isPremium == true` completely suppresses all Banner and Interstitial ads.
 
 ### 5. Activity History Architecture (`activity_history/code.html` - v1.4.1)
+
 - **Dual Chrono-Gauge HUD**: Left dial tracks Total Distance (km) + time elapsed; Right dial tracks Active Burn (kcal) + SFX yield. Both use animated SVG circle tracks (`circumference: 251.2`).
 - **Temporal Filtering**: `Daily` (last 24h), `Weekly` (last 7d), `Monthly` (last 30d).
 - **7-Day Horizon**: Live sync with `StepFlux.getStepCount()` for today's active bar, calculating efficiency against daily 10K threshold.

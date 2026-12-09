@@ -151,7 +151,7 @@ flowchart TD
     InterstitialReq --> MediationEngine
     
     MediationEngine -->|Highest eCPM Bidding| AdMobNet["Google AdMob Network"]
-    MediationEngine -->|Highest eCPM Bidding / Fallback| UnityNet["Unity Ads Network (Game ID: YOUR_UNITY_GAME_ID)"]
+    MediationEngine -->|Highest eCPM Bidding / Fallback| UnityNet["Unity Ads Network (Configured Game ID)"]
     
     AdMobNet --> AdDisplay["Ad Display Surface"]
     UnityNet --> AdDisplay

@@ -363,15 +363,17 @@
     </div>
 
     <!-- ==================== LOGIC / FIREBASE CONTROLLER ==================== -->
+    <!-- Load local gitignored Firebase & Admin signature config (copy firebase-config.example.js -> firebase-config.js) -->
+    <script src="firebase-config.js"></script>
     <script>
-        // Firebase Configuration (Public web parameters, data gated by Firestore rules)
-        const firebaseConfig = {
+        // Firebase Configuration loaded from local firebase-config.js
+        const firebaseConfig = window.STEPFLUX_FIREBASE_CONFIG || {
             apiKey: "YOUR_FIREBASE_WEB_API_KEY",
-            authDomain: "your-stepflux-project-id.firebaseapp.com",
-            projectId: "your-stepflux-project-id",
-            storageBucket: "your-stepflux-project-id.firebasestorage.app",
+            authDomain: "your-project-id.firebaseapp.com",
+            projectId: "your-project-id",
+            storageBucket: "your-project-id.firebasestorage.app",
             messagingSenderId: "YOUR_SENDER_ID",
-            appId: "1:YOUR_SENDER_ID:web:stepflux-admin-v2"
+            appId: "YOUR_FIREBASE_WEB_APP_ID"
         };
 
         if (!firebase.apps.length) {
@@ -380,12 +382,8 @@
         const auth = firebase.auth();
         const db = firebase.firestore();
 
-        // Cryptographic Signatures of Authorized Administrators (One-Way SHA-256 Hashes)
-        // Zero plaintext emails or passwords in source code or devtools inspection
-        const ADMIN_SIGNATURES = [
-            "YOUR_ADMIN_EMAIL_SHA256_HASH_1",
-            "YOUR_ADMIN_EMAIL_SHA256_HASH_2"
-        ];
+        // Cryptographic Signatures of Authorized Administrators loaded from local firebase-config.js
+        const ADMIN_SIGNATURES = window.STEPFLUX_ADMIN_SIGNATURES || [];
 
         async function computeHash(str) {
             if (!str) return '';

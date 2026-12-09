@@ -77,9 +77,9 @@ erDiagram
 
 | Field Name | Type | Required | Description | Example |
 | :--- | :--- | :--- | :--- | :--- |
-| `uid` | `string` | Yes | Unique Firebase User ID | `"YOUR_ADMIN_FIREBASE_UID"` |
-| `name` | `string` | Yes | Display name | `"Biswamber Jena"` |
-| `email` | `string` | Yes | Google account email | `"admin@example.com"` |
+| `uid` | `string` | Yes | Unique Firebase User ID | `"sample_user_uid_123"` |
+| `name` | `string` | Yes | Display name | `"Alex Rivera"` |
+| `email` | `string` | Yes | Google account email | `"alex.rivera@example.com"` |
 | `photoUrl` | `string` | No | Profile image URL or Base64 string | `"https://lh3.googleusercontent.com/..."` |
 | `phone` | `string` | No | Verified phone number | `"+919876543210"` |
 | `walletBalance`| `number` | Yes | Live spendable balance in SFX | `150.00` |
@@ -94,7 +94,7 @@ erDiagram
 
 | Field Name | Type | Required | Description | Example |
 | :--- | :--- | :--- | :--- | :--- |
-| `userId` | `string` | Yes | Associated user UID | `"YOUR_ADMIN_FIREBASE_UID"` |
+| `userId` | `string` | Yes | Associated user UID | `"sample_user_uid_123"` |
 | `steps` | `number` | Yes | Steps completed in this session | `3120` |
 | `distance` | `number` | Yes | Total distance in kilometers | `2.45` |
 | `duration` | `string` | Yes | Human-formatted duration | `"24m 10s"` |
@@ -112,7 +112,7 @@ erDiagram
 
 | Field Name | Type | Required | Description | Example |
 | :--- | :--- | :--- | :--- | :--- |
-| `userId` | `string` | Yes | Associated user UID | `"YOUR_ADMIN_FIREBASE_UID"` |
+| `userId` | `string` | Yes | Associated user UID | `"sample_user_uid_123"` |
 | `type` | `string` | Yes | `"walk"` \| `"payout"` \| `"refund"` | `"walk"` |
 | `amount` | `number` | Yes | Value (+ for gain, - for spend) | `+10.00` / `-100.00` |
 | `title` | `string` | Yes | Activity summary | `"Milestone 5000 Steps Bonus"` |
@@ -126,7 +126,7 @@ erDiagram
 
 | Field Name | Type | Required | Description | Example |
 | :--- | :--- | :--- | :--- | :--- |
-| `userId` | `string` | Yes | Associated user UID | `"YOUR_ADMIN_FIREBASE_UID"` |
+| `userId` | `string` | Yes | Associated user UID | `"sample_user_uid_123"` |
 | `userEmail` | `string` | Yes | Contact email of purchaser | `"user@example.com"` |
 | `rewardName`| `string` | Yes | Name of claimed reward | `"Google Play Code"` |
 | `sfxCost` | `number` | Yes | Coins charged | `1000` |

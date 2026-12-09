@@ -4,6 +4,16 @@ Standalone, secure, and real-time operations dashboard for StepFlux administrato
 
 ---
 
+## ⚙️ Local Setup
+
+1. Copy `firebase-config.example.js` to `firebase-config.js` in the `web-admin/` directory:
+   ```bash
+   cp firebase-config.example.js firebase-config.js
+   ```
+2. Populate your Firebase Web App credentials and authorized administrator SHA-256 email signatures (`firebase-config.js` is gitignored).
+
+---
+
 ## 🚀 How to Run the Web Admin Dashboard
 
 ### Option A: 1-Click Python Server (Recommended)

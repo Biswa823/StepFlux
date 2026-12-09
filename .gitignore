@@ -50,6 +50,8 @@ signing.properties
 # To use, copy google-services.json.example to google-services.json and add your project keys
 google-services.json
 app/google-services.json
+firestore.rules
+web-admin/firebase-config.js
 
 # OS-specific files
 .DS_Store

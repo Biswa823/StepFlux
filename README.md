@@ -19,8 +19,11 @@ The application combines a high-performance **Android Native Shell** (Sensors, F
 ## ✨ Core Features
 
 - 🚶 **Hardware Step Telemetry**: Direct sensor integration with `Sensor.TYPE_STEP_COUNTER` and `Sensor.TYPE_STEP_DETECTOR` fallback.
-- 📊 **Cybernetic Activity HUD**: Dual Chrono-Gauge telemetry meters, 7-day velocity horizon, printable HTML activity reports, and 1080x1080 HD milestone canvas share cards.
-- 🗺️ **Live GPS Route Mapping**: Powered by OpenStreetMap (`osmdroid`) with real-time polyline tracking, live speedometer, and search destination routing.
+- 🎨 **Interactive UI, SVG & HTML5 Canvas Engineering**:
+  - **SVG Dual Chrono-Gauges & Speedometer Arc Dials** (`activity_history/code.html`, `wallet_rewards/code.html`): Precision `stroke-dasharray` / `stroke-dashoffset` radial progress telemetry meters and 7-day dynamic horizon bars.
+  - **1080×1080 HTML5 Canvas Card Exporter**: Programmatic Canvas 2D renderer for social milestone cards (radial glow gradients, custom typography, rounded rect primitives, PNG export).
+  - **Web Admin Operations Console** (`web-admin/index.html`): Responsive Tailwind CSS dashboard with real-time Firestore tables, status filters, and CSV export.
+- 🗺️ **Live GPS Route Mapping**: Powered by OpenStreetMap (`osmdroid`) & Leaflet.js Cockpit HUD with real-time polyline tracking, live speedometer, and destination routing.
 - 🛡️ **Military-Grade Anti-Cheat**:
   - Pacing cadence limiter: Rejects unnatural frequencies (> 5 steps/sec).
   - Shaker detection: Rejects stationary phone shaking using 3-axis accelerometer variance.
@@ -110,18 +113,17 @@ StepFlux/
 ### Setup Instructions
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/your-username/StepFlux.git
+   git clone https://github.com/Biswa823/StepFlux.git
    cd StepFlux
    ```
 
-2. **Configure Firebase:**
-   - Create a project on [Firebase Console](https://console.firebase.google.com/).
-   - Add an Android App with package name: `com.stepflux.app`.
-   - Download `google-services.json` and place it in `StepFlux/app/google-services.json`.
-   - Enable **Google Sign-In** under Authentication.
-   - Create **Cloud Firestore** and apply the security rules detailed in [`docs/DATABASE.md`](docs/DATABASE.md).
+2. **Configure Local Secrets (Optional for Android Release / Firebase):**
+   - Copy `google-services.json.example` to `app/google-services.json` and add your Firebase project config.
+   - Copy `firestore.rules.example` to `firestore.rules` and replace `YOUR_ADMIN_FIREBASE_UID` with your Admin UID.
+   - Copy `web-admin/firebase-config.example.js` to `web-admin/firebase-config.js` for the Web Admin Dashboard.
+   - Optionally set `ADMOB_INTERSTITIAL_ID`, `ADMOB_BANNER_ID`, and `GOOGLE_WEB_CLIENT_ID` in `local.properties` (defaults safely to official Google test IDs when omitted).
 
-3. **Build and Run:**
+3. **Build and Run (Android):**
    ```bash
    # Build debug APK
    ./gradlew assembleDebug
@@ -129,6 +131,15 @@ StepFlux/
    # Install directly to connected device
    ./gradlew installDebug
    ```
+
+4. **Preview & Verify Frontend UI / SVG / Canvas Screens Directly in Browser:**
+   All WebView UI modules include deterministic browser-preview fallbacks when `window.StepFlux` is absent:
+   ```bash
+   npx serve app/src/main/assets
+   ```
+   - Open `/activity_history/code.html` to verify **SVG Dual Chrono-Gauges**, `DAILY / WEEKLY / MONTHLY` tab filtering, **7-Day Velocity Horizon**, **HTML Report Download**, and the **1080×1080 Canvas Share Card** generator.
+   - Open `/wallet_rewards/code.html` to verify the **Speedometer Arc Dial HUD** and voucher redemption modal workflows.
+   - Open `/stepflux_dashboard/code.html` and `/live_walking_tracker/code.html` to verify goal meters and Leaflet route cockpit UI.
 
 ---
 

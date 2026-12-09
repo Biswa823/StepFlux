@@ -97,4 +97,4 @@ gantt
 - [x] **Wallet Opt-in Daily Bonus**: Added "Daily Video Bonus" card (+1.0 SFX, max 5/day) with live countdown in `wallet_rewards/code.html`.
 - [x] **Alternate Screen-Open Interstitial Rule**: Configured 50% alternate open rule (`opens % 2 == 1`) across `map`, `wallet`, `history`, `profile`.
 - [x] **Dynamic Periodic Timer**: Upgraded static 6m timer to repeating 2m -> 2m -> 4m cadence.
-- [x] **Unity Ads Mediation Integration**: Added official adapter `com.google.ads.mediation:unity:4.12.5.0`, ProGuard keep rules, and registered Game ID `YOUR_UNITY_GAME_ID` with placements `BP_Rewarded_Android`, `BP_Interstitial_Android`, `BP_Banner_Android`.
+- [x] **Unity Ads Mediation Integration**: Added official adapter `com.google.ads.mediation:unity:4.12.5.0`, ProGuard keep rules, and configured Unity Ads mediation placements (`BP_Interstitial_Android`, `BP_Banner_Android`).

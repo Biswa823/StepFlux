@@ -61,7 +61,7 @@
             android:enabled="true"
             android:exported="false" />
 
-        <!-- Google AdMob Metadata (Official Google Sample App ID for testing; swap with ca-app-pub-YOUR_ADMOB_PUB_ID~YOUR_APP_ID for release) -->
+        <!-- Google AdMob Metadata (Sample App ID for development; replace with production AdMob App ID for release) -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="ca-app-pub-3940256099942544~3347511713" />

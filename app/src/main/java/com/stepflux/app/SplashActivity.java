@@ -33,7 +33,7 @@ public class SplashActivity extends AppCompatActivity {
 
     private static final String INTERSTITIAL_AD_UNIT_ID = USE_TEST_ADS
             ? "ca-app-pub-3940256099942544/1033173712" // Test Interstitial
-            : "ca-app-pub-3940256099942544/1033173712"; // Real Interstitial
+            : BuildConfig.ADMOB_INTERSTITIAL_ID;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private InterstitialAd startupAd;

@@ -87,12 +87,12 @@ public class MainActivity extends AppCompatActivity {
     private InterstitialAd interstitialAd;
     private static final String INTERSTITIAL_AD_UNIT_ID = USE_TEST_ADS
             ? "ca-app-pub-3940256099942544/1033173712" // Test Interstitial
-            : "ca-app-pub-3940256099942544/1033173712"; // Real Interstitial
+            : BuildConfig.ADMOB_INTERSTITIAL_ID;
 
     private AdView adView;
     private static final String BANNER_AD_UNIT_ID = USE_TEST_ADS
             ? "ca-app-pub-3940256099942544/6300978111" // Test Banner
-            : "ca-app-pub-3940256099942544/6300978111"; // Real Banner
+            : BuildConfig.ADMOB_BANNER_ID;
 
     private Handler adHandler = new Handler(Looper.getMainLooper());
     // Dynamic Periodic Ad Intervals: 2min -> 2min -> 4min cadence (repeating)
@@ -597,7 +597,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void initGoogleSignIn() {
         GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
-                .requestIdToken("YOUR_OAUTH_WEB_CLIENT_ID.apps.googleusercontent.com")
+                .requestIdToken(BuildConfig.GOOGLE_WEB_CLIENT_ID)
                 .requestEmail()
                 .build();
         googleSignInClient = GoogleSignIn.getClient(this, gso);
